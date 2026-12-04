@@ -68,7 +68,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-grad
 .area-card.sel{box-shadow:0 4px 14px -4px rgba(0,0,0,.22)}
 .area-check{position:absolute;top:9px;left:9px;width:19px;height:19px;border-radius:50%;display:none;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700}
 .area-card.sel .area-check{display:flex}
-.exp-btn{font-size:11px;font-weight:700;padding:6px 11px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--green);cursor:pointer;white-space:nowrap}
+.exp-btn{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:6px 10px;border-radius:9px;border:1px solid var(--border);background:var(--card);color:var(--green);cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
+.exp-btn:hover{background:var(--gl);border-color:#BFDBFE}
 .exp-btn:active{transform:scale(.96)}
 .spinner{width:36px;height:36px;border:4px solid rgba(255,255,255,.25);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -89,12 +90,101 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-grad
 .dprog-track{height:9px;background:var(--border);border-radius:6px;overflow:hidden}
 .dprog-fill{height:100%;background:linear-gradient(90deg,var(--gd),var(--green));border-radius:6px;transition:width .5s}
 
+/* ===== Dashboard (หน้าหลัก) ===== */
+.dash-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.dash-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+@media (max-width:999px){.dash-tools{width:100%}.dash-sel{flex:1 1 0;min-width:0;max-width:none}}
+.dash-sel{font-family:inherit;font-size:12.5px;font-weight:700;color:var(--text);background:var(--card);border:1px solid var(--border);border-radius:10px;padding:8px 10px;cursor:pointer;max-width:210px}
+.dash-cta{display:inline-flex;align-items:center;gap:6px;font-family:inherit;font-size:12.5px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--gd),var(--green));border:none;border-radius:10px;padding:9px 14px;cursor:pointer;box-shadow:0 4px 12px -4px rgba(37,99,235,.55)}
+.dash-cta:active{transform:scale(.97)}
+.dash-cta.sm{padding:6px 11px;font-size:11.5px}
+@media (max-width:999px){.dash-top .dash-cta{display:none}}
+
+/* แบนเนอร์ 5ส — คะแนนเฉลี่ยรายหมวดของรอบที่เลือก */
+.hero{position:relative;overflow:hidden;background:linear-gradient(118deg,#011E48 0%,#0B3B86 56%,#1D4ED8 100%);border-radius:18px;padding:18px;margin-bottom:14px;color:#fff}
+.hero::before{content:'';position:absolute;right:58px;bottom:-96px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.05)}
+.hero::after{content:'';position:absolute;right:-62px;top:-72px;width:224px;height:224px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hero-t{position:relative;z-index:1;font-size:17px;font-weight:800;letter-spacing:.2px}
+.hero-s{position:relative;z-index:1;font-size:11.5px;color:rgba(255,255,255,.72);margin-top:3px}
+.hero-5s{position:relative;z-index:1;display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:14px}
+.s5{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:13px;padding:11px 8px;text-align:center}
+.s5-ic{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin:0 auto 7px}
+.s5-n{font-size:11.5px;font-weight:700;color:#fff;line-height:1.2}
+.s5-e{font-size:9px;color:rgba(255,255,255,.55);margin-top:1px}
+.s5-v{font-size:15px;font-weight:800;margin-top:6px;color:#fff}
+@media (max-width:560px){.hero{padding:14px}.hero-5s{gap:5px;margin-top:12px}.s5{padding:8px 3px;border-radius:10px}.s5-ic{width:26px;height:26px;border-radius:8px;margin-bottom:5px}.s5-n{font-size:9.5px}.s5-e{display:none}.s5-v{font-size:12.5px;margin-top:4px}}
+
+@media (min-width:700px){.dstat-grid{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:699px){.dstat-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* สามแผงกลางหน้า */
+.dash-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:12px}
+@media (min-width:1000px){.dash-grid{grid-template-columns:minmax(0,.92fr) minmax(0,1.26fr) minmax(0,1.12fr)}}
+.pnl{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:14px 15px;margin-bottom:12px;box-shadow:0 2px 10px -7px rgba(15,23,42,.18)}
+.dash-grid>.pnl{margin-bottom:0}
+.pnl-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.pnl-t{font-size:13px;font-weight:800;color:var(--text)}
+.pnl-a{font-size:11.5px;font-weight:700;color:var(--green);cursor:pointer;white-space:nowrap}
+.pnl-a:hover{text-decoration:underline}
+.pnl-empty{text-align:center;padding:16px 0;font-size:12px;color:var(--light)}
+
+/* คำอธิบายใต้โดนัท */
+.lgd{margin-top:12px;display:flex;flex-direction:column;gap:7px}
+.lgd-r{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:600;color:var(--muted)}
+.lgd-d{width:9px;height:9px;border-radius:3px;flex:none}
+.lgd-v{margin-left:auto;font-weight:800;color:var(--text)}
+
+/* กราฟแท่งคะแนนรายพื้นที่ */
+.bcols{display:flex;align-items:flex-end;gap:10px;height:152px;border-bottom:1px solid var(--border)}
+.bcol{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.bval{font-size:11px;font-weight:800;margin-bottom:5px}
+.bbar{width:100%;max-width:42px;border-radius:7px 7px 0 0;min-height:3px}
+.bnames{display:flex;gap:10px;margin-top:7px}
+.bname{flex:1;min-width:0;font-size:10px;font-weight:600;color:var(--muted);text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ตารางรายการตรวจตามแผน */
+.pl-head,.pl-row{display:grid;grid-template-columns:34px minmax(0,1fr) 72px 128px 152px;gap:10px;align-items:center}
+.pl-head{font-size:10px;font-weight:800;color:var(--light);letter-spacing:.4px;padding:0 2px 8px;border-bottom:1px solid var(--border)}
+.pl-row{padding:10px 2px;border-bottom:1px solid var(--border)}
+.pl-row:last-child{border-bottom:none}
+.pl-no{width:26px;height:26px;border-radius:8px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;color:var(--muted)}
+.pl-area{display:flex;align-items:center;gap:8px;min-width:0}
+.pl-name{font-size:12.5px;font-weight:700;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl-sub{font-size:10.5px;font-weight:600;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl-score{font-size:14px;font-weight:800;text-align:right}
+.st-pill{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;padding:4px 10px;border-radius:20px;white-space:nowrap}
+.pl-act{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.pl-b{font-family:inherit;font-size:11px;font-weight:700;padding:5px 10px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;white-space:nowrap}
+.pl-b:hover{background:var(--gl);border-color:#BFDBFE}
+.pl-b.pri{background:var(--gl);border-color:#BFDBFE;color:#1D4ED8}
+@media (max-width:999px){
+  .pl-head{display:none}
+  .pl-row{grid-template-columns:30px minmax(0,1fr) auto;row-gap:7px}
+  .pl-score{justify-self:end}
+  .pl-status{grid-column:2/-1;justify-self:start}
+  .pl-act{grid-column:1/-1;justify-content:flex-start}
+}
+/* เดสก์ทอปมีปุ่ม "สร้างการตรวจ" อยู่หัวหน้าแล้ว ปุ่มยาวท้ายหน้าจึงเก็บไว้ให้มือถือ */
+@media (min-width:1000px){#pg-home>.wrap>.btnfull{display:none}}
+
 /* ADMIN */
 .grp-card{background:var(--card);border-radius:var(--r);border:1px solid var(--border);border-left:4px solid #94A3B8;padding:14px 15px;margin-bottom:12px;box-shadow:0 2px 10px -6px rgba(0,0,0,.1)}
 .grp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:6px}
 .grp-date{font-size:13px;font-weight:700}
+/* หัวการ์ดประวัติ: ชื่อหน่วยงานเป็นตัวนำ แล้วค่อยวันที่ / พื้นที่ / รอบ */
+.grp-dept{font-size:14px;font-weight:800;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.grp-sub{display:flex;align-items:center;flex-wrap:wrap;gap:4px 7px;font-size:11.5px;font-weight:600;color:var(--muted);margin-top:4px}
+.grp-sub span{display:inline-flex;align-items:center;gap:4px}
+.grp-round{font-size:10.5px;font-weight:700;padding:1px 8px;border-radius:7px;background:var(--gl);color:#1D4ED8}
+/* กล่องรอบตรวจ (ชั้นนอกสุดของหน้าประวัติ) → ในนั้นเป็นการ์ดหน่วยงาน → หัวข้อพื้นที่ */
+.rnd-box{margin-bottom:12px;background:var(--bg);border:1px solid var(--border);border-radius:var(--r);padding:10px 12px}
+.rnd-box>summary{cursor:pointer}
+.ar-sec{margin-top:9px}
+.ar-h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:700;color:var(--muted);padding:1px 0}
+.ar-name{display:inline-flex;align-items:center;gap:5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ar-r{white-space:nowrap;font-weight:600;flex:none}
 .grp-area{font-size:12px;font-weight:600;margin-top:2px}
-.grp-n{font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap}
+.grp-n{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap}
 .grp-spread{font-size:11px;font-weight:700;margin-top:3px;white-space:nowrap}
 .grp-rows{border-top:1px solid var(--border);margin-top:6px}
 .insp-row{border-bottom:1px solid var(--border);padding:9px 0}
@@ -106,6 +196,10 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-grad
 .insp-meta{font-size:11px;color:var(--muted);margin-top:1px}
 .insp-score{font-size:15px;font-weight:700;white-space:nowrap}
 .insp-detail{margin-top:8px;padding-top:8px;padding-left:28px;border-top:1px dashed var(--border)}
+/* ปุ่มแก้ไขรายการในหน้าประวัติ */
+.row-edit{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;margin-left:8px;flex:none;background:var(--card);border:1px solid var(--border);border-radius:9px;cursor:pointer;transition:background .15s,border-color .15s}
+.row-edit:hover{background:var(--gl);border-color:#BFDBFE}
+.row-edit:active{transform:scale(.94)}
 .detail-row{display:flex;gap:8px;font-size:11px;padding:3px 0;color:var(--muted)}
 .detail-no{width:28px;flex-shrink:0;font-weight:600;color:var(--text)}
 .detail-t{flex:1}
@@ -122,11 +216,46 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-grad
 .fhead-title{font-size:14px;font-weight:600;color:#fff}
 .fbody{padding:13px;display:flex;flex-direction:column;gap:11px}
 .frow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.frow{grid-template-columns:1fr}}
 .field{display:flex;flex-direction:column;gap:4px}
 .flbl{font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.02em}
 .inp{width:100%;padding:9px 11px;border:1.5px solid var(--border);border-radius:var(--rs);font-size:14px;color:var(--text);background:#fff;outline:none;transition:border-color .15s;-webkit-appearance:none;font-family:inherit}
 .inp:focus{border-color:var(--green)}
-.inp.inp-err{border-color:#DC2626;box-shadow:0 0 0 2px rgba(163,45,45,.15)}
+.inp.inp-err{border-color:#DC2626;background:#FEF2F2;box-shadow:0 0 0 2px rgba(220,38,38,.15)}
+.inp.inp-blink{animation:errBlink .55s ease-in-out 3}
+@keyframes errBlink{0%,100%{border-color:#DC2626;box-shadow:0 0 0 2px rgba(220,38,38,.18)}50%{border-color:#F87171;box-shadow:0 0 0 6px rgba(220,38,38,.30)}}
+.inp.inp-lock{background:#F8FAFC;color:var(--muted);cursor:default;font-weight:600}
+.flbl-lock{font-size:10px;font-weight:600;color:#2563EB;background:#DBEAFE;border-radius:6px;padding:1px 6px;margin-left:2px}
+.ftip{display:none;position:relative;font-size:11.5px;font-weight:700;color:#B91C1C;background:#FEF2F2;border:1px solid #FECACA;border-radius:8px;padding:5px 9px;margin-top:3px;line-height:1.45}
+.ftip::before{content:'';position:absolute;top:-5px;left:14px;width:8px;height:8px;background:#FEF2F2;border-left:1px solid #FECACA;border-top:1px solid #FECACA;transform:rotate(45deg)}
+.field.has-err .ftip{display:block}
+/* งานตรวจค้าง: การ์ดหน้าหลัก · จุดแดงบนแท็บ · ปุ่มในกล่องถาม */
+.draft-card{background:#FFFBEB;border:1px solid #FDE68A;border-radius:var(--r);padding:12px 13px;margin-bottom:12px;display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+.dc-ico{font-size:22px;flex:none}
+.dc-body{flex:1;min-width:150px}
+.dc-t{font-size:13px;font-weight:800;color:#92400E}
+.dc-s{font-size:11px;color:#B45309;margin-top:2px;line-height:1.55}
+.dc-btns{display:flex;gap:7px;flex:none}
+.dc-go{padding:9px 15px;border:none;border-radius:10px;background:#2563EB;color:#fff;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.dc-drop{padding:9px 13px;border:1px solid #FCD34D;border-radius:10px;background:#fff;color:#B45309;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}
+@media(max-width:480px){.dc-btns{width:100%}.dc-go{flex:1}}
+/* ป๊อปอัปแจ้งผลหลังกดบันทึก (กลางจอ) */
+.sd-card{background:var(--card);border-radius:18px;width:100%;max-width:330px;margin:0 16px;padding:22px 20px 18px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.30);animation:sdPop .28s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes sdPop{0%{opacity:0;transform:scale(.88) translateY(10px)}100%{opacity:1;transform:none}}
+.sd-ico{width:62px;height:62px;margin:0 auto 12px;border-radius:50%;background:#DCFCE7;display:flex;align-items:center;justify-content:center;font-size:31px}
+.sd-title{font-size:17px;font-weight:800;color:var(--text);line-height:1.4}
+.sd-sub{font-size:12px;color:var(--muted);line-height:1.6;margin-top:4px}
+.sd-score{margin:13px 0 0;font-size:34px;font-weight:800;line-height:1}
+.sd-lv{font-size:11.5px;font-weight:700;display:inline-block;padding:3px 11px;border-radius:9px;margin-top:7px}
+.sd-note{font-size:11.5px;line-height:1.6;border-radius:10px;padding:8px 10px;margin-top:13px;text-align:left}
+.sd-btn{width:100%;margin-top:14px;padding:12px;border:none;border-radius:var(--rs);background:#2563EB;color:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+.tb{position:relative}
+.tb.has-draft::after{content:'';position:absolute;top:7px;left:50%;margin-left:9px;width:8px;height:8px;border-radius:50%;background:#F59E0B;box-shadow:0 0 0 2px var(--hdr)}
+.dm-btn{width:100%;padding:12px;border-radius:var(--rs);font-size:14.5px;font-weight:700;cursor:pointer;font-family:inherit;margin-bottom:8px;border:1.5px solid transparent}
+.dm-go{background:#2563EB;color:#fff}
+.dm-new{background:#fff;color:#B91C1C;border-color:#FECACA}
+.dm-cancel{background:var(--bg);color:var(--muted);border-color:var(--border)}
+.dm-info{font-size:12.5px;color:var(--text);line-height:1.75;background:#FFFBEB;padding:11px 13px;border-radius:var(--rs);border-left:3px solid #F59E0B;margin-bottom:14px}
 select.inp{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2364748B' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;padding-right:30px}
 .tip-box{padding:10px 12px;background:var(--gl);border-radius:var(--rs);border-left:3px solid var(--green);font-size:12px;color:var(--gd);line-height:1.6}
 
@@ -270,7 +399,10 @@ select.inp{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.
 .hpct{font-size:18px;font-weight:800}
 .hlv{font-size:10px;color:var(--muted);margin-top:1px}
 .ritem{background:var(--card);border-radius:var(--r);border:1px solid var(--border);padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;gap:10px}
-.rnum{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0}
+.rnum{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#fff;flex-shrink:0;box-shadow:0 3px 9px rgba(2,21,58,.20);text-shadow:0 1px 2px rgba(0,0,0,.18)}
+/* ชิปไอคอนทรงสี่เหลี่ยมมนของหน้าสรุปผล (แทนอีโมจิเดิม ที่หน้าตาไม่เหมือนกันในแต่ละเครื่อง) */
+.rk-ico{width:26px;height:26px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.rk-ico-sm{width:22px;height:22px;border-radius:7px}
 .rinfo{flex:1}
 .rname{font-size:13px;font-weight:700}
 .rmeta{font-size:11px;color:var(--muted);margin-top:2px}
@@ -344,7 +476,7 @@ select.inp{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.
 @media (max-width:999px){
   /* หัวจอ: เว้นจากขอบบนเสมอ · เครื่องที่มี notch จะเว้นตามค่าจริงของเครื่อง */
   .navbar{padding-top:max(env(safe-area-inset-top,0px),10px)}
-  #topbar{top:max(env(safe-area-inset-top,0px),10px)}
+  /* กล่องผู้ใช้: ดูบล็อก "Top bar (mobile)" ท้ายไฟล์ — ต้องอยู่หลัง #topbar ตัวหลัก ไม่งั้นถูก top:0 ทับ */
   /* แถบเมนูย้ายลงล่างจอ (bottom nav) */
   .tab-bar{position:fixed;left:0;right:0;bottom:0;z-index:210;border-top:1px solid rgba(255,255,255,.10);box-shadow:0 -6px 20px rgba(2,21,58,.22);padding-bottom:env(safe-area-inset-bottom,0px)}
   .tab-inner{padding:5px 7px}
@@ -408,10 +540,30 @@ body[data-role="admin"] #topbar,body[data-role="inspector"] #topbar{display:flex
 .tb-menu-item:hover{background:var(--bg)}
 @media (min-width:1000px){
   body[data-role="admin"] #topbar,body[data-role="inspector"] #topbar{display:flex}
-  #topbar{position:fixed;top:0;left:220px;right:0;height:60px;background:var(--hdr);align-items:center;justify-content:flex-end;padding:0 28px;z-index:205}
+  /* เดิมเป็นแถบดำเต็มความกว้างด้านบน — เอาออกแล้วย้ายกล่องผู้ใช้ลงมุมล่างซ้ายของแถบเมนู */
+  #topbar{position:fixed;top:auto;bottom:0;left:0;right:auto;width:220px;height:auto;background:transparent;align-items:center;justify-content:flex-start;padding:10px 12px 14px;z-index:211;border-top:1px solid rgba(255,255,255,.13)}
+  .tb-user-wrap{width:100%}
+  #tb-user{width:100%;padding:9px 10px;border-radius:10px;gap:11px}
+  #tb-user:hover{background:rgba(255,255,255,.08)}
+  .tb-name{flex:1;max-width:none;text-align:left}
+  /* ปุ่มอยู่ติดขอบล่างจอแล้ว เมนูจึงต้องเปิดขึ้นด้านบน ไม่ใช่ลงล่าง */
+  .tb-menu{top:auto;bottom:calc(100% + 8px);left:0;right:auto;width:100%;min-width:0}
+  /* เว้นที่ท้ายแถบเมนู ไม่ให้ปุ่มเมนูเลื่อนไปทับกล่องผู้ใช้ */
+  .tab-inner{padding-bottom:84px}
   #logout-fab{display:none!important}
-  .pg{margin-top:60px;min-height:calc(100vh - 60px)}
-  .navbar{top:60px}
+  /* ไม่มีแถบบนแล้ว เนื้อหาเริ่มที่ขอบบนจอ · แถบความคืบหน้าใช้ของในหน้า (.loc-card) แทน */
+  .pg{margin-top:0;min-height:100vh}
+  .navbar{display:none!important}
+}
+/* ===== Top bar (mobile) =====
+   ต้องวางไว้ "หลัง" กฎ #topbar ตัวหลักข้างบน เพราะ specificity เท่ากัน (#topbar ทั้งคู่)
+   ถ้าไปวางไว้ก่อน จะโดน top:0 ทับ แล้วปุ่มผู้ใช้จะเด้งไปชิดขอบบนจอ/ซ้อนแถบสถานะของเครื่อง */
+@media (max-width:999px){
+  /* จัดให้อยู่แถวเดียวกับโลโก้ในแถบหัว โดยใช้สูตรเดียวกับ .navbar{padding-top}
+     → เครื่องมี notch/Dynamic Island ก็เว้นตามค่าจริงของเครื่อง เครื่องไม่มีก็ยังเว้น 10px */
+  #topbar{top:calc(max(env(safe-area-inset-top,0px),10px) + 12px);right:0;left:auto;height:44px;padding:0 16px;align-items:center}
+  /* จอแคบ (เช่น 320px) ย่อชื่อให้สั้นลง กันไปชนโลโก้ */
+  .tb-name{max-width:34vw}
 }
 /* ===== Settings hub cards ===== */
 .set-cards{display:grid;grid-template-columns:1fr;gap:12px}
@@ -479,12 +631,37 @@ body.pvon{overflow:hidden}
 .lg-remember{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:13px;color:#475569;font-weight:600;cursor:pointer;user-select:none}
 .lg-remember input{width:17px;height:17px;accent-color:#2563eb;cursor:pointer}
 #lg-err{color:#dc2626;font-size:13px;font-weight:600;margin-top:12px;min-height:18px}
+/* สถานะของด่านล็อกอิน: .checking = กำลังเช็คสิทธิ์ · .neterr = เน็ตพัง (ยังไม่หลุดล็อกอิน) · ไม่มี = ฟอร์ม login */
+#lg-splash{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:15px}
+#lg-splash .lg-logo{width:150px;margin:0}
+#lg-spin{width:28px;height:28px;border:3px solid #dbeafe;border-top-color:#2563eb;border-radius:50%;animation:lgspin .8s linear infinite}
+@keyframes lgspin{to{transform:rotate(360deg)}}
+#lg-splash .lg-tx{font-size:13px;color:#5b6b82;font-weight:600}
+#lg-retry{position:relative;z-index:2;background:#fff;border-radius:22px;box-shadow:0 18px 50px rgba(30,58,138,.14);width:100%;max-width:370px;padding:30px 26px 24px;text-align:center}
+#lg-retry .lg-ex{width:52px;height:52px;margin:0 auto;border-radius:50%;background:#fffbeb;display:flex;align-items:center;justify-content:center}
+#lg-retry .lg-ex svg{width:26px;height:26px;color:#d97706}
+#lg-retry .lg-tx{font-size:16px;color:#0f2a63;font-weight:800;margin:14px 0 8px}
+#lg-retry .lg-sub2{font-size:12.5px;color:#64748b;font-weight:600;margin-bottom:20px;line-height:1.7}
+#lg-retry button{width:100%;background:linear-gradient(180deg,#2f6bff,#1d4ed8);color:#fff;border:none;border-radius:13px;padding:14px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 8px 20px rgba(37,99,235,.32)}
+#lg-retry .lg-out{margin-top:14px;font-size:12.5px;color:#64748b;font-weight:600;cursor:pointer;text-decoration:underline}
+#login-gate.checking #login-card,#login-gate.neterr #login-card{display:none}
+#login-gate:not(.checking) #lg-splash{display:none}
+#login-gate:not(.neterr) #lg-retry{display:none}
+#lg-inapp{display:none;margin-top:14px;font-size:12px;font-weight:600;color:#b45309;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px 12px;line-height:1.65;text-align:left}
 body:not([data-role="admin"]) #t-admin,body:not([data-role="admin"]) #t-settings,body:not([data-role="admin"]) .admin-only{display:none!important}
 #logout-fab{position:fixed;bottom:72px;right:14px;z-index:1500;display:none;align-items:center;gap:6px;border:none;background:rgba(37,99,235,.92);color:#fff;padding:9px 13px;border-radius:22px;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.22)}
 body[data-role="admin"] #logout-fab,body[data-role="inspector"] #logout-fab{display:none}
 @media(min-width:900px){#logout-fab{bottom:18px}}
 </style>
-<div id="login-gate">
+<div id="login-gate" class="checking">
+  <div id="lg-splash"><img class="lg-logo" alt=""><div id="lg-spin"></div><div class="lg-tx">กำลังตรวจสอบสิทธิ์…</div></div>
+  <div id="lg-retry">
+    <div class="lg-ex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M1.4 8.8a16 16 0 0 1 21.2 0"/><path d="M5 12.5a11 11 0 0 1 14 0"/><path d="M8.6 16.2a6 6 0 0 1 6.8 0"/><path d="M12 20h.01"/></svg></div>
+    <div class="lg-tx">เชื่อมต่อเซิร์ฟเวอร์ไม่ได้</div>
+    <div class="lg-sub2">ยังไม่ได้ออกจากระบบนะครับ — แค่ตรวจสอบสิทธิ์ไม่สำเร็จเพราะเครือข่าย<br>เช็กอินเทอร์เน็ตแล้วกดลองใหม่ได้เลย</div>
+    <button onclick="retryAuthGate()">ลองใหม่</button>
+    <div class="lg-out" onclick="doLogout()">ออกจากระบบ</div>
+  </div>
   <div id="login-card">
     <img class="lg-logo" src="data:image/png;base64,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" alt="5S Check">
     <div class="lg-sub">ระบบตรวจ 5ส. ภายในองค์กร</div>
@@ -505,6 +682,7 @@ body[data-role="admin"] #logout-fab,body[data-role="inspector"] #logout-fab{disp
     </button>
     <label class="lg-remember"><input id="lg-remember" type="checkbox">จดจำการเข้าสู่ระบบ</label>
     <div id="lg-err"></div>
+    <div id="lg-inapp">คุณกำลังเปิดผ่านเบราว์เซอร์ในแอป ซึ่งอาจจำการเข้าสู่ระบบไม่ได้ — กด ⋯ มุมขวาบน แล้วเลือก “เปิดในเบราว์เซอร์” จะได้ไม่ต้องล็อกอินใหม่ทุกครั้ง</div>
     <div style="margin-top:16px;font-size:13px;color:#5b6b82;font-weight:600">ยังไม่มีบัญชี? <a onclick="showRegister()" style="color:#2563eb;font-weight:800;cursor:pointer;text-decoration:none">ลงทะเบียน</a></div>
     </div>
     <div id="lg-reg-view" style="display:none">
@@ -559,7 +737,7 @@ body[data-role="admin"] #logout-fab,body[data-role="inspector"] #logout-fab{disp
     <button class="tb on" onclick="goTab('home')" id="t-home">
       <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>หน้าหลัก
     </button>
-    <button class="tb" onclick="goTab('inspect')" id="t-inspect">
+    <button class="tb" onclick="goInspectTab()" id="t-inspect">
       <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12l2 2 4-4"/></svg>ตรวจ 5ส.
     </button>
     <button class="tb" onclick="goTab('ranking')" id="t-ranking">
@@ -572,31 +750,47 @@ body[data-role="admin"] #logout-fab,body[data-role="inspector"] #logout-fab{disp
 </div>
 
 <div class="pg on" id="pg-home"><div class="wrap">
-  <div class="dash-h">ภาพรวมการตรวจ 5ส</div>
-  <div class="dash-sub">สรุปสถานะการตรวจพื้นที่ทั้งหมด</div>
-  <div class="dstat-grid">
-    <div class="dstat">
-      <div class="dstat-ico" style="background:#DBEAFE;color:#2563EB"><svg viewBox="0 0 24 24" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
-      <div class="dstat-n" id="st-tot">0</div><div class="dstat-l">พื้นที่ทั้งหมด</div>
+  <div class="dash-top">
+    <div>
+      <div class="dash-h">ภาพรวมการตรวจ 5ส</div>
+      <div class="dash-sub" style="margin-bottom:0">สรุปสถานะการตรวจพื้นที่ทั้งหมด</div>
     </div>
-    <div class="dstat">
-      <div class="dstat-ico" style="background:#DCFCE7;color:#16A34A"><svg viewBox="0 0 24 24" stroke="currentColor"><path d="M20 6L9 17l-5-5"/></svg></div>
-      <div class="dstat-n" id="st-done">0</div><div class="dstat-l">ตรวจแล้ว</div>
-    </div>
-    <div class="dstat">
-      <div class="dstat-ico" style="background:#FEF3C7;color:#D97706"><svg viewBox="0 0 24 24" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-      <div class="dstat-n" id="st-pending">0</div><div class="dstat-l">ค้างตรวจ</div>
+    <div class="dash-tools">
+      <select id="dash-round" class="dash-sel" onchange="dashSetRound(this.value)"></select>
+      <select id="dash-area" class="dash-sel" onchange="dashSetArea(this.value)"></select>
+      <button class="dash-cta" onclick="startInspectGuarded()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>สร้างการตรวจ
+      </button>
     </div>
   </div>
-  <div class="dprog">
-    <div class="dprog-top"><div class="dprog-t">ความคืบหน้าการตรวจ</div><div class="dprog-pct" id="dprog-pct">0%</div></div>
-    <div class="dprog-track"><div class="dprog-fill" id="dprog-fill" style="width:0%"></div></div>
+  <div id="draft-card"></div>
+  <div class="hero" id="dash-hero"></div>
+  <div class="dstat-grid" id="dash-kpi"></div>
+  <div class="dash-grid">
+    <div class="pnl">
+      <div class="pnl-h"><div class="pnl-t">ผลการตรวจ 5ส. (ภาพรวม)</div></div>
+      <div id="dash-donut"></div>
+    </div>
+    <div class="pnl">
+      <div class="pnl-h"><div class="pnl-t" id="dash-bars-t">คะแนนเฉลี่ยรายพื้นที่</div></div>
+      <div id="dash-bars"></div>
+    </div>
+    <div class="pnl">
+      <div class="pnl-h"><div class="pnl-t">การตรวจล่าสุด</div><a class="pnl-a" onclick="goTab('history')">ดูทั้งหมด →</a></div>
+      <div id="recent-list"></div>
+    </div>
   </div>
-  <div class="recent-card">
-    <div class="recent-title">⏱ ล่าสุด</div>
-    <div id="recent-list"><div class="recent-empty">ยังไม่มีประวัติ</div></div>
+  <div class="pnl">
+    <div class="pnl-h">
+      <div class="pnl-t">รายการตรวจตามแผน</div>
+      <button class="dash-cta sm" onclick="startInspectGuarded()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>สร้างการตรวจ
+      </button>
+    </div>
+    <div id="dash-plan"></div>
   </div>
-  <button class="btnfull bg" onclick="startInspect()">
+  <div id="dash-note"></div>
+  <button class="btnfull bg" onclick="startInspectGuarded()">
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>เริ่มตรวจ
   </button>
 </div></div>
@@ -612,14 +806,18 @@ body[data-role="admin"] #logout-fab,body[data-role="inspector"] #logout-fab{disp
         </div>
         <div class="frow">
           <div class="field"><div class="flbl">หน่วยงาน <span style="color:#DC2626">*</span></div>
-            <select class="inp" id="f-dept" onchange="this.classList.remove('inp-err')"><option value="">-- เลือก --</option></select></div>
+            <select class="inp" id="f-dept" onchange="clearFieldErr(this)"><option value="">-- เลือก --</option></select>
+            <div class="ftip">⚠️ กรุณาเลือกหน่วยงาน</div></div>
           <div class="field"><div class="flbl">วันที่ตรวจ</div><input class="inp" type="date" id="f-date"></div>
         </div>
-        <div class="field"><div class="flbl">พื้นที่ตรวจ <span style="color:#DC2626">*</span></div><select class="inp" id="f-area" onchange="selArea(this.value);this.classList.remove('inp-err')"></select></div>
+        <div class="field"><div class="flbl">พื้นที่ตรวจ <span style="color:#DC2626">*</span></div><select class="inp" id="f-area" onchange="selArea(this.value);clearFieldErr(this)"></select>
+          <div class="ftip">⚠️ กรุณาเลือกพื้นที่ตรวจ</div></div>
         <div class="frow">
-          <div class="field"><div class="flbl">ผู้ตรวจ <span style="color:#DC2626">*</span></div><input class="inp" id="f-insp" list="insp-list" autocomplete="off" placeholder="เลือกหรือพิมพ์ชื่อ" oninput="this.classList.remove('inp-err')"><datalist id="insp-list"></datalist></div>
+          <div class="field"><div class="flbl">ผู้ตรวจ <span class="flbl-lock" id="f-insp-lock">🔒 จากบัญชีที่เข้าสู่ระบบ</span></div><input class="inp inp-lock" id="f-insp" autocomplete="off" readonly placeholder="— กำลังโหลดชื่อผู้ใช้ —" title="ดึงจากบัญชีที่เข้าสู่ระบบ แก้ไขไม่ได้"><datalist id="insp-list"></datalist>
+            <div class="ftip">⚠️ ไม่พบชื่อผู้ใช้ — เข้าสู่ระบบใหม่</div></div>
           <div class="field"><div class="flbl">รอบการตรวจ <span style="color:#DC2626">*</span></div>
-            <select class="inp" id="f-round" onchange="this.classList.remove('inp-err')"></select></div>
+            <select class="inp" id="f-round" onchange="clearFieldErr(this)"></select>
+            <div class="ftip">⚠️ กรุณาเลือกรอบการตรวจ</div></div>
         </div>
         <div class="tip-box"><b>เกณฑ์การให้คะแนน</b> &nbsp;|&nbsp; 3=ดีกว่ามาตรฐาน · 2=ผ่านมาตรฐาน · 1=ไม่ผ่านมาตรฐาน · N/A=ไม่มีให้ตรวจ<br>แต้มต่อข้อ: ไม่ผ่าน=0 · ผ่าน=80 · ดีกว่า=100 · N/A ไม่นับ &nbsp;→&nbsp; <b>ผ่านมาตรฐานครบทุกข้อ = 80 คะแนน = ผ่าน KPI พอดี</b></div>
       </div>
@@ -670,18 +868,18 @@ body[data-role="admin"] #logout-fab,body[data-role="inspector"] #logout-fab{disp
 <div class="pg" id="pg-history"><div class="wrap">
 <div class="rep-seg-bar"><button class="rep-seg" data-rep="ranking" onclick="goTab('ranking')">สรุปผล</button><button class="rep-seg" data-rep="compare" onclick="goTab('compare')">เทียบคะแนน</button><button class="rep-seg" data-rep="history" onclick="goTab('history')">ประวัติ</button></div>
   <div class="dash-h">ประวัติการตรวจทั้งหมด</div>
-  <div class="dash-sub">ผลตรวจของทุกคน จัดกลุ่มตามวันและพื้นที่</div>
+  <div class="dash-sub">ผลตรวจของทุกคน จัดกลุ่มตามวัน · หน่วยงาน · พื้นที่</div>
   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--border)">
     <div class="sec-title" style="margin:0;padding:0;border:none">รายการ (<span id="admin-count">0</span>)</div>
     <div style="display:flex;gap:6px">
-      <button class="exp-btn" onclick="loadAdminData()">🔄 รีเฟรช</button>
-      <button class="exp-btn" onclick="rescoreAll()">♻️ คำนวณคะแนนใหม่</button>
-      <button class="exp-btn" onclick="exportCSV()">📥 Export CSV</button>
+      <button class="exp-btn" onclick="loadAdminData()"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M3 12a9 9 0 0 1 9-9c2.7 0 5.1 1.2 6.7 3L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9c-2.7 0-5.1-1.2-6.7-3L3 16"/><path d="M3 21v-5h5"/></svg>รีเฟรช</button>
+      <button class="exp-btn" onclick="rescoreAll()"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><rect x="4.5" y="2.5" width="15" height="19" rx="2.2"/><rect x="8" y="6" width="8" height="3.2" rx="1"/><path d="M8.5 13.6h.01M12 13.6h.01M15.5 13.6h.01M8.5 17.6h.01M12 17.6h.01M15.5 17.6h.01"/></svg>คำนวณคะแนนใหม่</button>
+      <button class="exp-btn" onclick="exportCSV()"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12 3.2v11.6"/><path d="m7.6 10.4 4.4 4.4 4.4-4.4"/><path d="M4 16.8v2.4A1.6 1.6 0 0 0 5.6 20.8h12.8a1.6 1.6 0 0 0 1.6-1.6v-2.4"/></svg>Export CSV</button>
     </div>
   </div>
   <div id="admin-list"></div>
 </div></div>
-<button class="fab-delete" id="admin-fab" style="display:none" onclick="deleteSelectedAdmin()">🗑️ ลบที่เลือก (<span id="admin-fab-n">0</span>)</button>
+<button class="fab-delete" id="admin-fab" style="display:none" onclick="deleteSelectedAdmin()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M4 6.4h16"/><path d="M9.6 6.4V4.7A1.3 1.3 0 0 1 10.9 3.4h2.2a1.3 1.3 0 0 1 1.3 1.3v1.7"/><path d="M6.5 6.4 7.4 20a1.5 1.5 0 0 0 1.5 1.4h6.2a1.5 1.5 0 0 0 1.5-1.4l.9-13.6"/><path d="M10.4 10.4v7M13.6 10.4v7"/></svg>ลบที่เลือก (<span id="admin-fab-n">0</span>)</button>
 
 <div class="pg" id="pg-ranking"><div class="wrap">
 <div class="rep-seg-bar"><button class="rep-seg" data-rep="ranking" onclick="goTab('ranking')">สรุปผล</button><button class="rep-seg" data-rep="compare" onclick="goTab('compare')">เทียบคะแนน</button><button class="rep-seg" data-rep="history" onclick="goTab('history')">ประวัติ</button></div>
@@ -797,6 +995,19 @@ body[data-role="admin"] #logout-fab,body[data-role="inspector"] #logout-fab{disp
 <div id="print-report"><div class="pr-page" id="pr-inner"></div></div>
 <div id="rpv-bar"><span class="rpv-hint">👀 ดูภาพรวมก่อน แล้วค่อยพิมพ์</span><button class="primary" onclick="printFromPreview()">🖨️ พิมพ์ / บันทึก PDF</button><button onclick="closeReportPreview()">✕ ปิด</button></div>
 <div id="rpv-bg" onclick="if(event.target===this)closeReportPreview()"></div>
+<!-- MODAL งานตรวจค้าง: ทำต่อ / เริ่มใหม่ / ยกเลิก -->
+<div class="modal-overlay" id="draft-modal" style="display:none;z-index:1003" onclick="if(event.target===this)draftModalAct('cancel')">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="modal-head">
+      <div class="modal-title">📝 มีงานตรวจค้างอยู่</div>
+      <button class="modal-close" onclick="draftModalAct('cancel')">×</button>
+    </div>
+    <div class="dm-info" id="dm-info"></div>
+    <button class="dm-btn dm-go" onclick="draftModalAct('go')">▶ ทำต่อจากที่ค้าง</button>
+    <button class="dm-btn dm-new" id="dm-new" onclick="draftModalAct('new')">🗑️ เริ่มใหม่ (ทิ้งงานเก่า)</button>
+    <button class="dm-btn dm-cancel" id="dm-cancel" onclick="draftModalAct('cancel')">ยกเลิก</button>
+  </div>
+</div>
 <!-- MODAL รูปมาตรฐาน -->
 <div class="modal-overlay" id="std-modal" style="display:none" onclick="closeModal(event)">
   <div class="modal-box" onclick="event.stopPropagation()">
@@ -821,6 +1032,17 @@ body[data-role="admin"] #logout-fab,body[data-role="inspector"] #logout-fab{disp
   <div id="cmp-ev-card" onclick="event.stopPropagation()" style="background:var(--card);border-radius:16px;max-width:560px;width:100%;margin:auto;padding:16px;box-shadow:0 10px 40px rgba(0,0,0,.3)"></div>
 </div>
 
+<!-- POPUP แจ้งผลหลังกดบันทึก — ไม่ปิดเอง และแตะนอกการ์ดก็ไม่ปิด ต้องกดปุ่มยืนยันเท่านั้น -->
+<div class="modal-overlay" id="save-done" style="display:none;align-items:center;background:rgba(15,20,30,.62);z-index:1004">
+  <div class="sd-card">
+    <div class="sd-ico" id="sd-ico">✅</div>
+    <div class="sd-title" id="sd-title">บันทึกผลการตรวจสำเร็จ</div>
+    <div class="sd-sub" id="sd-sub"></div>
+    <div class="sd-score" id="sd-score"></div>
+    <div class="sd-note" id="sd-note"></div>
+    <button class="sd-btn" id="sd-btn" onclick="saveDoneGo()">ตกลง</button>
+  </div>
+</div>
 <!-- SAVE SPINNER -->
 <div class="modal-overlay" id="save-spinner" style="display:none;align-items:center;background:rgba(15,20,30,.6)">
   <div style="display:flex;flex-direction:column;align-items:center;gap:14px">
@@ -846,39 +1068,98 @@ const AUTH_EMAIL_DOMAIN='@5scheck.app';
 function empToEmail(emp){return String(emp||'').trim().toLowerCase()+AUTH_EMAIL_DOMAIN;}
 try{
   firebase.initializeApp(firebaseConfig);db=firebase.firestore();storage=firebase.storage();
-  firebase.auth().onAuthStateChanged(async function(u){
-    const gate=document.getElementById('login-gate');
-    if(u){
-      // ── ด่านตรวจสิทธิ์: ต้องมี users/{uid} จริง และต้องไม่ถูกปิดใช้งาน ──
-      // สำคัญ: Firebase Email/Password เปิดให้สมัครผ่าน REST API ได้โดยตรง ใครก็สร้าง
-      // บัญชี auth เองได้โดยไม่ผ่านหน้า register() ของแอป บัญชีพวกนั้นจะ "ไม่มี doc"
-      // ใน users/ → ต้องเตะออกเสมอ ไม่งั้นเท่ากับข้ามด่านแอดมินอนุมัติไปเลย
-      // (ไม่บังคับ active===true เพื่อไม่ให้บัญชีรุ่นเก่าที่ไม่มีฟิลด์ active หลุดออกจากระบบ)
-      let prof=null,readErr=null;
-      try{const d=await db.collection('users').doc(u.uid).get();if(d.exists)prof=d.data()||{};}
-      catch(e){readErr=e;console.warn('[auth] โหลดโปรไฟล์ผู้ใช้ไม่สำเร็จ:',e);}
-      if(readErr||!prof||prof.active===false){
-        await firebase.auth().signOut();CURRENT_USER=null;document.body.dataset.role='';
-        if(gate)gate.classList.remove('hide');
-        const er=document.getElementById('lg-err');
-        if(er){
-          if(readErr)er.textContent='ตรวจสอบสิทธิ์ไม่สำเร็จ (เครือข่ายมีปัญหา) — กรุณาลองใหม่อีกครั้ง';
-          else if(!prof)er.textContent='บัญชีนี้ยังไม่ได้ลงทะเบียนในระบบ — ติดต่อแอดมินเพื่อเปิดใช้งาน';
-          else er.textContent=prof.pending?'บัญชีรอแอดมินอนุมัติ — โปรดรอการอนุมัติก่อนเข้าใช้งาน':'บัญชีนี้ถูกปิดใช้งาน — ติดต่อแอดมิน';
-        }
-        return;
-      }
-      CURRENT_USER={uid:u.uid,empId:prof.empId||'',name:prof.name||prof.empId||'ผู้ใช้',role:prof.role==='admin'?'admin':'inspector'};
-      document.body.dataset.role=CURRENT_USER.role;
-      if(gate)gate.classList.add('hide');
-      if(typeof onLoggedIn==='function')onLoggedIn();
-    }else{
-      CURRENT_USER=null;document.body.dataset.role='';
-      try{clearCloudRecs();}catch(e){}  // onAuthStateChanged อาจยิงก่อนสคริปต์รันถึงจุดประกาศตัวแปรแคช
-      if(gate)gate.classList.remove('hide');
+
+  // ── แคชออฟไลน์ของ Firestore ──
+  // ต้องเรียกก่อนคิวรีแรกเสมอ · ไม่มีอันนี้ พอออฟไลน์ get() จะ throw ทันทีเพราะไม่มีอะไรให้ fallback
+  // ล้มเหลวได้เป็นปกติ (เบราว์เซอร์ปิด IndexedDB / เปิดหลายแท็บบนรุ่นเก่า) → ใช้โหมดออนไลน์ล้วนต่อไป
+  try{db.enablePersistence({synchronizeTabs:true}).catch(function(e){console.warn('[firestore] แคชออฟไลน์ใช้ไม่ได้:',(e&&e.code)||e);});}catch(e){}
+
+  // ── ด่านตรวจสิทธิ์ตอนเปิดหน้า ──
+  // สำคัญ: Firebase Email/Password เปิดให้สมัครผ่าน REST API ได้โดยตรง ใครก็สร้างบัญชี auth
+  // เองได้โดยไม่ผ่านหน้า register() ของแอป บัญชีพวกนั้นจะ "ไม่มี doc" ใน users/ → ต้องเตะออกเสมอ
+  // (ไม่บังคับ active===true เพื่อไม่ให้บัญชีรุ่นเก่าที่ไม่มีฟิลด์ active หลุดออกจากระบบ)
+  //
+  // แต่ "อ่านไม่สำเร็จเพราะเน็ต" ไม่ใช่ "ไม่มีสิทธิ์" — ของเดิมเหมารวมแล้ว signOut() ทันที
+  // ซึ่งลบ session ที่เก็บไว้ในเครื่องทิ้ง แค่เน็ตสะดุดตอนรีเฟรชก็ต้องพิมพ์รหัส+PIN ใหม่
+  // ตอนนี้แยกสองกรณีออกจากกัน: เครือข่าย → ลองซ้ำ แล้วคง session ไว้ ไม่เตะออก
+  const NET_CODES=['unavailable','deadline-exceeded','resource-exhausted','internal','cancelled','aborted','unknown','failed-precondition'];
+  function isNetErr(e){
+    const c=String((e&&e.code)||'').replace(/^firestore\//,'');
+    if(NET_CODES.indexOf(c)>=0)return true;
+    return /offline|network|timeout|unavailable|unreachable/i.test(String((e&&e.message)||''));
+  }
+  let authUser=null;      // ผู้ใช้ที่ค้างรอเช็คสิทธิ์ (ไว้ให้ปุ่ม "ลองใหม่" เรียกซ้ำ)
+  let authBusy=false;
+  // สถานะด่าน: '' = ฟอร์ม login · 'checking' = หน้ารอ · 'neterr' = เน็ตพัง · 'hide' = ผ่านแล้ว
+  function gateState(cls){
+    const g=document.getElementById('login-gate');if(!g)return;
+    g.classList.remove('checking','neterr','hide');
+    if(cls)g.classList.add(cls);
+  }
+  async function authGate(u,attempt){
+    authBusy=true;
+    if(!attempt)gateState('checking');
+    let prof=null,err=null;
+    try{const d=await db.collection('users').doc(u.uid).get();if(d.exists)prof=d.data()||{};}
+    catch(e){err=e;}
+    if(err&&isNetErr(err)){
+      // ลองซ้ำเอง 3 ครั้ง (ทันที → 0.8 วิ → 2.5 วิ) ก่อนจะรบกวนผู้ใช้
+      if(attempt<2){setTimeout(function(){authGate(u,attempt+1);},attempt===0?800:2500);return;}
+      authUser=u;authBusy=false;
+      console.warn('[auth] ตรวจสอบสิทธิ์ไม่สำเร็จเพราะเครือข่าย — คง session ไว้',(err&&err.code)||err);
+      gateState('neterr');
+      return;
     }
+    authBusy=false;
+    if(err||!prof||prof.active===false){
+      await firebase.auth().signOut();CURRENT_USER=null;document.body.dataset.role='';
+      authUser=null;gateState('');
+      const er=document.getElementById('lg-err');
+      if(er){
+        if(err)er.textContent='ตรวจสอบสิทธิ์ไม่สำเร็จ — กรุณาเข้าสู่ระบบใหม่';
+        else if(!prof)er.textContent='บัญชีนี้ยังไม่ได้ลงทะเบียนในระบบ — ติดต่อแอดมินเพื่อเปิดใช้งาน';
+        else er.textContent=prof.pending?'บัญชีรอแอดมินอนุมัติ — โปรดรอการอนุมัติก่อนเข้าใช้งาน':'บัญชีนี้ถูกปิดใช้งาน — ติดต่อแอดมิน';
+      }
+      return;
+    }
+    authUser=null;
+    CURRENT_USER={uid:u.uid,empId:prof.empId||'',name:prof.name||prof.empId||'ผู้ใช้',role:prof.role==='admin'?'admin':'inspector'};
+    document.body.dataset.role=CURRENT_USER.role;
+    gateState('hide');
+    if(typeof onLoggedIn==='function')onLoggedIn();
+  }
+  window.retryAuthGate=function(){if(authUser)authGate(authUser,0);};
+  firebase.auth().onAuthStateChanged(function(u){
+    if(u){authGate(u,0);return;}
+    authUser=null;authBusy=false;CURRENT_USER=null;document.body.dataset.role='';
+    try{clearCloudRecs();}catch(e){}  // onAuthStateChanged อาจยิงก่อนสคริปต์รันถึงจุดประกาศตัวแปรแคช
+    gateState('');
   });
-}catch(e){console.warn('[firebase] init failed — จะบันทึกลงเครื่องอย่างเดียว',e);const g=document.getElementById('login-gate');if(g)g.classList.add('hide');}
+  // กันหน้ารอค้างถาวร: ถ้า Firebase ไม่ตอบใน 10 วิ (สคริปต์โดนบล็อก) ให้โชว์ฟอร์ม login
+  setTimeout(function(){
+    const g=document.getElementById('login-gate');
+    if(g&&g.classList.contains('checking')&&!authBusy)gateState('');
+  },10000);
+}catch(e){console.warn('[firebase] init failed — จะบันทึกลงเครื่องอย่างเดียว',e);const g=document.getElementById('login-gate');if(g)g.classList.add('hide');setTimeout(function(){try{unlockInspectorField();restoreDraftOnce();}catch(_){}},0);}
+// ── ตั้งค่าหน้าล็อกอินตอนโหลด ──
+// ปุ่ม "จดจำการเข้าสู่ระบบ" เดิมเป็นปุ่มหลอก: ไม่มีโค้ดบรรทัดไหนอ่านค่ามันเลย
+const LG_KEEP_KEY='5s_keep_login';
+(function initLoginGateUI(){
+  const box=document.getElementById('lg-remember');
+  if(box){
+    let v=null;try{v=localStorage.getItem(LG_KEEP_KEY);}catch(e){}
+    box.checked=(v===null?true:v==='1');   // ค่าเริ่มต้น = จดจำไว้
+    box.addEventListener('change',function(){try{localStorage.setItem(LG_KEEP_KEY,box.checked?'1':'0');}catch(e){}});
+  }
+  // โลโก้หน้ารอใช้รูปเดียวกับการ์ดล็อกอิน (เป็น base64 ก้อนใหญ่ ไม่ควรก๊อปสองที่)
+  const lg=document.querySelector('#login-card .lg-logo'),sp=document.querySelector('#lg-splash .lg-logo');
+  if(lg&&sp)sp.src=lg.src;
+  // เบราว์เซอร์ในแอป (LINE ฯลฯ) บางรุ่นปิด IndexedDB → Firebase เก็บ session ไม่ได้ รีเฟรชทีไรหลุด
+  try{
+    const w=document.getElementById('lg-inapp');
+    if(w&&typeof isInAppBrowser==='function'&&isInAppBrowser())w.style.display='block';
+  }catch(e){}
+})();
 // ── ฟังก์ชันล็อกอิน / ออกจากระบบ / หลังล็อกอิน ──
 async function doLogin(){
   const emp=(document.getElementById('lg-emp').value||'').trim();
@@ -890,6 +1171,13 @@ async function doLogin(){
   if(!db){err.textContent='เชื่อมต่อระบบไม่ได้ กรุณาลองใหม่';return;}
   btn.disabled=true;btn.textContent='กำลังเข้าสู่ระบบ…';
   try{
+    // จดจำการเข้าสู่ระบบ: LOCAL = อยู่ยาวจนกดออกเอง · SESSION = ปิดแท็บแล้วหลุด
+    // ต้องตั้งก่อน signIn เสมอ ไม่งั้น session ที่เพิ่งสร้างจะยังใช้ค่าเดิม
+    try{
+      const keep=!!((document.getElementById('lg-remember')||{}).checked);
+      const P=firebase.auth.Auth.Persistence;
+      await firebase.auth().setPersistence(keep?P.LOCAL:P.SESSION);
+    }catch(e){console.warn('[auth] ตั้งค่าการจดจำไม่สำเร็จ:',e);}
     await firebase.auth().signInWithEmailAndPassword(empToEmail(emp),pin);
     document.getElementById('lg-pin').value='';
   }catch(e){
@@ -932,9 +1220,16 @@ function doLogout(){try{firebase.auth().signOut();}catch(e){}}
 function toggleUserMenu(e){if(e)e.stopPropagation();const b=document.getElementById('tb-user'),m=document.getElementById('tb-menu');if(!b||!m)return;const open=m.classList.toggle('show');b.classList.toggle('open',open);}
 document.addEventListener('click',function(e){const w=e.target.closest('.tb-user-wrap');if(!w){const m=document.getElementById('tb-menu'),b=document.getElementById('tb-user');if(m)m.classList.remove('show');if(b)b.classList.remove('open');}});
 function onLoggedIn(){
-  try{loadAppConfig().then(()=>{try{loadCriteriaSets();}catch(e){}});loadRefImages();loadInspectors();resyncPending();invalidateCloudRecs();if(typeof rHome==='function')rHome();}catch(e){}
-  const fi=document.getElementById('f-insp');
-  if(fi&&CURRENT_USER&&CURRENT_USER.name&&!fi.value)fi.value=CURRENT_USER.name;
+  // กู้คืนงานค้างหลังโหลด หน่วยงาน/พื้นที่/รอบ/เกณฑ์ เสร็จเท่านั้น
+  // ไม่งั้น select ยังไม่มี <option> ค่าที่กู้คืนกลับมาจะหายเงียบ ๆ
+  try{
+    loadAppConfig().then(async()=>{
+      try{await loadCriteriaSets();}catch(e){}
+      restoreDraftOnce();
+    }).catch(()=>restoreDraftOnce());
+    loadRefImages();loadInspectors();resyncPending();invalidateCloudRecs();if(typeof rHome==='function')rHome();
+  }catch(e){restoreDraftOnce();}
+  syncInspectorField();
   const nm=document.getElementById('me-name');if(nm&&CURRENT_USER)nm.textContent=CURRENT_USER.name+(CURRENT_USER.role==='admin'?' (แอดมิน)':'');
   const tn=document.getElementById('tb-name');if(tn&&CURRENT_USER)tn.textContent=CURRENT_USER.name||'';
 }
@@ -1309,38 +1604,199 @@ const DRAFT_KEY='5s_draft';
 let inspecting=false,_draftT=null;
 function saveDraft(){
   if(!inspecting||viewMode)return;
-  const form={};['f-dept','f-insp','f-area','f-custom','f-date','f-round'].forEach(id=>{const el=document.getElementById(id);if(el)form[id]=el.value;});
-  const base={area,cur,sc,nt,form,ts:Date.now()};
+  const base={area,cur,sc,nt,form:readInfoForm(),ts:Date.now()};
   try{localStorage.setItem(DRAFT_KEY,JSON.stringify({...base,ph}));}
   catch(e){try{localStorage.setItem(DRAFT_KEY,JSON.stringify({...base,ph:{},noPhotos:true}));}catch(e2){console.warn('[draft] save failed:',e2);}}
+  try{updateDraftBadge();}catch(e){}
 }
 function saveDraftSoon(){clearTimeout(_draftT);_draftT=setTimeout(saveDraft,700);}
-function clearDraft(){inspecting=false;try{localStorage.removeItem(DRAFT_KEY);}catch(e){}}
-function restoreDraft(){
-  let d;try{d=JSON.parse(localStorage.getItem(DRAFT_KEY)||'null');}catch(e){d=null;}
-  if(!d||!d.sc)return;
-  const chosen=Object.values(d.sc).filter(v=>v!==-1).length;
-  if(!chosen){clearDraft();return;}
-  const an=d.area&&ANAME[d.area]?ANAME[d.area]:(d.area||'พื้นที่');
-  if(!confirm('พบการตรวจที่ยังทำค้างไว้:\n'+an+' · เลือกไปแล้ว '+chosen+'/'+(IT[d.area]?IT[d.area].length:25)+' ข้อ\n\nกด "ตกลง" เพื่อทำต่อ · "ยกเลิก" เพื่อเริ่มใหม่')){clearDraft();return;}
+function clearDraft(){inspecting=false;_liveStash=null;try{localStorage.removeItem(DRAFT_KEY);}catch(e){}try{updateDraftBadge();}catch(e){}}
+// ───── งานตรวจค้าง (draft): อ่าน · สรุป · ถามก่อนทับ · ทำต่อ ─────
+// หลักการ: งานที่ยังไม่ได้บันทึก จะหายได้ก็ต่อเมื่อผู้ใช้สั่งทิ้งเองเท่านั้น — ทุกทางที่จะทับต้องถามก่อน
+const INFO_FIELDS=['f-dept','f-insp','f-area','f-custom','f-date','f-round'];
+function readInfoForm(){const f={};INFO_FIELDS.forEach(function(id){const el=document.getElementById(id);if(el)f[id]=el.value;});return f;}
+function writeInfoForm(f){Object.keys(f||{}).forEach(function(id){const el=document.getElementById(id);if(el)el.value=f[id];});}
+// คืนดราฟต์ที่ "มีของจริง" (ให้คะแนนไปแล้วอย่างน้อย 1 ข้อ) · ไม่มี = null
+function getDraft(){
+  let d;try{d=JSON.parse(localStorage.getItem(DRAFT_KEY)||'null');}catch(e){return null;}
+  if(!d||!d.sc)return null;
+  const chosen=Object.values(d.sc).filter(function(v){return v!==-1;}).length;
+  if(!chosen)return null;
+  d._chosen=chosen;
+  d._total=((IT[d.area]||[]).length)||25;
+  return d;
+}
+function draftAgo(ts){
+  const m=Math.floor((Date.now()-(Number(ts)||0))/60000);
+  if(!isFinite(m)||m<0)return '';
+  if(m<1)return 'เมื่อสักครู่';
+  if(m<60)return 'เมื่อ '+m+' นาทีที่แล้ว';
+  const h=Math.floor(m/60);
+  if(h<24)return 'เมื่อ '+h+' ชั่วโมงที่แล้ว';
+  return 'เมื่อ '+Math.floor(h/24)+' วันที่แล้ว';
+}
+function draftLine(d){
+  const f=(d&&d.form)||{};
+  const an=(d.area==='Custom')?(f['f-custom']||'พื้นที่อื่น'):(ANAME[d.area]||d.area||'พื้นที่');
+  const parts=[an];
+  if(f['f-dept'])parts.push(deptName(f['f-dept']));
+  if(f['f-round'])parts.push(/^รอบ/.test(String(f['f-round']).trim())?f['f-round']:('รอบ '+f['f-round']));
+  return escA(parts.join(' · '));
+}
+// จุดส้มบนแท็บ "ตรวจ" เมื่อมีงานค้าง
+function updateDraftBadge(){
+  const b=document.getElementById('t-inspect');
+  if(b)b.classList.toggle('has-draft',!!getDraft());
+}
+// การ์ดงานค้างบนหน้าหลัก — เห็นได้โดยไม่ต้องรีโหลดแอป
+function renderDraftCard(){
+  const el=document.getElementById('draft-card');
+  updateDraftBadge();
+  if(!el)return;
+  const d=getDraft();
+  if(!d){el.innerHTML='';return;}
+  el.innerHTML='<div class="draft-card">'
+    +'<div class="dc-ico">📝</div>'
+    +'<div class="dc-body">'
+    +'<div class="dc-t">'+(inspecting?'กำลังตรวจอยู่':'งานตรวจค้างอยู่')+' — ยังไม่ได้บันทึก</div>'
+    +'<div class="dc-s">'+draftLine(d)+' · <b>'+d._chosen+'/'+d._total+'</b> ข้อ · บันทึกอัตโนมัติ'+(draftAgo(d.ts)?' '+draftAgo(d.ts):'')+'</div>'
+    +'</div>'
+    +'<div class="dc-btns">'
+    +'<button class="dc-go" onclick="resumeDraftFromCard()">ทำต่อ</button>'
+    +'<button class="dc-drop" onclick="discardDraftAsk()">ทิ้ง</button>'
+    +'</div></div>';
+}
+// ───── กล่องถาม 3 ทาง ─────
+// mode 'launch' = เปิดแอปมาเจงานค้าง · 'new' = กำลังจะเริ่มงานใหม่ทับของเก่า
+let _dmMode='new';
+function openDraftModal(d,mode){
+  if(!d)return;
+  _dmMode=mode||'new';
+  const info=document.getElementById('dm-info');
+  if(info)info.innerHTML='<b>'+draftLine(d)+'</b><br>ให้คะแนนไปแล้ว <b>'+d._chosen+'/'+d._total+'</b> ข้อ'+(draftAgo(d.ts)?' · บันทึกอัตโนมัติ'+draftAgo(d.ts):'')+'<br><b style="color:#B91C1C">ยังไม่ได้บันทึกเข้าระบบ</b> — ถ้าเริ่มใหม่ งานนี้จะหายถาวร';
+  const bn=document.getElementById('dm-new'),bc=document.getElementById('dm-cancel');
+  if(bn)bn.innerHTML=(_dmMode==='launch')?'🗑️ ทิ้งงานเก่า':'🗑️ เริ่มใหม่ (ทิ้งงานเก่า)';
+  if(bc)bc.textContent=(_dmMode==='launch')?'ไว้ทีหลัง':'ยกเลิก';
+  const m=document.getElementById('draft-modal');
+  if(m){m.style.display='flex';document.body.style.overflow='hidden';}
+}
+function closeDraftModal(){
+  const m=document.getElementById('draft-modal');
+  if(m)m.style.display='none';
+  document.body.style.overflow='';
+}
+function draftModalAct(a){
+  closeDraftModal();
+  if(a==='go'){const d=getDraft();if(d){resumeDraft(d);return;}}
+  else if(a==='new'){
+    clearDraft();
+    if(_dmMode==='launch'){showToast('ทิ้งงานตรวจค้างแล้ว');if(typeof rHome==='function')rHome();}
+    else startInspect();
+    renderDraftCard();
+    return;
+  }
+  // ยกเลิก / ไว้ทีหลัง = ไม่แตะอะไร งานค้างยังอยู่ครบ
+  renderDraftCard();
+}
+function resumeDraftFromCard(){const d=getDraft();if(d)resumeDraft(d);else renderDraftCard();}
+function discardDraftAsk(){
+  const d=getDraft();if(!d)return;
+  if(!confirm('ทิ้งงานตรวจค้าง '+d._chosen+'/'+d._total+' ข้อ ใช่ไหม?\nข้อมูลจะหายถาวร กู้คืนไม่ได้'))return;
+  clearDraft();init();cur=0;showSt(0);
+  renderDraftCard();showToast('ทิ้งงานตรวจค้างแล้ว');
+  if(typeof rHome==='function')rHome();
+}
+// ด่านก่อนทับงานค้าง — ปุ่ม "เริ่มตรวจ" หน้าหลัก และแท็บ "ตรวจ"
+function startInspectGuarded(){
+  const d=getDraft();
+  if(d){openDraftModal(d,'new');return;}
+  startInspect();
+}
+function goInspectTab(){
+  if(!inspecting&&!viewMode&&!editId){
+    const d=getDraft();
+    if(d){openDraftModal(d,'new');return;}
+  }
+  goTab('inspect');
+}
+// ───── เก็บงานตรวจสดไว้ก่อนไปดู/แก้ใบเก่า แล้วคืนให้ตอนออก ─────
+// เดิม openAdminRecord()/exitViewMode() เรียก init() ล้าง sc ทิ้ง — คนที่ตรวจค้างแล้วแวะดูใบเก่า งานหายทั้งจอ
+let _liveStash=null;
+function stashLive(){
+  if(!inspecting||viewMode||editId)return;
+  _liveStash={area:area,cur:cur,sc:sc,nt:nt,ph:ph,form:readInfoForm()};
+}
+function restoreLive(){
+  const st=_liveStash;if(!st)return false;
+  _liveStash=null;
+  area=IT[st.area]?st.area:'Office';
+  sc=st.sc;nt=st.nt;ph=st.ph;
+  fillAreaSelect();fillDeptSelects();
+  selArea(area);
+  writeInfoForm(st.form||{});
+  fillRoundSelect((st.form&&st.form['f-round'])||'');
+  syncInspectorField();
+  cur=Math.min(Math.max(parseInt(st.cur)||0,0),AN()-1);
+  inspecting=true;
+  return true;
+}
+function leaveRecordMode(){
+  if(!restoreLive())return false;
+  showSt(1);rItem();setNbSub2();uPb();uMini();
+  return true;
+}
+// ───── กู้คืนงานค้างจริง ─────
+function resumeDraft(d){
+  if(!d)return false;
+  // ออกจากโหมดดู/แก้ใบเก่าก่อน ไม่งั้น goTab() จะย้อนกลับมา init() ล้างของที่เพิ่งกู้คืน
+  _liveStash=null;
+  if(viewMode)setViewMode(false);
+  viewCrit=null;
+  if(editId){editId=null;setEditMode(false);}
   area=IT[d.area]?d.area:'Office';
   init();
-  Object.keys(d.sc).forEach(i=>{sc[i]=d.sc[i];});
-  if(d.nt)Object.keys(d.nt).forEach(i=>{nt[i]=d.nt[i];});
-  if(d.ph)Object.keys(d.ph).forEach(i=>{if(Array.isArray(d.ph[i]))ph[i]=d.ph[i];});
+  Object.keys(d.sc).forEach(function(i){sc[i]=d.sc[i];});
+  if(d.nt)Object.keys(d.nt).forEach(function(i){nt[i]=d.nt[i];});
+  if(d.ph)Object.keys(d.ph).forEach(function(i){if(Array.isArray(d.ph[i]))ph[i]=d.ph[i];});
+  // ต้องสร้าง <option> ให้ครบก่อน ถึงค่อยยัดค่าเก่ากลับเข้าไป (ดู BUG-8)
+  fillAreaSelect();fillDeptSelects();
   selArea(area);
-  const form=d.form||{};Object.keys(form).forEach(id=>{const el=document.getElementById(id);if(el)el.value=form[id];});
-  fillRoundSelect(form['f-round']||'');
+  writeInfoForm(d.form||{});
+  fillRoundSelect((d.form&&d.form['f-round'])||'');
+  syncInspectorField();
   cur=Math.min(Math.max(parseInt(d.cur)||0,0),AN()-1);
   inspecting=true;
-  goTab('inspect');showSt(1);rItem();setNbSub2();
+  goTab('inspect');
+  // กู้คืนแล้วแต่ข้อมูลหัวกระดาษไม่ครบ = ต้องให้เลือกใหม่ก่อน ห้ามปล่อยผ่าน
+  const missD=validateInfoForm();
+  if(missD.length){
+    showSt(0);setNbSub('กรอกข้อมูลก่อนเริ่ม');setPb(0,0);
+    focusFirstErr(missD);
+    showToast('⚠️ กู้คืนงานตรวจแล้ว แต่ '+missD.map(function(m){return m.label;}).join(' · ')+' หายไป — เลือกใหม่แล้วกด "เริ่มตรวจ" เพื่อทำต่อได้เลย',6000);
+    renderDraftCard();
+    return true;
+  }
+  showSt(1);rItem();setNbSub2();uPb();uMini();
   showToast(d.noPhotos?'ℹ️ กู้คืนงานตรวจค้างแล้ว (รูปบางส่วนกู้ไม่ได้ เพราะพื้นที่เครื่องเต็มตอนนั้น)':'✅ กู้คืนงานตรวจที่ค้างไว้แล้ว — ทำต่อได้เลย');
+  renderDraftCard();
+  return true;
+}
+// เรียกได้ครั้งเดียวต่อการเปิดแอป 1 ครั้ง — ใช้ window แทน let เพราะมีผู้เรียกจากโค้ดส่วนที่รันก่อนบรรทัดนี้ (TDZ)
+function restoreDraftOnce(){
+  if(window._draftRestored)return;
+  window._draftRestored=true;
+  try{
+    const d=getDraft();
+    renderDraftCard();
+    if(d)openDraftModal(d,'launch');
+    else if(localStorage.getItem(DRAFT_KEY))clearDraft();  // ดราฟต์ที่ยังไม่ได้ให้คะแนนเลย = ทิ้งได้
+  }catch(e){console.warn('[draft] กู้คืนงานตรวจค้างไม่สำเร็จ:',e);}
 }
 init();
 
 function goTab(t){
   if(viewMode)exitViewMode();
-  if(editId){editId=null;setEditMode(false);viewCrit=null;}
+  if(editId){editId=null;setEditMode(false);viewCrit=null;if(!leaveRecordMode()){init();cur=0;showSt(0);}}
   document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
   document.querySelectorAll('.tb').forEach(b=>b.classList.remove('on'));
   document.getElementById('pg-'+t).classList.add('on');document.body.dataset.tab=t;
@@ -1531,31 +1987,99 @@ function selArea(a){
   document.getElementById('fhead').style.background=ACOL[a];
   fillRoundSelect(); // รอบตรวจผูกกับพื้นที่ได้ → เปลี่ยนพื้นที่ต้องกรองรายการรอบใหม่
 }
-function startInspect(){cur=0;init();inspecting=false;fillAreaSelect();fillRoundSelect('');selArea(area);showSt(0);goTab('inspect');setNbSub('กรอกข้อมูลก่อนเริ่ม');setPb(0,0);}
+function startInspect(){cur=0;init();inspecting=false;_liveStash=null;clearInfoErrs();fillAreaSelect();fillDeptSelects();fillRoundSelect('');selArea(area);syncInspectorField();showSt(0);goTab('inspect');setNbSub('กรอกข้อมูลก่อนเริ่ม');setPb(0,0);}
+// ───── แจ้งเตือนช่องที่ยังไม่ได้กรอก: กรอบแดงกระพริบ + ข้อความใต้ช่อง ─────
+// ใช้ร่วมกันทั้งตอนกด "เริ่มตรวจ", ตอนกู้คืนงานค้าง และตอนกดบันทึกผล — สูตรเดียว ไม่มีทางรอด
+const FIELD_TIP={
+  'f-area':'⚠️ กรุณาเลือกพื้นที่ตรวจ',
+  'f-dept':'⚠️ กรุณาเลือกหน่วยงาน',
+  'f-insp':'⚠️ ไม่พบชื่อผู้ใช้ — เข้าสู่ระบบใหม่',
+  'f-round':'⚠️ กรุณาเลือกรอบการตรวจ',
+  'f-custom':'⚠️ กรุณาระบุชื่อพื้นที่'
+};
+const INFO_REQUIRED=[['f-area','พื้นที่ตรวจ'],['f-dept','หน่วยงาน'],['f-insp','ผู้ตรวจ'],['f-round','รอบการตรวจ']];
+function fieldWrap(el){return (el&&el.closest)?el.closest('.field'):null;}
+function clearFieldErr(el){
+  if(typeof el==='string')el=document.getElementById(el);
+  if(!el)return;
+  el.classList.remove('inp-err','inp-blink');
+  const w=fieldWrap(el);if(w)w.classList.remove('has-err');
+}
+function markFieldErr(id,msg){
+  const el=document.getElementById(id);if(!el)return null;
+  const w=fieldWrap(el);
+  if(w){
+    w.classList.add('has-err');
+    let tip=w.querySelector('.ftip');
+    if(!tip){tip=document.createElement('div');tip.className='ftip';w.appendChild(tip);}
+    tip.textContent=msg||FIELD_TIP[id]||'⚠️ กรุณากรอกข้อมูล';
+  }
+  el.classList.add('inp-err');
+  // ถอดคลาสแล้ว reflow ก่อนใส่กลับ — ไม่งั้นกดซ้ำรอบสองแล้วจะไม่กระพริบซ้ำ
+  el.classList.remove('inp-blink');void el.offsetWidth;el.classList.add('inp-blink');
+  return el;
+}
+function clearInfoErrs(){INFO_REQUIRED.forEach(function(x){clearFieldErr(x[0]);});clearFieldErr('f-custom');}
+// ตรวจช่องบังคับของหน้า "ข้อมูลการตรวจ" — คืนรายการช่องที่ยังว่าง (ทำเครื่องหมายให้แล้ว)
+function validateInfoForm(){
+  const req=INFO_REQUIRED.slice();
+  const ae=document.getElementById('f-area');
+  if(ae&&ae.value==='Custom')req.push(['f-custom','ชื่อพื้นที่']);
+  const miss=[];
+  req.forEach(function(p){
+    const id=p[0],label=p[1];
+    const el=document.getElementById(id);if(!el)return;
+    if(!(el.value||'').trim()){markFieldErr(id);miss.push({id:id,label:label});}
+    else clearFieldErr(el);
+  });
+  return miss;
+}
+function focusFirstErr(miss){
+  if(!miss||!miss.length)return;
+  const el=document.getElementById(miss[0].id);if(!el)return;
+  try{el.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){try{el.scrollIntoView();}catch(_){}}
+  if(!el.readOnly)setTimeout(function(){try{el.focus({preventScroll:true});}catch(e){try{el.focus();}catch(_){}}},200);
+}
+// ชื่อผู้ตรวจ = ชื่อบัญชีที่เข้าสู่ระบบเสมอ (ช่องนี้ readonly)
+// เหตุผล: ชื่อที่พิมพ์เองคนละแบบ (เว้นวรรค/คำนำหน้า) ทำให้ผลตรวจของคนเดียวถูกนับเป็นคนละคนตอนรวมคะแนน
+function syncInspectorField(){
+  const fi=document.getElementById('f-insp');
+  if(!fi)return;
+  if(CURRENT_USER&&CURRENT_USER.name){fi.value=CURRENT_USER.name;clearFieldErr(fi);}
+}
+// ไม่มี Firebase ให้ล็อกอิน (ออฟไลน์ล้วน / โหลด SDK ไม่ขึ้น) = ไม่มีชื่อผู้ใช้ให้ดึง
+// ต้องคืนช่องให้พิมพ์เอง ไม่งั้นจะกด "เริ่มตรวจ" ไม่ได้เลย
+function unlockInspectorField(){
+  const fi=document.getElementById('f-insp');
+  if(fi){
+    fi.readOnly=false;fi.classList.remove('inp-lock');
+    fi.setAttribute('list','insp-list');
+    fi.placeholder='เลือกหรือพิมพ์ชื่อ';
+    fi.title='';
+    fi.oninput=function(){clearFieldErr(this);};
+  }
+  const lk=document.getElementById('f-insp-lock');if(lk)lk.style.display='none';
+}
 function startItems(){
   // ยังไม่มีรอบที่แอดมินเปิดไว้ = เลือกไม่ได้ ต้องบอกให้ชัดว่าต้องไปทำอะไรต่อ
   const rs=document.getElementById('f-round');
   if(rs&&!(rs.value||'').trim()&&!activeRounds().length){
-    rs.classList.add('inp-err');
+    markFieldErr('f-round');
     const admin=!!(CURRENT_USER&&CURRENT_USER.role==='admin');
     const areaOnly=activeRounds('').length>0;  // มีรอบเปิดอยู่ แต่ไม่มีรอบไหนผูกกับพื้นที่นี้
     showToast((areaOnly?'⚠️ ยังไม่มีรอบตรวจสำหรับพื้นที่นี้':'⚠️ ยังไม่มีรอบตรวจ')+(admin?' — ตั้งค่าได้ที่ ตั้งค่าระบบ > รอบการตรวจ':' — ติดต่อแอดมินให้สร้าง/เปิดรอบก่อน'));
     return;
   }
-  const req=[['f-area','พื้นที่ตรวจ'],['f-dept','หน่วยงาน'],['f-insp','ผู้ตรวจ'],['f-round','รอบการตรวจ']];
-  const miss=[];let firstMissId='';
-  req.forEach(([id,label])=>{
-    const el=document.getElementById(id);
-    const empty=!(el.value||'').trim();
-    el.classList.toggle('inp-err',empty);
-    if(empty){miss.push(label);if(!firstMissId)firstMissId=id;}
-  });
+  const miss=validateInfoForm();
   if(miss.length){
-    showToast('⚠️ กรุณาเลือก/กรอก '+miss.join(' และ ')+' ก่อนเริ่มตรวจ');
-    const fm=document.getElementById(firstMissId);if(fm)fm.focus();
+    showToast('⚠️ ยังกรอกไม่ครบ: '+miss.map(function(m){return m.label;}).join(' · ')+' — ดูช่องที่กรอบแดง');
+    focusFirstErr(miss);
     return;
   }
-  cur=0;inspecting=true;showSt(1);rItem();setNbSub2();saveDraft();
+  // กลับมาหน้ากรอกข้อมูลระหว่างตรวจแล้วกดต่อ — ต้องกลับไปข้อเดิม ไม่ใช่ข้อ 1
+  if(!inspecting)cur=0;
+  cur=Math.min(Math.max(cur,0),AN()-1);
+  inspecting=true;showSt(1);rItem();setNbSub2();saveDraft();
 }
 function showSt(s){
   document.getElementById('st-info').style.display=s===0?'block':'none';
@@ -2057,6 +2581,49 @@ function cmpPrintReport(){
   requestAnimationFrame(()=>{fitPrintPage();requestAnimationFrame(()=>window.print());});
 }
 function levelLabel(t,pr){return levelOf(t,pr==null?null:pr).lv;}
+// ───── ป๊อปอัปแจ้งผลหลังกดบันทึก ─────
+// แทน toast เดิมที่ขึ้นมุมล่างแล้วหายเอง — ผลการบันทึกคือจุดที่ผู้ตรวจต้องเห็นแน่ จึงบังคับให้กดรับทราบ
+// ไม่ปิดเองทุกกรณี — ผู้ใช้ต้องกดยืนยันเอง ถึงค่อยพาไปหน้าถัดไป
+// (รองรับ auto ไว้ในตัวฟังก์ชัน เผื่ออนาคต แต่ตอนนี้ไม่มีจุดไหนส่ง auto>0)
+let _sdAct=null,_sdT=null;
+function closeSaveDone(){
+  if(_sdT){clearTimeout(_sdT);_sdT=null;}
+  const m=document.getElementById('save-done');
+  if(m)m.style.display='none';
+  document.body.style.overflow='';
+}
+function saveDoneGo(){
+  const fn=_sdAct;_sdAct=null;
+  closeSaveDone();
+  if(typeof fn==='function'){try{fn();}catch(e){console.warn('[save] หลังปิดป๊อปอัปไม่สำเร็จ:',e);}}
+}
+// o: {kind:'ok'|'warn'|'err', title, sub, scoreHtml, note, btn, auto(ms), go(fn)}
+function showSaveDone(o){
+  o=o||{};
+  const m=document.getElementById('save-done');
+  if(!m){if(typeof o.go==='function')o.go();return;}   // ไม่มี markup = ไม่ค้างผู้ใช้ ไปหน้าต่อเลย
+  const kind=o.kind||'ok';
+  const ICO={ok:'✅',warn:'⚠️',err:'❌'};
+  const IBG={ok:'#DCFCE7',warn:'#FEF3C7',err:'#FEE2E2'};
+  const NBG={ok:'#EFF6FF',warn:'#FFFBEB',err:'#FEF2F2'};
+  const NFG={ok:'#1D4ED8',warn:'#92400E',err:'#B91C1C'};
+  const NBD={ok:'#BFDBFE',warn:'#FDE68A',err:'#FECACA'};
+  const ic=document.getElementById('sd-ico');
+  if(ic){ic.textContent=ICO[kind];ic.style.background=IBG[kind];}
+  const ti=document.getElementById('sd-title');if(ti)ti.textContent=o.title||'';
+  const su=document.getElementById('sd-sub');if(su){su.innerHTML=o.sub||'';su.style.display=o.sub?'':'none';}
+  const scEl=document.getElementById('sd-score');if(scEl){scEl.innerHTML=o.scoreHtml||'';scEl.style.display=o.scoreHtml?'':'none';}
+  const nt=document.getElementById('sd-note');
+  if(nt){
+    nt.innerHTML=o.note||'';nt.style.display=o.note?'':'none';
+    nt.style.background=NBG[kind];nt.style.color=NFG[kind];nt.style.border='1px solid '+NBD[kind];
+  }
+  const bt=document.getElementById('sd-btn');if(bt)bt.textContent=o.btn||'ตกลง';
+  _sdAct=(typeof o.go==='function')?o.go:null;
+  m.style.display='flex';document.body.style.overflow='hidden';
+  if(_sdT){clearTimeout(_sdT);_sdT=null;}
+  if(o.auto>0)_sdT=setTimeout(saveDoneGo,o.auto);
+}
 function showSpinner(on,label){
   const el=document.getElementById('save-spinner');
   if(label)document.getElementById('save-spinner-lbl').textContent=label;
@@ -2135,6 +2702,15 @@ async function saveResult(){
   const un=getUnscored();
   if(un.length){showToast('⚠️ ยังประเมินไม่ครบ '+un.length+' ข้อ — ประเมินให้ครบก่อนบันทึก');cur=un[0];showSt(1);rItem();setNbSub2();return;}
   if(getScored().length===0){showToast('⚠️ ต้องให้คะแนนอย่างน้อย 1 ข้อ ก่อนบันทึก (ติ๊ก NA ทั้งหมดบันทึกไม่ได้)');return;}
+  // ด่านสุดท้าย: ใบที่ขาดหน่วยงาน/รอบ/ผู้ตรวจ จับกลุ่มกับผู้ตรวจคนอื่นไม่ได้
+  // สุดท้ายจะกลายเป็นใบลอย ๆ ที่เอาไปรวมคะแนนของหน่วยงานไม่ได้ — กันไว้ตั้งแต่ก่อนเขียน
+  const missInfo=validateInfoForm();
+  if(missInfo.length){
+    showSt(0);setNbSub('กรอกข้อมูลก่อนเริ่ม');
+    focusFirstErr(missInfo);
+    showToast('⚠️ บันทึกไม่ได้ — ยังขาด '+missInfo.map(function(m){return m.label;}).join(' · ')+' ซึ่งจำเป็นสำหรับการรวมคะแนน',6000);
+    return;
+  }
   const btn=document.getElementById('btn-save');
   if(btn)btn.disabled=true;
   const editing=!!editId;
@@ -2160,31 +2736,78 @@ async function saveResult(){
     const hi=hist.findIndex(h=>h&&String(h.id)===String(editId));
     if(hi>=0)hist[hi]=rec;
     const stored=persistHist();
+    showSpinner(true,'กำลังซิงก์ขึ้นคลาวด์...');
     const result=await syncToFirestore(rec);
     rec.synced=!!(result&&result.ok);
     if(stored&&rec.synced)persistHist();
     delete adminItemsCache[editId];
     showSpinner(false);
     if(btn)btn.disabled=false;
-    showToast(rec.synced?'✅ บันทึกการแก้ไขเรียบร้อยแล้ว':'⚠️ แก้ไขในเครื่องแล้ว แต่ซิงก์คลาวด์ไม่สำเร็จ — ระบบจะซิงก์ให้เมื่อกลับมาออนไลน์');
-    goTab('admin');
+    showSaveDone({
+      kind:rec.synced?'ok':'warn',
+      title:rec.synced?'บันทึกการแก้ไขสำเร็จ':'แก้ไขในเครื่องแล้ว',
+      sub:saveDoneSub(rec),
+      scoreHtml:saveDoneScore(rec),
+      note:rec.synced?'':'ยังซิงก์ขึ้นคลาวด์ไม่สำเร็จ — ระบบจะซิงก์ให้เองเมื่อกลับมาออนไลน์',
+      btn:'✓ ตกลง — กลับหน้าประวัติการตรวจ',
+      auto:0,
+      go:function(){goTab('admin');}
+    });
     return;
   }
   hist.unshift(rec);
   if(hist.length>50)hist=hist.slice(0,50);
   const stored=persistHist();
+  showSpinner(true,'กำลังซิงก์ขึ้นคลาวด์...');
   const result=await syncToFirestore(rec);
   rec.synced=!!(result&&result.ok);
   if(stored&&rec.synced)persistHist();
-  clearDraft();
-  editId=null;viewCrit=null;
+  // ล้มทั้งเครื่องและคลาวด์ = งานนี้ยังไม่มีที่ไหนเก็บ ห้ามล้างดราฟต์เด็ดขาด — ต้องให้กดบันทึกซ้ำได้
+  const saveOk=!!(stored||rec.synced);
+  if(saveOk){clearDraft();editId=null;viewCrit=null;}
   rHome();
   showSpinner(false);
   if(btn)btn.disabled=false;
-  let msg;
-  if(rec.synced)msg=stored?'✅ บันทึกผลและซิงก์ขึ้นคลาวด์เรียบร้อยแล้ว':'✅ ซิงก์ขึ้นคลาวด์เรียบร้อย (พื้นที่ในเครื่องเต็ม แต่ข้อมูลอยู่บนคลาวด์แล้ว)';
-  else msg=stored?'⚠️ บันทึกในเครื่องแล้ว แต่ซิงก์คลาวด์ไม่สำเร็จ — ระบบจะซิงก์ให้อัตโนมัติเมื่อกลับมาออนไลน์':'❌ พื้นที่เก็บในเครื่องเต็มและซิงก์คลาวด์ไม่สำเร็จ — กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่';
-  showToast(msg);
+  if(!saveOk){
+    // ถอดใบที่เพิ่งใส่เข้า hist ออก — ไม่งั้นกดบันทึกซ้ำแล้วสำเร็จจะได้ 2 ใบ (คนละ id)
+    hist=hist.filter(function(h){return h&&String(h.id)!==String(rec.id);});
+    showSaveDone({
+      kind:'err',
+      title:'บันทึกไม่สำเร็จ',
+      sub:saveDoneSub(rec),
+      note:'พื้นที่เก็บในเครื่องเต็ม <b>และ</b> ซิงก์คลาวด์ไม่สำเร็จ — งานยังค้างอยู่ในหน้านี้ กรุณาตรวจอินเทอร์เน็ตแล้วกด "บันทึกผลการตรวจ" อีกครั้ง',
+      btn:'ปิด',
+      auto:0,
+      go:null
+    });
+    return;
+  }
+  showSaveDone({
+    kind:rec.synced?'ok':'warn',
+    title:'บันทึกผลการตรวจสำเร็จ',
+    sub:saveDoneSub(rec),
+    scoreHtml:saveDoneScore(rec),
+    note:rec.synced
+      ?(stored?'ซิงก์ขึ้นคลาวด์เรียบร้อย — ทุกเครื่องเห็นผลนี้แล้ว':'ซิงก์ขึ้นคลาวด์เรียบร้อย (พื้นที่ในเครื่องเต็ม แต่ข้อมูลอยู่บนคลาวด์ครบ)')
+      :'บันทึกในเครื่องแล้ว แต่ยังซิงก์ขึ้นคลาวด์ไม่สำเร็จ — ระบบจะซิงก์ให้อัตโนมัติเมื่อกลับมาออนไลน์',
+    btn:'✓ ตกลง — กลับหน้าหลัก',
+    auto:0,
+    go:function(){goTab('home');}
+  });
+}
+// บรรทัดสรุปใต้หัวข้อป๊อปอับ: พื้นที่ · หน่วยงาน · รอบ
+function saveDoneSub(rec){
+  const p=[rec.aname||''];
+  if(rec.dept)p.push(deptName(rec.dept));
+  if(rec.round)p.push(/^รอบ/.test(String(rec.round).trim())?rec.round:('รอบ '+rec.round));
+  return escA(p.filter(Boolean).join(' · '));
+}
+// คะแนนรวม + ระดับผล — ใช้ levelOf() ตัวเดียวกับทุกหน้า เลขจะได้ไม่เพี้ยนกัน
+function saveDoneScore(rec){
+  const L=levelOfRec(rec);
+  return '<span style="color:'+L.c+'">'+pct(rec.tot)+'</span>'
+    +'<span style="font-size:15px;color:var(--muted);font-weight:700">/100</span>'
+    +'<div><span class="sd-lv" style="background:'+L.bg+';color:'+L.c+'">'+L.lv+'</span></div>';
 }
 function csvCell(v){const s=String(v==null?'':v).replace(/"/g,'""');return/[",\n]/.test(s)?'"'+s+'"':s;}
 function exportCSV(){
@@ -2226,37 +2849,72 @@ function renderAdminList(){
   const listEl=document.getElementById('admin-list');
   document.getElementById('admin-count').textContent=adminData.length;
   if(!adminData.length){
-    listEl.innerHTML='<div class="empty-state"><div class="empty-icon">🗄️</div><div class="empty-title">ยังไม่มีข้อมูล</div></div>';
+    listEl.innerHTML='<div class="empty-state"><div class="empty-icon">'+rkIco('archive',46,'#CBD5E1',1.6,'display:block;margin:0 auto')+'</div><div class="empty-title">ยังไม่มีข้อมูล</div></div>';
     updateAdminFab();return;
   }
-  const groups={};
+  // โครงเดียวกับหน้าสรุปผล: รอบตรวจ (กล่องใหญ่ พับเก็บได้) → หน่วยงาน (การ์ด) → พื้นที่ (หัวข้อย่อย) → ผู้ตรวจ
+  // เดิมแตกเป็นการ์ดละ "วันที่ + หน่วยงาน + พื้นที่" การ์ดเลยกระจายเต็มหน้า หาเรื่องเดียวกันไม่เจอ
+  const NO_ROUND='\u0000noround';
+  const tree={};
   adminData.forEach(d=>{
-    const k=d.date+'|'+d.area;
-    if(!groups[k])groups[k]={date:d.date,area:d.area,areaName:d.areaName,rows:[]};
-    groups[k].rows.push(d);
+    const rd=d.round||NO_ROUND,dp=d.dept||'',ar=d.area||'';
+    const R=tree[rd]||(tree[rd]={round:rd,depts:{},n:0,last:''});
+    const D=R.depts[dp]||(R.depts[dp]={dept:dp,areas:{},rows:[],dates:{}});
+    const Ar=D.areas[ar]||(D.areas[ar]={area:ar,areaName:d.areaName||ANAME[ar]||ar||'—',rows:[]});
+    Ar.rows.push(d);D.rows.push(d);R.n++;
+    if(d.date){D.dates[d.date]=1;if(d.date>R.last)R.last=d.date;}
   });
-  const keys=Object.keys(groups).sort((a,b)=>groups[b].date.localeCompare(groups[a].date));
-  listEl.innerHTML=keys.map(k=>{
-    const g=groups[k];
-    const scores=g.rows.map(r=>r.totalScore);
-    const spread=scores.length>1?Math.max(...scores)-Math.min(...scores):0;
-    const spreadColor=spread>=20?'#DC2626':spread>=10?'#D97706':'#2563EB';
-    const dateFmt=new Date(g.date).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'});
-    const rowsHtml=g.rows.map(r=>adminRowHtml(r)).join('');
-    return `<div class="grp-card" style="border-left-color:${ACOL[g.area]||'#94A3B8'}">
-      <div class="grp-head">
-        <div><div class="grp-date">📅 ${dateFmt}</div><div class="grp-area" style="color:${ACOL[g.area]||'#333'}">${AICO[g.area]||'📍'} ${cmpEsc(g.areaName)}</div></div>
-        <div style="text-align:right">
-          <div class="grp-n">👥 ${g.rows.length} คนประเมิน</div>
-          ${g.rows.length>1?`<div class="grp-spread" style="color:${spreadColor}">คะแนนต่างกัน ${spread} pts</div>`:''}
+  const byTime=(a,b)=>((b.createdAt&&b.createdAt.seconds)||0)-((a.createdAt&&a.createdAt.seconds)||0);
+  const fmtD=(v,full)=>v?new Date(v).toLocaleDateString('th-TH',full?{day:'numeric',month:'short',year:'numeric'}:{day:'numeric',month:'short'}):'—';
+  // รอบที่มีใบล่าสุดอยู่บนสุด · ใบที่ไม่ได้ระบุรอบไปท้ายสุด
+  const rounds=Object.values(tree).sort((a,b)=>
+    (a.round===NO_ROUND?1:0)-(b.round===NO_ROUND?1:0)||String(b.last||'').localeCompare(String(a.last||'')));
+
+  listEl.innerHTML='<div style="grid-column:1/-1">'+rounds.map((R,ri)=>{
+    const depts=Object.values(R.depts).sort((x,y)=>
+      String(deptName(x.dept)||'\uffff').localeCompare(String(deptName(y.dept)||'\uffff'),'th'));
+    const cards=depts.map(D=>{
+      const dates=Object.keys(D.dates).sort(),multi=dates.length>1;
+      const dateTx=!dates.length?'—':(multi?fmtD(dates[0])+' – '+fmtD(dates[dates.length-1],true):fmtD(dates[0],true));
+      const areas=Object.values(D.areas).sort((x,y)=>String(x.areaName).localeCompare(String(y.areaName),'th'));
+      const secs=areas.map(Ar=>{
+        const sc=Ar.rows.map(r=>pct(r.totalScore));
+        const spread=sc.length>1?Math.max.apply(null,sc)-Math.min.apply(null,sc):0;
+        const sCol=spread>=20?'#DC2626':spread>=10?'#D97706':'#2563EB';
+        const rows=Ar.rows.slice().sort(byTime).map(r=>adminRowHtml(r,multi)).join('');
+        return `<div class="ar-sec">
+          <div class="ar-h">
+            <span class="ar-name" style="color:${ACOL[Ar.area]||'#334155'}">${rkIco(AREA_ICON_KEY[Ar.area]||'pin',12,ACOL[Ar.area]||'#64748B',2.1)}${cmpEsc(Ar.areaName)}</span>
+            <span class="ar-r">${Ar.rows.length} คน${Ar.rows.length>1?' · <b style="color:'+sCol+'">ต่างกัน '+spread+' pts</b>':''}</span>
+          </div>
+          <div class="grp-rows">${rows}</div>
+        </div>`;
+      }).join('');
+      const mainArea=areas.length?areas[0].area:'';
+      return `<div class="grp-card" style="border-left-color:${ACOL[mainArea]||'#94A3B8'}">
+        <div class="grp-head">
+          <div style="flex:1;min-width:0">
+            <div class="grp-dept">${cmpEsc(deptName(D.dept)||'ไม่ระบุหน่วยงาน')}</div>
+            <div class="grp-sub"><span>${rkIco('cal',12,'#94A3B8',2.1)}${dateTx}</span><span>${areas.length} พื้นที่</span></div>
+          </div>
+          <div style="text-align:right"><div class="grp-n">${rkIco('users',12,'#94A3B8',2.1)}${D.rows.length} คนประเมิน</div></div>
         </div>
-      </div>
-      <div class="grp-rows">${rowsHtml}</div>
-    </div>`;
-  }).join('');
+        ${secs}
+      </div>`;
+    }).join('');
+    return `<details ${ri===0?'open':''} class="rnd-box">
+      <summary>
+        <span style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;vertical-align:middle">
+          <b style="font-size:13px"><span class="rk-ico rk-ico-sm" style="background:#DBEAFE;vertical-align:-6px;margin-right:6px">${rkIco('round',13,'#2563EB',2.2)}</span>${R.round===NO_ROUND?'ไม่ระบุรอบตรวจ':'รอบ '+cmpEsc(R.round)}</b>
+          <span style="font-size:11px;color:var(--muted)">${depts.length} หน่วยงาน · ${R.n} ใบ</span>
+        </span>
+      </summary>
+      <div style="padding-top:10px">${cards}</div>
+    </details>`;
+  }).join('')+'</div>';
   updateAdminFab();
 }
-function adminRowHtml(r){
+function adminRowHtml(r,showDate){
   const c=levelOfRec(r).c;
   const checked=adminSelected.has(r.id)?'checked':'';
   const time=r.createdAt&&r.createdAt.seconds?new Date(r.createdAt.seconds*1000).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}):'';
@@ -2265,10 +2923,10 @@ function adminRowHtml(r){
       <input type="checkbox" class="insp-chk" ${checked} onchange="toggleAdminSel('${r.id}',this.checked)">
       <div class="insp-info" onclick="viewAdminReport('${r.id}')" style="cursor:pointer">
         <div class="insp-name">${cmpEsc(r.inspector)}</div>
-        <div class="insp-meta">${cmpEsc(deptName(r.dept)||'—')}${time?' · '+time:''}${r.naCount?' · ข้าม '+r.naCount+' N/A':''}</div>
+        <div class="insp-meta">${[showDate&&r.date?new Date(r.date).toLocaleDateString('th-TH',{day:'numeric',month:'short'}):'',time,r.naCount?'ข้าม '+r.naCount+' N/A':''].filter(Boolean).join(' · ')||'—'}</div>
       </div>
       <div class="insp-score" style="color:${c}">${pct(r.totalScore)}%${(Number(r.scoreVer)||1)<SCORE_VER?'<span style="display:block;font-size:9px;font-weight:600;color:#D97706;line-height:1.2">เกณฑ์เก่า</span>':''}</div>
-      <button onclick="event.stopPropagation();editAdminReport('${r.id}')" title="แก้ไขรายการนี้" style="background:none;border:1px solid var(--border);border-radius:8px;padding:4px 8px;margin-left:8px;cursor:pointer;font-size:14px;line-height:1">✏️</button>
+      <button onclick="event.stopPropagation();editAdminReport('${r.id}')" title="แก้ไขรายการนี้" class="row-edit">${rkIco('pencil',15,'#2563EB',2)}</button>
     </div>
     <div id="insp-detail-${r.id}" class="insp-detail" style="display:none"></div>
   </div>`;
@@ -2309,7 +2967,7 @@ function setViewMode(on){
   if(reset)reset.style.display=on?'none':'';
   if(back)back.style.display=on?'':'none';
 }
-function exitViewMode(){setViewMode(false);viewCrit=null;init();cur=0;showSt(0);}
+function exitViewMode(){setViewMode(false);viewCrit=null;if(!leaveRecordMode()){init();cur=0;showSt(0);}}
 // Toggle the inspect form between "edit saved record" and normal modes.
 // Edit mode keeps the Save button visible (relabelled) + shows the back
 // button + hides "reset", so an existing record can be changed and saved
@@ -2337,6 +2995,8 @@ async function openAdminRecord(id,edit){
   }
   const its=adminItemsCache[id]||[];
   if(!its.length){showToast('ℹ️ รายการนี้ไม่มีคะแนนรายข้อ (บันทึกก่อนอัปเดต) จึง'+(edit?'แก้ไข':'เปิดรายงานเต็ม')+'ไม่ได้');return;}
+  // เก็บงานตรวจที่กำลังทำอยู่ไว้ก่อน — กดออกจากใบนี้แล้วต้องได้คืนครบ ไม่ใช่หายทั้งจอ
+  stashLive();
   area=IT[rec.area]?rec.area:'Office';
   const list=critFor(area,its.map(x=>x.itemNo));
   viewCrit=list;
@@ -2368,7 +3028,7 @@ async function openAdminRecord(id,edit){
     setEditMode(true);
     cur=0;showSt(1);rItem();setNbSub2();uPb();uMini();
   }else{
-    editId=null;
+    editId=null;inspecting=false;
     setViewMode(true);
     setEditMode(false);
     showSt(2);rSum();
@@ -2483,42 +3143,210 @@ function allRecords(){
 // ป้ายบอกแหล่งข้อมูล — ให้รู้ว่ากำลังดูภาพรวมทั้งองค์กร หรือข้อมูลในเครื่องตอนออฟไลน์
 function recSourceNote(extraStyle){
   const un=(hist||[]).filter(h=>h&&h.synced===false).length;
-  const st='font-size:11px;color:var(--muted);margin:2px 0 8px;'+(extraStyle||'');
-  let tx;
-  if(!db)tx='⚠️ ออฟไลน์ — แสดงเฉพาะผลตรวจที่บันทึกในเครื่องนี้';
-  else if(!cloudRecs&&cloudErr)tx='⚠️ เชื่อมคลาวด์ไม่ได้ — แสดงเฉพาะผลตรวจในเครื่องนี้';
-  else if(!cloudRecs)tx='⏳ กำลังโหลดผลตรวจจากคลาวด์…';
-  else tx='☁️ ผลตรวจทั้งองค์กร '+cloudRecs.length+' รายการ'+(un?' · รอซิงก์อีก '+un+' รายการ':'');
-  return'<div style="'+st+'">'+tx+'</div>';
+  const st='font-size:11px;color:var(--muted);margin:2px 0 8px;display:flex;align-items:center;gap:6px;'+(extraStyle||'');
+  let ic,tx;
+  if(!db){ic=rkIco('alert',13,'#D97706',2.1);tx='ออฟไลน์ — แสดงเฉพาะผลตรวจที่บันทึกในเครื่องนี้';}
+  else if(!cloudRecs&&cloudErr){ic=rkIco('alert',13,'#DC2626',2.1);tx='เชื่อมคลาวด์ไม่ได้ — แสดงเฉพาะผลตรวจในเครื่องนี้';}
+  else if(!cloudRecs){ic=rkIco('clock',13,'#64748B',2.1);tx='กำลังโหลดผลตรวจจากคลาวด์…';}
+  else{ic=rkIco('cloud',14,'#60A5FA',2);tx='ผลตรวจทั้งองค์กร '+cloudRecs.length+' รายการ'+(un?' · รอซิงก์อีก '+un+' รายการ':'');}
+  return'<div style="'+st+'">'+ic+'<span>'+tx+'</span></div>';
 }
 
 function rHome(){renderHome();ensureCloudRecords().then(ch=>{if(ch)renderHome();});}
+// ───── หน้าหลัก (Dashboard) ─────
+// ชื่อ 5 หมวดดึงจาก HMVD ตัวเดียวกับแบบฟอร์มตรวจ จะได้ไม่มีทางเขียนไม่ตรงกัน
+const S5_META=[
+  {e:'Sort',ic:'box',c:'#2563EB',bg:'#DBEAFE'},
+  {e:'Set in Order',ic:'layers',c:'#D97706',bg:'#FEF3C7'},
+  {e:'Shine',ic:'spark',c:'#0891B2',bg:'#CFFAFE'},
+  {e:'Standardize',ic:'shield',c:'#16A34A',bg:'#DCFCE7'},
+  {e:'Sustain',ic:'users',c:'#7C3AED',bg:'#EDE9FE'}
+];
+// null = ยังไม่ได้เลือก (เดี๋ยวเลือกรอบล่าสุดที่มีผลตรวจให้เอง), '' = ดูรวมทุกรอบ
+let dashRound=null;
+// '' = ดูรวมทุกพื้นที่ · ถ้าเลือกพื้นที่ที่ไม่อยู่ในรอบที่เลือก จะเด้งกลับเป็นทุกพื้นที่เอง
+let dashArea='';
+function dashSetRound(v){dashRound=v;renderHome();}
+function dashSetArea(v){dashArea=v;renderHome();}
+function dashArg(v){return escA(String(v==null?'':v).replace(/\\/g,'\\\\').replace(/'/g,"\\'"));}
+// รอบที่เลือกได้ = รอบที่เปิดใช้อยู่ + รอบที่มีผลตรวจแล้ว (รวมรอบที่ปิดไปแล้วแต่ยังมีข้อมูล)
+function dashRoundOptions(recs){
+  const set={};
+  (typeof ROUNDS!=='undefined'?ROUNDS:[]).forEach(r=>{if(r&&r.name&&r.active!==false)set[r.name]=1;});
+  (recs||[]).forEach(r=>{if(r.round)set[r.round]=1;});
+  return Object.keys(set).sort((a,b)=>String(b).localeCompare(String(a),'th',{numeric:true}));
+}
+// พื้นที่ที่ "ต้องตรวจ" ในรอบนั้น — รอบที่ไม่ระบุพื้นที่ = ทุกพื้นที่
+function dashAreaKeys(rname){
+  const r=(typeof ROUNDS!=='undefined'?ROUNDS:[]).find(x=>x&&x.name===rname);
+  const ks=(r&&Array.isArray(r.areas)&&r.areas.length)?r.areas:CRIT_AREAS;
+  const out=ks.filter(k=>CRIT_AREAS.indexOf(k)>=0);
+  return out.length?out:CRIT_AREAS.slice();
+}
+// คะแนนเฉลี่ยรายหมวด 5ส — รวมแต้มทุกช่องแล้วหารแต้มเต็ม สูตรเดียวกับ grpScore
+function dashPillars(recs){
+  const sc=HMVD.map(()=>0),mx=HMVD.map(()=>0);
+  (recs||[]).forEach(r=>{
+    const c=recCat(r);if(!c)return;
+    HMVD.forEach((k,i)=>{const v=c[k]||{},m=Number(v.max)||0;if(m>0){sc[i]+=Number(v.score)||0;mx[i]+=m;}});
+  });
+  return HMVD.map((k,i)=>mx[i]>0?pct(sc[i]/mx[i]*100):null);
+}
+function dashDonut(p,color){
+  const R=50,C=2*Math.PI*R,off=C*(1-Math.max(0,Math.min(100,p))/100);
+  return '<svg viewBox="0 0 140 140" style="width:100%;max-width:166px;display:block;margin:0 auto">'
+    +'<circle cx="70" cy="70" r="'+R+'" fill="none" stroke="#EDF2F8" stroke-width="15"/>'
+    +'<circle cx="70" cy="70" r="'+R+'" fill="none" stroke="'+color+'" stroke-width="15" stroke-linecap="round"'
+    +' stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'" transform="rotate(-90 70 70)"/>'
+    +'<text x="70" y="70" text-anchor="middle" font-size="27" font-weight="800" fill="'+color+'">'+p+'%</text>'
+    +'<text x="70" y="88" text-anchor="middle" font-size="10" font-weight="600" fill="#94A3B8">คะแนนรวม</text>'
+    +'</svg>';
+}
 function renderHome(){
+  renderDraftCard();
   const recs=allRecords();
-  const total=CRIT_AREAS.length,done=CRIT_AREAS.filter(a=>recs.some(h=>h.area===a)).length,pending=total-done,pct=total?Math.round(done/total*100):0;
-  document.getElementById('st-tot').textContent=total;
-  document.getElementById('st-done').textContent=done;
-  document.getElementById('st-pending').textContent=pending;
-  document.getElementById('dprog-pct').textContent=pct+'%';
-  document.getElementById('dprog-fill').style.width=pct+'%';
-  // "ล่าสุด" = กลุ่ม (รอบ | หน่วยงาน | พื้นที่) ล่าสุด 3 กลุ่ม พร้อมคะแนนเฉลี่ยของผู้ตรวจทุกคน
-  // ใช้ groupRecs() ตัวเดียวกับหน้าสรุปผล — เลขสองหน้าจะได้ตรงกันเสมอ
-  const groups=groupRecs(recs).sort((a,b)=>String(b.saved||'').localeCompare(String(a.saved||'')));
-  const recent=groups.slice(0,3);
-  const lgN=groups.reduce((a,g)=>a+g.legacyN,0);
-  document.getElementById('recent-list').innerHTML=(recent.length?recent.map(g=>{
+  const groupsAll=groupRecs(recs).sort((a,b)=>String(b.saved||'').localeCompare(String(a.saved||'')));
+
+  // ── ตัวกรองรอบตรวจ: ครั้งแรกเปิดมาให้เห็นรอบล่าสุดที่มีผลตรวจ ──
+  const opts=dashRoundOptions(recs);
+  if(dashRound===null){
+    const latest=groupsAll[0];
+    dashRound=(latest&&latest.round&&latest.round!=='—')?latest.round:(opts[0]||'');
+  }
+  if(dashRound&&opts.indexOf(dashRound)<0)dashRound='';
+  const sel=document.getElementById('dash-round');
+  if(sel)sel.innerHTML='<option value="">ทุกรอบตรวจ</option>'
+    +opts.map(n=>'<option value="'+escA(n)+'"'+(n===dashRound?' selected':'')+'>รอบ '+escA(n)+'</option>').join('');
+
+  let scope=dashRound?recs.filter(r=>r.round===dashRound):recs;
+  let areaKeys=dashRound?dashAreaKeys(dashRound):CRIT_AREAS.slice();
+  let groups=dashRound?groupsAll.filter(g=>g.round===dashRound):groupsAll;
+
+  // ── ตัวกรองพื้นที่: เลือกได้เฉพาะพื้นที่ที่อยู่ในรอบที่เลือกอยู่ ──
+  if(dashArea&&areaKeys.indexOf(dashArea)<0)dashArea='';
+  const selA=document.getElementById('dash-area');
+  if(selA)selA.innerHTML='<option value="">ทุกพื้นที่</option>'
+    +areaKeys.map(k=>'<option value="'+escA(k)+'"'+(k===dashArea?' selected':'')+'>'+escA(ANAME[k]||k)+'</option>').join('');
+  if(dashArea){
+    scope=scope.filter(r=>r.area===dashArea);
+    groups=groups.filter(g=>g.area===dashArea);
+    areaKeys=[dashArea];
+  }
+
+  // ── แบนเนอร์ 5 หมวด ──
+  const pil=dashPillars(scope);
+  document.getElementById('dash-hero').innerHTML=
+    '<div class="hero-t">ระบบตรวจประเมิน 5ส</div>'
+   +'<div class="hero-s">'+(dashRound?'รอบ '+escA(dashRound):'ทุกรอบตรวจ')
+     +(dashArea?' · '+escA(ANAME[dashArea]||dashArea):'')+' · คะแนนเฉลี่ยรายหมวด</div>'
+   +'<div class="hero-5s">'+S5_META.map((m,i)=>
+      '<div class="s5"><div class="s5-ic" style="background:'+m.bg+'">'+rkIco(m.ic,17,m.c,2.1)+'</div>'
+      +'<div class="s5-n">'+escA(HMVD[i])+'</div><div class="s5-e">'+m.e+'</div>'
+      +'<div class="s5-v">'+(pil[i]==null?'—':pil[i]+'%')+'</div></div>').join('')
+   +'</div>';
+
+  // ── สถานะรายพื้นที่ (ใช้ซ้ำทั้ง KPI / กราฟแท่ง / ตารางแผน) ──
+  const perArea=areaKeys.map(k=>{
+    const rs=scope.filter(r=>r.area===k);
+    return {key:k,recs:rs,score:rs.length?grpScore(rs):null};
+  });
+  const nWait=perArea.filter(a=>!a.recs.length).length;
+  const nBad=perArea.filter(a=>a.recs.length&&a.score<PASS_SCORE_MIN).length;
+  const nOk=perArea.length-nWait-nBad;
+  document.getElementById('dash-kpi').innerHTML=[
+    {ic:'grid4',c:'#2563EB',bg:'#DBEAFE',n:perArea.length,l:'พื้นที่ทั้งหมด'},
+    {ic:'check',c:'#16A34A',bg:'#DCFCE7',n:nOk,l:LV_META[LV_PASS].lv},
+    {ic:'clock',c:'#D97706',bg:'#FEF3C7',n:nWait,l:'รอตรวจ'},
+    {ic:'alert',c:'#DC2626',bg:'#FEE2E2',n:nBad,l:'พบข้อปรับปรุง'}
+  ].map(k=>'<div class="dstat"><div class="dstat-ico" style="background:'+k.bg+'">'+rkIco(k.ic,19,k.c,2.2)+'</div>'
+    +'<div class="dstat-n">'+k.n+'</div><div class="dstat-l">'+k.l+'</div></div>').join('');
+
+  // ── โดนัทภาพรวม + จำนวนกลุ่มผลตรวจแยกตามระดับ ──
+  const overall=scope.length?grpScore(scope):0;
+  const OL=levelOf(overall);
+  const lvN=[0,0,0];
+  groups.forEach(g=>{lvN[levelOf(g.score).idx]++;});
+  document.getElementById('dash-donut').innerHTML=scope.length
+    ?dashDonut(overall,OL.c)
+      +'<div class="lgd">'+LV_META.map((m,idx)=>
+        '<div class="lgd-r"><span class="lgd-d" style="background:'+m.c+'"></span>'+escA(m.lv)
+        +'<span class="lgd-v">'+lvN[idx]+'</span></div>').join('')+'</div>'
+    :'<div class="pnl-empty">ยังไม่มีผลตรวจในรอบนี้</div>';
+
+  // ── กราฟแท่ง: คะแนนเฉลี่ยรายพื้นที่ (ไม่เกิน 8 แท่ง เรียงคะแนนมากไปน้อย) ──
+  // เลือกพื้นที่เดียวแล้วเหลือแท่งเดียวจะดูไม่ออกว่าเทียบกับอะไร → สลับไปเทียบรายหน่วยงานแทน
+  const byDept=!!dashArea;
+  let bars;
+  if(byDept){
+    const dm={};
+    scope.forEach(r=>{const d=r.dept||'';(dm[d]||(dm[d]=[])).push(r);});
+    bars=Object.keys(dm).map(d=>({label:deptName(d)||'ไม่ระบุหน่วยงาน',score:grpScore(dm[d])}));
+  }else{
+    bars=perArea.map(a=>({label:ANAME[a.key]||a.key,score:a.score}));
+  }
+  bars=bars.sort((a,b)=>(b.score==null?-1:b.score)-(a.score==null?-1:a.score)).slice(0,8);
+  const barsT=document.getElementById('dash-bars-t');
+  if(barsT)barsT.textContent=byDept?'คะแนนเฉลี่ยรายหน่วยงาน':'คะแนนเฉลี่ยรายพื้นที่';
+  document.getElementById('dash-bars').innerHTML=bars.length
+    ?'<div class="bcols">'+bars.map(b=>{
+        const v=b.score==null?0:b.score,L=b.score==null?null:levelOf(b.score);
+        return '<div class="bcol"><div class="bval" style="color:'+(L?L.c:'#94A3B8')+'">'+(b.score==null?'—':v)+'</div>'
+          +'<div class="bbar" style="height:'+(v*1.2+3).toFixed(1)+'px;background:linear-gradient(180deg,'
+          +(L?L.grad[1]:'#E2E8F0')+','+(L?L.grad[0]:'#CBD5E1')+')"></div></div>';
+      }).join('')+'</div>'
+     +'<div class="bnames">'+bars.map(b=>'<div class="bname">'+escA(b.label)+'</div>').join('')+'</div>'
+    :'<div class="pnl-empty">'+(byDept?'ยังไม่มีผลตรวจในพื้นที่นี้':'ยังไม่มีพื้นที่ตรวจ')+'</div>';
+
+  // ── การตรวจล่าสุด (กลุ่ม รอบ|หน่วยงาน|พื้นที่ ตัวเดียวกับหน้าสรุปผล) ──
+  const recent=groups.slice(0,4);
+  document.getElementById('recent-list').innerHTML=recent.length?recent.map(g=>{
     const L=levelOf(g.score);
-    return `<div style="display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid var(--border)">
-      <div style="font-size:20px;flex:none">${AICO[g.area]||'📍'}</div>
-      <div style="flex:1;min-width:0">
-        <div style="font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escA(ANAME[g.area]||g.area)}</div>
-        <div style="font-size:11px;color:var(--muted)">${escA(deptName(g.dept)||'ไม่ระบุหน่วยงาน')} · รอบ ${escA(g.round)} · ผู้ตรวจ ${g.n} คน${g.legacyN?' · <b style="color:#B45309">⚠️ เกณฑ์เก่า</b>':''}</div>
-      </div>
-      <div style="text-align:right;flex:none">
-        <div style="font-size:16px;font-weight:800;color:${L.c}">${g.score}</div>
-        <div style="font-size:9.5px;font-weight:600;color:${L.c}">${L.lv}</div>
-      </div></div>`;}).join('')
-    :'<div class="recent-empty">ยังไม่มีประวัติ</div>')+legacyNote(lgN)+recSourceNote('margin:8px 0 0');
+    return '<div style="display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid var(--border)">'
+      +areaIcoChip(g.area,true)
+      +'<div style="flex:1;min-width:0">'
+        +'<div style="font-size:12.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+escA(ANAME[g.area]||g.area)+'</div>'
+        +'<div style="font-size:10.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'
+          +escA(deptName(g.dept)||'ไม่ระบุหน่วยงาน')+(dashRound?'':' · รอบ '+escA(g.round))+' · ผู้ตรวจ '+g.n+' คน'+(g.legacyN?' · '+rkOldWarn('เกณฑ์เก่า'):'')+'</div>'
+      +'</div>'
+      +'<div style="text-align:right;flex:none">'
+        +'<div style="font-size:15px;font-weight:800;color:'+L.c+'">'+g.score+'</div>'
+        +'<div style="font-size:9.5px;font-weight:700;color:'+L.c+'">'+escA(L.lv)+'</div>'
+      +'</div></div>';
+  }).join(''):'<div class="pnl-empty">ยังไม่มีประวัติ</div>';
+
+  // ── รายการตรวจตามแผน: พื้นที่ที่ต้องตรวจในรอบนี้ + สถานะจริงจากผลที่ส่งเข้ามา ──
+  // หมายเหตุ: ระบบยังไม่มี "กำหนดวันตรวจ" รายพื้นที่ จึงแสดงวันที่ตรวจล่าสุดแทน
+  document.getElementById('dash-plan').innerHTML=
+    '<div class="pl-head"><div>ลำดับ</div><div>พื้นที่ / โซน</div><div style="text-align:right">คะแนน</div><div>สถานะ</div><div style="text-align:right">ดำเนินการ</div></div>'
+   +perArea.map((a,i)=>{
+      const gs=groupRecs(a.recs);
+      const dps=[];gs.forEach(g=>{const d=deptName(g.dept)||'';if(d&&dps.indexOf(d)<0)dps.push(d);});
+      const last=a.recs.map(r=>r.date||'').sort().slice(-1)[0]||'';
+      const st=!a.recs.length?{t:'รอตรวจ',c:'#D97706',bg:'#FEF3C7',ic:'clock'}
+        :(a.score<PASS_SCORE_MIN?{t:'พบข้อปรับปรุง',c:'#DC2626',bg:'#FEE2E2',ic:'alert'}
+                                :{t:'ตรวจแล้ว',c:'#16A34A',bg:'#DCFCE7',ic:'check'});
+      const L=a.score==null?null:levelOf(a.score);
+      const sub=a.recs.length
+        ?(dps.length?dps.join(', '):'ไม่ระบุหน่วยงาน')+' · ผู้ตรวจ '+a.recs.length+' คน'
+          +(last?' · '+new Date(last).toLocaleDateString('th-TH',{day:'numeric',month:'short'}):'')
+        :'ยังไม่มีผลตรวจในรอบนี้';
+      const one=gs.length===1?gs[0]:null;
+      const act=a.recs.length
+        ?'<button class="pl-b pri" onclick="goTab(\'ranking\')">ดูผล</button>'
+          +(one?'<button class="pl-b" onclick="openAreaReport(\''+dashArg(one.area)+'\',\''+dashArg(one.dept)+'\',\''+dashArg(dashRound)+'\')">รายงาน</button>':'')
+        :'<button class="pl-b pri" onclick="startInspectGuarded()">เริ่มตรวจ</button>';
+      return '<div class="pl-row">'
+        +'<div class="pl-no">'+(i+1)+'</div>'
+        +'<div class="pl-area">'+areaIcoChip(a.key)
+          +'<div style="min-width:0"><div class="pl-name">'+escA(ANAME[a.key]||a.key)+'</div><div class="pl-sub">'+sub+'</div></div></div>'
+        +'<div class="pl-score" style="color:'+(L?L.c:'#CBD5E1')+'">'+(a.score==null?'—':a.score)+'</div>'
+        +'<div class="pl-status"><span class="st-pill" style="background:'+st.bg+';color:'+st.c+'">'+rkIco(st.ic,12,st.c,2.2)+escA(st.t)+'</span></div>'
+        +'<div class="pl-act">'+act+'</div>'
+      +'</div>';
+    }).join('');
+
+  const lgN=groups.reduce((a,g)=>a+g.legacyN,0);
+  document.getElementById('dash-note').innerHTML=legacyNote(lgN)+recSourceNote('margin:4px 0 12px');
 }
 // หมายเหตุ: หน้า "ประวัติการตรวจ" ใช้ loadAdminData() (ดึงจาก Firestore) ไม่ได้ใช้ rHist() แล้ว —
 // rHist() เดิมเขียนลง #hist-list ซึ่งไม่มีใน markup อีกต่อไป (เป็นโค้ดตาย) จึงถอดออก
@@ -2571,26 +3399,70 @@ function groupRecs(recs){
     return g;
   });
 }
+// ───── ไอคอน SVG ของหน้าสรุปผล ─────
+// เดิมใช้อีโมจิ ซึ่งแต่ละเครื่อง/ระบบปฏิบัติการวาดไม่เหมือนกันและคมไม่พอ
+// เปลี่ยนเป็น SVG เส้นชุดเดียวกับแถบเมนู → คมทุกความละเอียด ใส่สีตามพื้นที่ได้
+const RK_PATH={
+  round:'<path d="M3 12a9 9 0 0 1 9-9c2.7 0 5.1 1.2 6.7 3L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9c-2.7 0-5.1-1.2-6.7-3L3 16"/><path d="M3 21v-5h5"/>',
+  award:'<circle cx="12" cy="9" r="5.4"/><path d="M8.4 13.4 7.2 21.5 12 18.6l4.8 2.9-1.2-8.1"/>',
+  building:'<rect x="4" y="2.5" width="16" height="19" rx="2.2"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2"/><path d="M10 21.5V17h4v4.5"/>',
+  warehouse:'<path d="M3 21V9.2L12 4l9 5.2V21"/><path d="M7.5 21v-8h9v8"/><path d="M7.5 17h9"/>',
+  factory:'<path d="M3 21V10.5l6 3.5v-3.5l6 3.5V6l6 4.2V21z"/><path d="M8 21v-3.2M16 21v-3.2"/>',
+  pin:'<path d="M20 10.2c0 5.9-8 11.8-8 11.8S4 16.1 4 10.2a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="2.7"/>',
+  file:'<path d="M14 2.8H7.2A2.2 2.2 0 0 0 5 5v14a2.2 2.2 0 0 0 2.2 2.2h9.6A2.2 2.2 0 0 0 19 19V7.8z"/><path d="M14 2.8v5h5"/><path d="M9 13.5h6"/><path d="M9 17h4"/>',
+  alert:'<path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9.2v4.4"/><path d="M12 17.2h.01"/>',
+  cloud:'<path d="M17.4 19.2H7.1a4.6 4.6 0 0 1-.6-9.1A6.1 6.1 0 0 1 18.3 11a4.1 4.1 0 0 1-.9 8.2z"/>',
+  clock:'<circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.1 2.1"/>',
+  cal:'<rect x="3" y="5" width="18" height="16" rx="2.2"/><path d="M8 2.8v4M16 2.8v4M3 10h18"/>',
+  calc:'<rect x="4.5" y="2.5" width="15" height="19" rx="2.2"/><rect x="8" y="6" width="8" height="3.2" rx="1"/><path d="M8.5 13.6h.01M12 13.6h.01M15.5 13.6h.01M8.5 17.6h.01M12 17.6h.01M15.5 17.6h.01"/>',
+  download:'<path d="M12 3.2v11.6"/><path d="m7.6 10.4 4.4 4.4 4.4-4.4"/><path d="M4 16.8v2.4A1.6 1.6 0 0 0 5.6 20.8h12.8a1.6 1.6 0 0 0 1.6-1.6v-2.4"/>',
+  trash:'<path d="M4 6.4h16"/><path d="M9.6 6.4V4.7A1.3 1.3 0 0 1 10.9 3.4h2.2a1.3 1.3 0 0 1 1.3 1.3v1.7"/><path d="M6.5 6.4 7.4 20a1.5 1.5 0 0 0 1.5 1.4h6.2a1.5 1.5 0 0 0 1.5-1.4l.9-13.6"/><path d="M10.4 10.4v7M13.6 10.4v7"/>',
+  pencil:'<path d="M16.8 3.8a2.3 2.3 0 0 1 3.4 3.4L8.5 18.9 4 20.1 5.1 15.5z"/><path d="m15 5.6 3.4 3.4"/>',
+  archive:'<rect x="3" y="4" width="18" height="4.6" rx="1.4"/><path d="M5 8.6V19a1.6 1.6 0 0 0 1.6 1.6h10.8A1.6 1.6 0 0 0 19 19V8.6"/><path d="M10 12.6h4"/>',
+  users:'<path d="M16 20.5v-1.6a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1.6"/><circle cx="9" cy="7.4" r="3.5"/><path d="M22 20.5v-1.6a4 4 0 0 0-3-3.9"/><path d="M16.4 4.1a3.5 3.5 0 0 1 0 6.7"/>',
+  box:'<path d="M20.5 7.6 12 3 3.5 7.6v8.8L12 21l8.5-4.6z"/><path d="m3.6 7.7 8.4 4.5 8.4-4.5"/><path d="M12 12.2V21"/>',
+  layers:'<path d="m12 2.8 9 4.6-9 4.6-9-4.6z"/><path d="m3 12.4 9 4.6 9-4.6"/><path d="m3 16.9 9 4.6 9-4.6"/>',
+  spark:'<path d="M12 2.8 13.9 9 20 10.9 13.9 12.8 12 19l-1.9-6.2L4 10.9 10.1 9z"/><path d="M18.6 17v3.4M16.9 18.7h3.4"/>',
+  shield:'<path d="M12 2.8 4.6 6v6c0 4.4 3.1 8.1 7.4 9.2 4.3-1.1 7.4-4.8 7.4-9.2V6z"/><path d="m9 12 2.2 2.2 4.2-4.4"/>',
+  grid4:'<rect x="3" y="3" width="7.4" height="7.4" rx="1.8"/><rect x="13.6" y="3" width="7.4" height="7.4" rx="1.8"/><rect x="3" y="13.6" width="7.4" height="7.4" rx="1.8"/><rect x="13.6" y="13.6" width="7.4" height="7.4" rx="1.8"/>',
+  check:'<circle cx="12" cy="12" r="8.8"/><path d="m8.3 12.2 2.5 2.5 4.9-5"/>',
+  trophy:'<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4.6A2.6 2.6 0 0 0 7 10.9"/><path d="M17 6h2.4A2.6 2.6 0 0 1 17 10.9"/><path d="M12 14v4"/><path d="M8.4 21h7.2"/>'
+};
+function rkIco(k,size,color,sw,extra){
+  return '<svg viewBox="0 0 24 24" width="'+(size||16)+'" height="'+(size||16)+'" fill="none" stroke="'+(color||'currentColor')
+    +'" stroke-width="'+(sw||2)+'" stroke-linecap="round" stroke-linejoin="round" style="flex:none;'+(extra||'')+'">'+(RK_PATH[k]||'')+'</svg>';
+}
+// พื้นที่ตั้งต้น 4 แบบมีไอคอนเฉพาะ · พื้นที่ที่แอดมินสร้างเองยังใช้อีโมจิที่ตั้งไว้ในหน้าตั้งค่า
+const AREA_ICON_KEY={Office:'building',Store:'warehouse',Alu:'factory',Custom:'pin'};
+function areaIcoChip(key,small){
+  const col=ACOL[key]||'#2563EB',tint=ATINT[key]||'#DBEAFE',k=AREA_ICON_KEY[key];
+  const inner=k?rkIco(k,small?13:15,col,2):('<span style="font-size:'+(small?12:14)+'px;line-height:1">'+(AICO[key]||'\u{1F4CD}')+'</span>');
+  return '<span class="rk-ico'+(small?' rk-ico-sm':'')+'" style="background:'+tint+'">'+inner+'</span>';
+}
+// ป้ายเตือน "เกณฑ์เก่า" แบบอินไลน์
+function rkOldWarn(txt){
+  return '<b style="color:#B45309;display:inline-flex;align-items:center;gap:3px;vertical-align:-2px">'+rkIco('alert',11,'#B45309',2.2)+txt+'</b>';
+}
 function rankAreaRow(g,dp,rd){
   const L=levelOf(g.score),dt=g.date?new Date(g.date).toLocaleDateString('th-TH'):'—';
   return '<div style="display:flex;align-items:center;gap:8px;padding:5px 0">'
-    +'<span style="font-size:15px;flex:none">'+(AICO[g.area]||'📍')+'</span>'
+    +areaIcoChip(g.area,true)
     +'<div style="flex:1;min-width:0">'
     +'<div style="font-size:12px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+escA(ANAME[g.area]||g.area)+'</div>'
-    +'<div style="font-size:10.5px;color:var(--muted)">ผู้ตรวจ '+g.n+' คน · '+dt+(g.legacyN?' · <b style="color:#B45309">⚠️ เกณฑ์เก่า</b>':'')+'</div></div>'
+    +'<div style="font-size:10.5px;color:var(--muted)">ผู้ตรวจ '+g.n+' คน · '+dt+(g.legacyN?' · '+rkOldWarn('เกณฑ์เก่า'):'')+'</div></div>'
     +'<div style="font-size:14px;font-weight:800;color:'+L.c+';min-width:30px;text-align:right">'+g.score+'</div>'
     +'<button class="exp-btn" style="flex:none" data-a="'+escA(g.area)+'" data-d="'+escA(dp)+'" data-r="'+escA(rd)+'"'
-    +' onclick="openAreaReport(this.dataset.a,this.dataset.d,this.dataset.r)">📄 Report</button></div>';
+    +' onclick="openAreaReport(this.dataset.a,this.dataset.d,this.dataset.r)">'+rkIco('file',13,'currentColor',2)+'Report</button></div>';
 }
-function rankDeptCard(d,i,rd,medals,mbc){
+function rankDeptCard(d,i,rd,mbc){
   const L=levelOf(d.score);
   const rows=d.areas.map(g=>rankAreaRow(g,d.dp,rd)).join('');
   return '<div style="background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:12px 14px;margin-bottom:9px">'
     +'<div style="display:flex;align-items:center;gap:10px">'
-    +'<div class="rnum" style="background:'+(i<3?mbc[i]:'#94A3B8')+';color:#fff">'+(i<3?medals[i]:i+1)+'</div>'
+    +'<div class="rnum" style="background:'+(mbc[i]||mbc[3])+'">'+(i+1)+'</div>'
     +'<div style="flex:1;min-width:0">'
     +'<div class="rname">'+escA(deptName(d.dp)||'ไม่ระบุหน่วยงาน')+'</div>'
-    +'<div class="rmeta">'+d.areas.length+' พื้นที่ · ผู้ตรวจรวม '+d.n+' คน'+(d.legacyN?' · <b style="color:#B45309">⚠️ เกณฑ์เก่า '+d.legacyN+' ใบ</b>':'')+'</div>'
+    +'<div class="rmeta">'+d.areas.length+' พื้นที่ · ผู้ตรวจรวม '+d.n+' คน'+(d.legacyN?' · '+rkOldWarn('เกณฑ์เก่า '+d.legacyN+' ใบ'):'')+'</div>'
     +'<div class="rtrack"><div class="rfill" style="width:'+d.score+'%;background:'+L.c+'"></div></div></div>'
     +'<div style="text-align:right;min-width:50px">'
     +'<div class="rpct" style="color:'+L.c+'">'+d.score+'</div>'
@@ -2600,18 +3472,19 @@ function rankDeptCard(d,i,rd,medals,mbc){
 }
 // แถบเตือนว่ายังมีใบที่คิดด้วยเกณฑ์เก่า — ใช้ทั้งหน้าหลักและหน้าสรุปผล
 function legacyNote(n){
-  return n?('<div style="font-size:11px;color:#92400E;background:#FEF3C7;border:1px solid #FDE68A;border-radius:8px;padding:7px 10px;margin:0 0 10px">⚠️ มี '+n+' ใบที่ยังเก็บคะแนนสรุปด้วยเกณฑ์เก่า — เลขในหน้านี้อ่านจากคะแนนสรุปที่เก็บไว้ ส่วนใบ <b>Report</b> คิดใหม่จากคะแนนรายข้อทุกครั้ง <b>สองที่จึงยังไม่ตรงกัน</b> จนกว่าจะกด <b>♻️ คำนวณคะแนนใหม่</b> ในหน้าประวัติการตรวจ</div>'):'';
+  return n?('<div style="font-size:11px;color:#92400E;background:#FEF3C7;border:1px solid #FDE68A;border-radius:8px;padding:8px 10px;margin:0 0 10px;display:flex;align-items:flex-start;gap:7px">'+rkIco('alert',14,'#D97706',2.1,'margin-top:1px')+'<span>มี '+n+' ใบที่ยังเก็บคะแนนสรุปด้วยเกณฑ์เก่า — เลขในหน้านี้อ่านจากคะแนนสรุปที่เก็บไว้ ส่วนใบ <b>Report</b> คิดใหม่จากคะแนนรายข้อทุกครั้ง <b>สองที่จึงยังไม่ตรงกัน</b> จนกว่าจะกด <b>คำนวณคะแนนใหม่</b> ในหน้าประวัติการตรวจ</span></div>'):'';
 }
 function renderRank(){
   const el=document.getElementById('rank-list');
   const recs=allRecords();
-  if(!recs.length){el.innerHTML='<div class="empty-state"><div class="empty-icon">🏆</div><div class="empty-title">ยังไม่มีข้อมูล</div><div class="empty-desc">ตรวจและบันทึกผลแล้วจะแสดงสรุปผลที่นี่</div></div>'+recSourceNote('grid-column:1/-1');return;}
+  if(!recs.length){el.innerHTML='<div class="empty-state"><div class="empty-icon">'+rkIco('trophy',46,'#CBD5E1',1.6,'display:block;margin:0 auto')+'</div><div class="empty-title">ยังไม่มีข้อมูล</div><div class="empty-desc">ตรวจและบันทึกผลแล้วจะแสดงสรุปผลที่นี่</div></div>'+recSourceNote('grid-column:1/-1');return;}
   const groups=groupRecs(recs);
   const legacy=groups.reduce((a,g)=>a+g.legacyN,0);
   const tree={};
   groups.forEach(g=>{tree[g.round]=tree[g.round]||{};(tree[g.round][g.dept]=tree[g.round][g.dept]||[]).push(g);});
   const rounds=Object.keys(tree).sort((x,y)=>String(y).localeCompare(String(x),'th',{numeric:true}));
-  const medals=['🥇','🥈','🥉'],mbc=['#60A5FA','#94A3B8','#3B82F6'];
+  // ไล่สีเหรียญ ทอง/เงิน/ทองแดง · อันดับ 4 ลงไปใช้สีเทาน้ำเงินของธีม
+  const mbc=['linear-gradient(135deg,#F59E0B,#FBBF24)','linear-gradient(135deg,#64748B,#CBD5E1)','linear-gradient(135deg,#8A3B12,#C27C4A)','linear-gradient(135deg,#475569,#94A3B8)'];
   const body=rounds.map((rd,ri)=>{
     const depts=Object.keys(tree[rd]).map(dp=>{
       const areas=tree[rd][dp].slice().sort((x,y)=>y.score-x.score);
@@ -2620,11 +3493,11 @@ function renderRank(){
     }).sort((x,y)=>y.score-x.score);
     const allR=depts.reduce((acc,d)=>acc.concat(d.areas.reduce((x,g)=>x.concat(g.recs),[])),[]);
     const rScore=grpScore(allR),RL=levelOf(rScore);
-    const cards=depts.map((d,i)=>rankDeptCard(d,i,rd,medals,mbc)).join('');
+    const cards=depts.map((d,i)=>rankDeptCard(d,i,rd,mbc)).join('');
     return '<details '+(ri===0?'open':'')+' style="margin-bottom:12px;background:var(--bg);border:1px solid var(--border);border-radius:var(--r);padding:10px 12px">'
       +'<summary style="cursor:pointer">'
       +'<span style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;vertical-align:middle">'
-      +'<b style="font-size:13px">🔄 รอบ '+escA(rd)+'</b>'
+      +'<b style="font-size:13px"><span class="rk-ico rk-ico-sm" style="background:#DBEAFE;vertical-align:-6px;margin-right:6px">'+rkIco('round',13,'#2563EB',2.2)+'</span>รอบ '+escA(rd)+'</b>'
       +'<span style="font-size:11px;color:var(--muted)">'+depts.length+' หน่วยงาน · ผู้ตรวจรวม '+allR.length+' คน</span>'
       +'<span style="font-size:11px;font-weight:800;padding:2px 8px;border-radius:8px;background:'+RL.bg+';color:'+RL.c+'">เฉลี่ยทั้งรอบ '+rScore+' · '+RL.lv+'</span>'
       +'</span></summary><div style="padding-top:10px">'+cards+'</div></details>';
@@ -3191,6 +4064,6 @@ async function delInspector(i){
 }
 document.getElementById('f-date').value=new Date().toISOString().split('T')[0];
 document.getElementById('f-round').selectedIndex=new Date().getMonth();
-selArea('Office');rHome();renderInspDatalist();window.addEventListener('online',resyncPending);restoreDraft();
+selArea('Office');rHome();renderInspDatalist();window.addEventListener('online',resyncPending);
 // หมายเหตุ: การอ่าน/เขียนคลาวด์ (loadCriteriaSets/loadRefImages/loadInspectors/resyncPending) ย้ายไปเรียกใน onLoggedIn() หลังผู้ใช้ล็อกอินแล้ว
 </script></body></html>
