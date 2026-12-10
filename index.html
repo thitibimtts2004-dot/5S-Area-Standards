@@ -603,6 +603,63 @@ body.pvon{overflow:hidden}
 #rpv-bar.show{display:flex;position:fixed;top:0;left:0;right:0;min-height:52px;align-items:center;justify-content:center;gap:10px;background:#011E48;color:#fff;z-index:9002;box-shadow:0 2px 12px rgba(0,0,0,.35);flex-wrap:wrap;padding:7px 12px;box-sizing:border-box}
 #rpv-bar button{font-family:inherit;font-size:13.5px;font-weight:700;padding:8px 15px;border-radius:9px;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;cursor:pointer}
 #rpv-bar button.primary{background:#fff;color:#011E48;border-color:#fff}
+/* --- ใบ Report อันดับคะแนน (A4) · โทนสีแบรนด์ 5S Check: ฟ้า #0D6EFD/#38B6FF + เขียว #22C55E/#86EFAC --- */
+.rr{padding-top:1mm;color:#0F2A4A;text-align:left}
+.rr-hero{border-radius:4mm;overflow:hidden;background:linear-gradient(90deg,#DDF0FF,#F2F9FF);border:.3mm solid #CFE7FF}
+.rr-hero img{display:block;width:100%;height:auto}
+.rr-title{display:flex;align-items:center;justify-content:space-between;gap:5mm;margin:4.5mm 0 3.5mm;padding:4mm 5mm;border-radius:4mm;background:linear-gradient(120deg,#0D6EFD 0%,#38B6FF 70%,#5EE0B0 100%);color:#fff;position:relative;overflow:hidden}
+.rr-title::after{content:'';position:absolute;right:-14mm;top:-16mm;width:44mm;height:44mm;border-radius:50%;background:rgba(255,255,255,.12)}
+.rr-title-tx{position:relative;z-index:1;min-width:0}
+.rr-kicker{display:inline-flex;align-items:center;gap:1.5mm;font-size:8.5px;font-weight:800;letter-spacing:.14em;background:#fff;color:#0D6EFD;padding:.8mm 2.6mm;border-radius:10mm}
+.rr-h1{font-size:23px;font-weight:800;margin-top:1.8mm;line-height:1.2}
+.rr-round{font-size:15px;font-weight:700;color:#FFFBEA;margin-top:.6mm}
+.rr-meta{font-size:10px;color:rgba(255,255,255,.88);margin-top:1mm}
+.rr-avg{position:relative;z-index:1;display:flex;align-items:center;gap:3mm;background:#fff;border-radius:3.5mm;padding:2.4mm 4mm 2.4mm 2.4mm;box-shadow:0 1.5mm 5mm rgba(2,40,100,.18);flex:none}
+.rr-avg-l{font-size:10.5px;font-weight:700;color:#334155;margin-bottom:1.4mm;white-space:nowrap}
+.rr-lv{display:inline-block;font-size:9.5px;font-weight:800;padding:.7mm 2.4mm;border-radius:10mm;white-space:nowrap}
+.rr-lv-lg{font-size:11px;padding:1mm 3mm}
+.rr-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:2.6mm;margin-bottom:1mm}
+.rr-kpi{display:flex;align-items:center;gap:2.4mm;background:#fff;border:.3mm solid #E2EEFB;border-radius:3mm;padding:2.6mm 3mm;box-shadow:0 .6mm 2mm rgba(13,110,253,.07)}
+.rr-kpi-ic{width:9mm;height:9mm;border-radius:2.4mm;display:flex;align-items:center;justify-content:center;flex:none}
+.rr-kpi-v{font-size:19px;font-weight:800;line-height:1.05}
+.rr-kpi-v small{font-size:11px;color:#94A3B8;font-weight:700}
+.rr-kpi-l{font-size:9.5px;color:#64748B;font-weight:600}
+.rr-sec{display:flex;align-items:center;gap:1.8mm;font-size:13px;font-weight:800;color:#0F2A4A;margin:4.5mm 0 2.4mm}
+.rr-sec::after{content:'';flex:1;height:.6mm;border-radius:1mm;background:linear-gradient(90deg,#38B6FF,#86EFAC 60%,transparent)}
+.rr-podium{display:flex;align-items:flex-end;justify-content:center;gap:3.5mm}
+.rr-pod{flex:1;max-width:58mm;text-align:center;border:.4mm solid;border-radius:4mm;padding:3mm 2.5mm 3mm;position:relative;break-inside:avoid}
+.rr-pod1{padding-top:5mm;padding-bottom:5.5mm;box-shadow:0 1.6mm 5mm rgba(245,158,11,.22)}
+.rr-medal{width:11mm;height:11mm;border-radius:50%;margin:0 auto 1.2mm;display:flex;align-items:center;justify-content:center;color:#fff;font-size:17px;font-weight:800;border:.8mm solid #fff;box-shadow:0 .8mm 2.4mm rgba(0,0,0,.18)}
+.rr-pod1 .rr-medal{width:14mm;height:14mm;font-size:21px}
+.rr-pod-lb{font-size:9px;font-weight:800;letter-spacing:.08em}
+.rr-pod-n{font-size:12.5px;font-weight:800;color:#0F2A4A;margin:1mm 0 .6mm;line-height:1.3;min-height:8mm;display:flex;align-items:center;justify-content:center}
+.rr-pod-s{font-size:27px;font-weight:800;line-height:1.05}
+.rr-pod1 .rr-pod-s{font-size:33px}
+.rr-pod-s span{font-size:10px;color:#94A3B8;font-weight:700;margin-left:.6mm}
+.rr-pod .rr-lv{margin:1mm 0 1.2mm}
+.rr-pod-m{font-size:9px;color:#64748B}
+.rr-tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:10.5px;border:.3mm solid #D6E8FB;border-radius:3mm;overflow:hidden}
+.rr-tbl th{background:linear-gradient(90deg,#0D6EFD,#38B6FF);color:#fff;font-weight:700;font-size:10px;padding:2mm 2.4mm;text-align:left}
+.rr-tbl th:first-child,.rr-tbl th:nth-child(3),.rr-tbl th:last-child{text-align:center}
+.rr-tbl td{padding:2.2mm 2.4mm;border-top:.25mm solid #E6F0FB;vertical-align:middle}
+.rr-tbl tr{break-inside:avoid;page-break-inside:avoid}
+.rr-tbl tr.rr-alt td{background:#F5FAFF}
+.rr-c{text-align:center}
+.rr-no{display:inline-flex;width:7mm;height:7mm;border-radius:50%;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:11px}
+.rr-no-x{background:#E2E8F0;color:#475569}
+.rr-dn{font-size:11.5px;font-weight:800;color:#0F2A4A;margin-bottom:.6mm}
+.rr-area{font-size:9.5px;color:#334155;display:flex;align-items:center;gap:1.4mm;flex-wrap:wrap;line-height:1.5}
+.rr-dot{width:1.8mm;height:1.8mm;border-radius:50%;flex:none}
+.rr-mut{color:#94A3B8;font-weight:500}
+.rr-bar{display:flex;align-items:center;gap:2mm}
+.rr-bar b{font-size:14px;min-width:7mm;text-align:right}
+.rr-track{flex:1;height:3mm;border-radius:2mm;background:#E8F2FD;position:relative;overflow:hidden}
+.rr-fill{height:100%;border-radius:2mm}
+.rr-pass{position:absolute;top:0;bottom:0;border-left:.35mm dashed #0F2A4A;opacity:.45}
+.rr-legend{display:flex;align-items:center;flex-wrap:wrap;gap:1.6mm 2mm;font-size:9.5px;color:#334155;margin-top:3mm;padding:2.4mm 3mm;border-radius:3mm;background:linear-gradient(90deg,#F0F8FF,#F0FDF4)}
+.rr-foot{display:flex;align-items:center;gap:2.4mm;margin-top:4mm;padding-top:2.6mm;border-top:.5mm solid;border-image:linear-gradient(90deg,#0D6EFD,#38B6FF,#22C55E,#86EFAC) 1;font-size:10px;color:#0F2A4A}
+.rr-foot img{width:7mm;height:7mm;border-radius:1.6mm;object-fit:contain}
+.rr-foot-r{margin-left:auto;color:#16A34A;font-weight:700}
 #rpv-bar .rpv-hint{font-size:12px;color:rgba(255,255,255,.72);font-weight:600}
 </style>
 </head>
@@ -3485,14 +3542,17 @@ function renderRank(){
   const rounds=Object.keys(tree).sort((x,y)=>String(y).localeCompare(String(x),'th',{numeric:true}));
   // ไล่สีเหรียญ ทอง/เงิน/ทองแดง · อันดับ 4 ลงไปใช้สีเทาน้ำเงินของธีม
   const mbc=['linear-gradient(135deg,#F59E0B,#FBBF24)','linear-gradient(135deg,#64748B,#CBD5E1)','linear-gradient(135deg,#8A3B12,#C27C4A)','linear-gradient(135deg,#475569,#94A3B8)'];
-  const body=rounds.map((rd,ri)=>{
+  RANK_ROUNDS=rounds.map(rd=>{
     const depts=Object.keys(tree[rd]).map(dp=>{
       const areas=tree[rd][dp].slice().sort((x,y)=>y.score-x.score);
       const all=areas.reduce((acc,g)=>acc.concat(g.recs),[]);
       return{dp:dp,areas:areas,n:all.length,score:grpScore(all),legacyN:areas.reduce((a,g)=>a+g.legacyN,0)};
     }).sort((x,y)=>y.score-x.score);
     const allR=depts.reduce((acc,d)=>acc.concat(d.areas.reduce((x,g)=>x.concat(g.recs),[])),[]);
-    const rScore=grpScore(allR),RL=levelOf(rScore);
+    return{rd:rd,depts:depts,allR:allR,score:grpScore(allR)};
+  });
+  const body=RANK_ROUNDS.map((R,ri)=>{
+    const rd=R.rd,depts=R.depts,allR=R.allR,rScore=R.score,RL=levelOf(rScore);
     const cards=depts.map((d,i)=>rankDeptCard(d,i,rd,mbc)).join('');
     return '<details '+(ri===0?'open':'')+' style="margin-bottom:12px;background:var(--bg);border:1px solid var(--border);border-radius:var(--r);padding:10px 12px">'
       +'<summary style="cursor:pointer">'
@@ -3500,11 +3560,106 @@ function renderRank(){
       +'<b style="font-size:13px"><span class="rk-ico rk-ico-sm" style="background:#DBEAFE;vertical-align:-6px;margin-right:6px">'+rkIco('round',13,'#2563EB',2.2)+'</span>รอบ '+escA(rd)+'</b>'
       +'<span style="font-size:11px;color:var(--muted)">'+depts.length+' หน่วยงาน · ผู้ตรวจรวม '+allR.length+' คน</span>'
       +'<span style="font-size:11px;font-weight:800;padding:2px 8px;border-radius:8px;background:'+RL.bg+';color:'+RL.c+'">เฉลี่ยทั้งรอบ '+rScore+' · '+RL.lv+'</span>'
+      +'<button class="exp-btn" style="padding:4px 9px" onclick="event.preventDefault();event.stopPropagation();openRankReport('+ri+')">'+rkIco('trophy',13,'currentColor',2)+'Report อันดับ</button>'
       +'</span></summary><div style="padding-top:10px">'+cards+'</div></details>';
   }).join('');
   el.innerHTML='<div style="grid-column:1/-1">'
     +'<div class="sec-title">รอบตรวจ → หน่วยงาน → พื้นที่ตรวจ</div>'
     +recSourceNote('')+legacyNote(legacy)+body+'</div>';
+}
+// ───── ใบ Report อันดับคะแนน (A4 / PDF) ของทั้งรอบ ─────
+// ใช้ข้อมูลชุดเดียวกับที่หน้าสรุปผลแสดง (RANK_ROUNDS) → เลขในใบตรงกับบนจอเสมอ
+// แสดงผลผ่านกล่องพรีวิว/พิมพ์ชุดเดิม (#print-report) เหมือนใบ Report รายพื้นที่
+let RANK_ROUNDS=[];
+const RR_HERO='img/report-hero.png';
+function rrRing(score,c,size){
+  const r=15.9,circ=2*Math.PI*r,len=circ*Math.max(0,Math.min(100,score))/100;
+  return '<svg viewBox="0 0 36 36" width="'+size+'" height="'+size+'" style="display:block">'
+    +'<circle cx="18" cy="18" r="'+r+'" fill="none" stroke="#E0F0FF" stroke-width="3.6"/>'
+    +'<circle cx="18" cy="18" r="'+r+'" fill="none" stroke="'+c+'" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="'+len.toFixed(2)+' '+circ.toFixed(2)+'" transform="rotate(-90 18 18)"/>'
+    +'<text x="18" y="19.6" text-anchor="middle" font-size="10.5" font-weight="800" fill="'+c+'">'+score+'</text>'
+    +'<text x="18" y="25.4" text-anchor="middle" font-size="3.6" font-weight="700" fill="#64748B">/ 100</text></svg>';
+}
+function buildRankReport(R){
+  const depts=R.depts,RL=levelOf(R.score);
+  const nArea=depts.reduce((a,d)=>a+d.areas.length,0);
+  const nPass=depts.filter(d=>levelOf(d.score).pass).length;
+  const last=depts.reduce((a,d)=>d.areas.reduce((x,g)=>(g.date&&g.date>x)?g.date:x,a),'');
+  const thDate=s=>s?new Date(s).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'}):'—';
+  const MEDAL=[
+    {g:'linear-gradient(135deg,#F59E0B,#FDE047)',t:'#92400E',bg:'linear-gradient(180deg,#FFFBEB,#FEF3C7)',bd:'#FCD34D',lb:'อันดับ 1'},
+    {g:'linear-gradient(135deg,#64748B,#CBD5E1)',t:'#334155',bg:'linear-gradient(180deg,#F8FAFC,#E2E8F0)',bd:'#CBD5E1',lb:'อันดับ 2'},
+    {g:'linear-gradient(135deg,#C2410C,#FDBA74)',t:'#7C2D12',bg:'linear-gradient(180deg,#FFF7ED,#FFEDD5)',bd:'#FDBA74',lb:'อันดับ 3'}
+  ];
+  const dName=d=>escA(deptName(d.dp)||'ไม่ระบุหน่วยงาน');
+  // โพเดียม: เรียง 2 · 1 · 3 ให้อันดับ 1 อยู่กลางและสูงสุด
+  const top=depts.slice(0,3).map((d,i)=>({d:d,i:i}));
+  const podOrder=top.length===3?[top[1],top[0],top[2]]:top;
+  const podium=podOrder.map(o=>{
+    const d=o.d,i=o.i,M=MEDAL[i],L=levelOf(d.score);
+    return '<div class="rr-pod rr-pod'+(i+1)+'" style="background:'+M.bg+';border-color:'+M.bd+'">'
+      +'<div class="rr-medal" style="background:'+M.g+'">'+(i+1)+'</div>'
+      +'<div class="rr-pod-lb" style="color:'+M.t+'">'+M.lb+'</div>'
+      +'<div class="rr-pod-n">'+dName(d)+'</div>'
+      +'<div class="rr-pod-s" style="color:'+L.c+'">'+d.score+'<span>/100</span></div>'
+      +'<div class="rr-lv" style="background:'+L.bg+';color:'+L.c+'">'+L.lv+'</div>'
+      +'<div class="rr-pod-m">'+d.areas.length+' พื้นที่ · ผู้ตรวจ '+d.n+' คน</div></div>';
+  }).join('');
+  const rows=depts.map((d,i)=>{
+    const L=levelOf(d.score);
+    const no=i<3?'<span class="rr-no" style="background:'+MEDAL[i].g+'">'+(i+1)+'</span>':'<span class="rr-no rr-no-x">'+(i+1)+'</span>';
+    const areas=d.areas.map(g=>{const AL=levelOf(g.score);
+      return '<div class="rr-area"><span class="rr-dot" style="background:'+(ACOL[g.area]||'#0D6EFD')+'"></span>'
+        +escA(ANAME[g.area]||g.area)+' <b style="color:'+AL.c+'">'+g.score+'</b> <span class="rr-mut">· ผู้ตรวจ '+g.n+' คน · '+thDate(g.date)+'</span></div>';}).join('');
+    return '<tr'+(i%2?' class="rr-alt"':'')+'><td class="rr-c">'+no+'</td>'
+      +'<td><div class="rr-dn">'+dName(d)+'</div>'+areas+'</td>'
+      +'<td class="rr-c">'+d.n+'</td>'
+      +'<td><div class="rr-bar"><div class="rr-track"><div class="rr-fill" style="width:'+d.score+'%;background:linear-gradient(90deg,'+L.grad[0]+','+L.c+')"></div>'
+      +'<i class="rr-pass" style="left:'+PASS_SCORE_MIN+'%"></i></div><b style="color:'+L.c+'">'+d.score+'</b></div></td>'
+      +'<td class="rr-c"><span class="rr-lv" style="background:'+L.bg+';color:'+L.c+'">'+L.lv+'</span></td></tr>';
+  }).join('');
+  const kpi=[
+    {ic:'building',c:'#0D6EFD',bg:'#E0EEFF',v:depts.length,l:'หน่วยงาน'},
+    {ic:'pin',c:'#0EA5E9',bg:'#E0F6FF',v:nArea,l:'พื้นที่ตรวจ'},
+    {ic:'users',c:'#8B5CF6',bg:'#EFE9FF',v:R.allR.length,l:'ผู้ตรวจรวม (คน)'},
+    {ic:'check',c:'#16A34A',bg:'#DCFCE7',v:nPass+'<small>/'+depts.length+'</small>',l:'หน่วยงานผ่านมาตรฐาน'}
+  ].map(k=>'<div class="rr-kpi"><span class="rr-kpi-ic" style="background:'+k.bg+'">'+rkIco(k.ic,17,k.c,2.1)+'</span>'
+    +'<div><div class="rr-kpi-v" style="color:'+k.c+'">'+k.v+'</div><div class="rr-kpi-l">'+k.l+'</div></div></div>').join('');
+  const logo=brandIconSrc();
+  const inner=document.getElementById('pr-inner');
+  inner.innerHTML=
+     '<div class="rr">'
+    +'<div class="rr-hero"><img src="'+RR_HERO+'" alt="ระบบตรวจ 5ส."></div>'
+    +'<div class="rr-title">'
+    +  '<div class="rr-title-tx">'
+    +    '<div class="rr-kicker">'+rkIco('trophy',13,'#0D6EFD',2.2)+'RANKING REPORT</div>'
+    +    '<div class="rr-h1">รายงานอันดับคะแนน 5ส</div>'
+    +    '<div class="rr-round">รอบ '+escA(R.rd)+'</div>'
+    +    '<div class="rr-meta">ตรวจล่าสุด '+thDate(last)+' · ออกรายงาน '+thDate(new Date().toISOString())+'</div>'
+    +  '</div>'
+    +  '<div class="rr-avg">'+rrRing(R.score,RL.c,74)
+    +    '<div><div class="rr-avg-l">คะแนนเฉลี่ยทั้งรอบ</div><div class="rr-lv rr-lv-lg" style="background:'+RL.bg+';color:'+RL.c+'">'+RL.lv+'</div></div></div>'
+    +'</div>'
+    +'<div class="rr-kpis">'+kpi+'</div>'
+    +(podium?'<div class="rr-sec">'+rkIco('award',15,'#F59E0B',2.2)+'3 อันดับสูงสุด</div><div class="rr-podium">'+podium+'</div>':'')
+    +'<div class="rr-sec">'+rkIco('layers',15,'#0D6EFD',2.2)+'อันดับทุกหน่วยงาน</div>'
+    +'<table class="rr-tbl"><thead><tr><th style="width:11mm">อันดับ</th><th>หน่วยงาน / พื้นที่ตรวจ</th><th style="width:15mm">ผู้ตรวจ</th><th style="width:48mm">คะแนนเฉลี่ย</th><th style="width:28mm">ระดับ</th></tr></thead><tbody>'+rows+'</tbody></table>'
+    +'<div class="rr-legend"><b>เกณฑ์ระดับ</b>'
+    +  '<span class="rr-lv" style="background:'+LV_META[0].bg+';color:'+LV_META[0].c+'">'+LV_META[0].lv+' ≥ '+LV_GOOD_MIN+'</span>'
+    +  '<span class="rr-lv" style="background:'+LV_META[1].bg+';color:'+LV_META[1].c+'">'+LV_META[1].lv+' '+PASS_SCORE_MIN+'–'+(LV_GOOD_MIN-1)+'</span>'
+    +  '<span class="rr-lv" style="background:'+LV_META[2].bg+';color:'+LV_META[2].c+'">'+LV_META[2].lv+' &lt; '+PASS_SCORE_MIN+'</span>'
+    +  '<span class="rr-mut">คะแนน = เฉลี่ยแต้มทุกช่อง (ข้อ × ผู้ตรวจ) · เส้นประบนแถบ = เกณฑ์ผ่าน '+PASS_SCORE_MIN+'</span></div>'
+    +'<div class="rr-foot">'+(logo?'<img src="'+logo+'" alt="">':'')+'<span><b>5S Check</b> – 5S Audit System</span><span class="rr-foot-r">ตรวจ 5ส. ง่าย สะอาด ปลอดภัย ไปด้วยกัน</span></div>'
+    +'</div>';
+  return inner;
+}
+function openRankReport(i){
+  if(isInAppBrowser()){alert('เบราว์เซอร์ในแอปนี้ (เช่น LINE) ไม่รองรับการพิมพ์/บันทึก PDF'+String.fromCharCode(10,10)+'วิธีแก้: กดปุ่ม ⋯ มุมขวาบน แล้วเลือก "เปิดในเบราว์เซอร์"');return;}
+  const R=RANK_ROUNDS[i];
+  if(!R||!R.depts.length){showToast('⚠️ ยังไม่มีข้อมูลให้ออกรายงาน');return;}
+  const inner=buildRankReport(R);
+  fitPrintPage();
+  waitReportImages(inner).then(()=>{fitPrintPage();showReportPreview();});
 }
 // ปุ่ม Report ในหน้าสรุปผล → ใบรายงานรวมผู้ตรวจ (A4 / PDF) ของพื้นที่ + หน่วยงาน + รอบนั้น
 // ดึงคะแนนรายข้อของทุกคนผ่าน cmpLoad() แล้วคิดด้วย cmpBuild() ซึ่งเป็นสูตรเดียวกับแท็บเทียบคะแนน
