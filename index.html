@@ -517,10 +517,11 @@ select.inp{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.
   @page{size:A4;margin:9mm 0}
   html,body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact;color-adjust:exact;height:auto!important;min-height:0!important}
   body::before{display:none!important}
-  .navbar,.tab-bar,#topbar,#logout-fab,#login-gate,#save-spinner,#pg-home,#pg-inspect,#pg-history,#pg-ranking,#pg-compare,#pg-admin,#pg-settings,.modal-overlay,.pv-overlay,.toast,.fab-delete,#rpv-bar{display:none!important}
+  .navbar,.tab-bar,#topbar,#logout-fab,#login-gate,#save-spinner,#pg-home,#pg-inspect,#pg-history,#pg-ranking,#pg-compare,#pg-admin,#pg-settings,.modal-overlay,.pv-overlay,.toast,.fab-delete,#rpv-bar,#fix-ov{display:none!important}
   #print-report{position:static!important;height:auto!important;overflow:visible!important;z-index:auto}
   #rpv-bg.show{position:static!important;background:none!important;overflow:visible!important;padding:0!important;display:block!important}
   #rpv-bg.show #print-report{box-shadow:none!important;zoom:1!important;position:static!important;left:auto!important;margin:0 auto!important}
+  body.pr-one #print-report{height:276mm!important;overflow:hidden!important}
   #pr-inner .pr-dcard,#pr-inner .pr-bar-row,#pr-inner .pr-lvbox,#pr-inner .pr-head,#pr-inner .pr-score,#pr-inner .pr-ok,#pr-inner .pr-cmp-rev,#pr-inner .pr-cmp-tbl tr{break-inside:avoid;page-break-inside:avoid}
 }
 .nb-logo img{width:22px;height:26px;object-fit:contain;display:block}.sb-brand{display:none}.tb.on{background:#fff;color:#0D6EFD;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.14);font-weight:700}.tb.on svg{stroke:#0D6EFD}@media(min-width:1000px){.sb-brand{display:flex;align-items:center;justify-content:center;gap:13px;position:absolute;top:0;left:0;right:0;height:185px;padding:14px;border-bottom:none;background:var(--hdr);z-index:1}.sb-brand img{width:100%;height:auto;display:block}.sb-brand .sb-tx{display:flex;flex-direction:column;line-height:1.15}.sb-brand .sb-tx b{color:#fff;font-size:20px;font-weight:800;letter-spacing:.3px}.sb-brand .sb-tx span{color:rgba(255,255,255,.5);font-size:10.5px;letter-spacing:.2px}.tab-inner{padding-top:201px}body{background:var(--bg)}.navbar{background:var(--hdr);box-shadow:none;display:none}body[data-tab="inspect"] .navbar{display:block}.pg{background:#fff;border-top-left-radius:26px;min-height:calc(100vh - 96px)}.pg>.wrap{background:transparent}}
@@ -606,13 +607,19 @@ body.pvon{overflow:hidden}
 /* --- ใบ Report อันดับคะแนน (A4) · โทนสีแบรนด์ 5S Check: ฟ้า #0D6EFD/#38B6FF + เขียว #22C55E/#86EFAC --- */
 .rr{padding-top:1mm;color:#0F2A4A;text-align:left}
 .rr-hero{border-radius:4mm;overflow:hidden;background:linear-gradient(90deg,#DDF0FF,#F2F9FF);border:.3mm solid #CFE7FF}
+.rr-hero{position:relative}
 .rr-hero img{display:block;width:100%;height:auto}
+.rr-hero-tx{position:absolute;left:34.5%;right:15%;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.rr-hero-h{font-size:32px;font-weight:800;color:#0A2A66;line-height:1.15;letter-spacing:.2px;white-space:nowrap}
+.rr-hero-sw{display:block;width:78%;height:2.2mm;margin:1.6mm 0 1.8mm;border-radius:50%;background:linear-gradient(90deg,#16A34A,#4ADE80 55%,#38B6FF);clip-path:ellipse(50% 30% at 50% 70%)}
+.rr-hero-s{font-size:16px;font-weight:700;color:#0A2A66}
 .rr-title{display:flex;align-items:center;justify-content:space-between;gap:5mm;margin:4.5mm 0 3.5mm;padding:4mm 5mm;border-radius:4mm;background:linear-gradient(120deg,#0D6EFD 0%,#38B6FF 70%,#5EE0B0 100%);color:#fff;position:relative;overflow:hidden}
 .rr-title::after{content:'';position:absolute;right:-14mm;top:-16mm;width:44mm;height:44mm;border-radius:50%;background:rgba(255,255,255,.12)}
 .rr-title-tx{position:relative;z-index:1;min-width:0}
 .rr-kicker{display:inline-flex;align-items:center;gap:1.5mm;font-size:8.5px;font-weight:800;letter-spacing:.14em;background:#fff;color:#0D6EFD;padding:.8mm 2.6mm;border-radius:10mm}
 .rr-h1{font-size:23px;font-weight:800;margin-top:1.8mm;line-height:1.2}
 .rr-round{font-size:15px;font-weight:700;color:#FFFBEA;margin-top:.6mm}
+.rr-ver{display:inline-block;font-size:10.5px;font-weight:800;background:#fff;color:#16A34A;border-radius:10mm;padding:.4mm 2.4mm;vertical-align:1px;margin-left:1mm}
 .rr-meta{font-size:10px;color:rgba(255,255,255,.88);margin-top:1mm}
 .rr-avg{position:relative;z-index:1;display:flex;align-items:center;gap:3mm;background:#fff;border-radius:3.5mm;padding:2.4mm 4mm 2.4mm 2.4mm;box-shadow:0 1.5mm 5mm rgba(2,40,100,.18);flex:none}
 .rr-avg-l{font-size:10.5px;font-weight:700;color:#334155;margin-bottom:1.4mm;white-space:nowrap}
@@ -660,6 +667,65 @@ body.pvon{overflow:hidden}
 .rr-foot{display:flex;align-items:center;gap:2.4mm;margin-top:4mm;padding-top:2.6mm;border-top:.5mm solid;border-image:linear-gradient(90deg,#0D6EFD,#38B6FF,#22C55E,#86EFAC) 1;font-size:10px;color:#0F2A4A}
 .rr-foot img{width:7mm;height:7mm;border-radius:1.6mm;object-fit:contain}
 .rr-foot-r{margin-left:auto;color:#16A34A;font-weight:700}
+/* --- ตรวจซ้ำหลังแก้ไข + ปุ่มสลับ ก่อน/หลังแก้ไข --- */
+.ar-fx{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:2px 0 6px}
+.ar-avg{font-size:11.5px;color:var(--muted);font-weight:600}
+.sv-wrap{display:flex;align-items:center;gap:8px;margin:0 0 10px;flex-wrap:wrap}
+.sv-l{font-size:11.5px;font-weight:700;color:var(--muted)}
+.sv-seg{display:inline-flex;background:#EEF4FF;border:1px solid #D6E4FF;border-radius:10px;padding:3px}
+.sv-b{border:none;background:transparent;font-family:inherit;font-size:12px;font-weight:700;color:#64748B;padding:6px 14px;border-radius:8px;cursor:pointer}
+.sv-b.on{background:#fff;color:#0D6EFD;box-shadow:0 2px 8px rgba(13,110,253,.18)}
+.ba-tag{display:inline-block;font-size:10.5px;font-weight:600;color:#64748B;background:#F1F5F9;border-radius:7px;padding:1px 7px;margin-left:4px;white-space:nowrap}
+.fix-badge{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:700;border-radius:7px;padding:1px 6px;background:#DCFCE7;color:#15803D;white-space:nowrap}
+.fix-badge.part{background:#FEF3C7;color:#B45309}
+#fix-ov{display:none}
+#fix-ov.show{display:block;position:fixed;inset:0;z-index:9000;background:rgba(15,23,42,.6);overflow:auto;padding:24px 12px}
+.fx-panel{max-width:860px;margin:0 auto;background:#fff;border-radius:18px;padding:18px;box-shadow:0 14px 60px rgba(0,0,0,.35);color:var(--text)}
+.fx-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
+.fx-h1{font-size:18px;font-weight:800}
+.fx-x{border:none;background:#F1F5F9;border-radius:10px;width:34px;height:34px;font-size:16px;cursor:pointer;flex:none}
+.fx-mut{font-size:11.5px;color:var(--muted);font-weight:500}
+.fx-sum{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.fx-sb,.fx-prog{flex:1;min-width:120px;background:#F8FAFC;border:1px solid var(--border);border-radius:12px;padding:10px 12px}
+.fx-sl{font-size:11px;font-weight:700;color:var(--muted)}
+.fx-sn{font-size:26px;font-weight:800;line-height:1.15}
+.fx-sn small{font-size:12px;color:var(--muted)}
+.fx-sv{font-size:11px;font-weight:700}
+.fx-arrow{display:flex;align-items:center;font-size:20px;color:#94A3B8}
+@media(max-width:560px){.fx-arrow{display:none}.fx-panel{padding:14px}.fx-sb,.fx-prog{min-width:90px}}
+.fx-note-top{font-size:11.5px;color:#1E40AF;background:#EFF6FF;border:1px solid #DBEAFE;border-radius:10px;padding:8px 10px;margin-bottom:12px;line-height:1.6}
+.fx-card{border:1px solid var(--border);border-left:4px solid #F59E0B;border-radius:12px;padding:12px;margin-bottom:10px}
+.fx-card.saved{border-left-color:#16A34A}
+.fx-ch{display:flex;justify-content:space-between;gap:6px 8px;align-items:flex-start;margin-bottom:8px;flex-wrap:wrap}
+.fx-ct{font-size:13px;line-height:1.45;flex:1 1 220px;min-width:0}
+.fx-st{font-size:10.5px;font-weight:700;color:#B45309;background:#FEF3C7;border-radius:8px;padding:2px 8px;white-space:nowrap}
+.fx-st.ok{color:#15803D;background:#DCFCE7}
+.fx-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:640px){.fx-cols{grid-template-columns:1fr}}
+.fx-col{background:#F8FAFC;border-radius:10px;padding:9px}
+.fx-lb{display:inline-block;font-size:10.5px;font-weight:800;border-radius:7px;padding:2px 8px;margin-bottom:6px}
+.fx-lb-b{background:#FEE2E2;color:#B91C1C}
+.fx-lb-a{background:#DCFCE7;color:#15803D}
+.fx-by{margin-bottom:6px}
+.fx-by-n{font-size:12px;font-weight:700}
+.fx-ths{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}
+.fx-th{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--border);background:#E2E8F0;cursor:pointer}
+.fx-thw{position:relative}
+.fx-thx{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;border:none;background:#DC2626;color:#fff;font-size:13px;line-height:1;cursor:pointer}
+.fx-add{display:inline-flex;align-items:center;gap:4px;height:64px;padding:0 10px;border:1.5px dashed #93C5FD;border-radius:8px;background:#fff;color:#2563EB;font-family:inherit;font-size:11.5px;font-weight:700;cursor:pointer}
+.fx-scs{display:flex;gap:6px;flex-wrap:wrap}
+.fx-sc{flex:1;min-width:84px;border:1.5px solid var(--border);background:#fff;border-radius:9px;padding:7px 6px;font-family:inherit;font-size:12px;font-weight:700;color:#475569;cursor:pointer}
+.fx-sc.on{border-color:var(--c);background:var(--c);color:#fff}
+.fx-note{width:100%;box-sizing:border-box;margin-top:7px;border:1px solid var(--border);border-radius:9px;padding:7px 9px;font-family:inherit;font-size:12.5px;resize:vertical}
+.fx-act{display:flex;justify-content:flex-end;gap:6px;margin-top:7px}
+.fx-save{border:none;background:#0D6EFD;color:#fff;border-radius:9px;padding:8px 16px;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.fx-save:disabled{background:#CBD5E1;cursor:default}
+.fx-clr{border:1px solid #FCA5A5;background:#fff;color:#DC2626;border-radius:9px;padding:8px 12px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer}
+/* ใบ Report รายพื้นที่: รูปก่อน | หลังแก้ */
+.pr-fx{display:grid;grid-template-columns:1fr 1fr;gap:2mm;margin-top:1.6mm}
+.pr-fx>div{border-radius:1.6mm;padding:1.4mm 1.8mm;font-size:8.5px}
+.pr-fx-b{background:#FEF2F2}.pr-fx-a{background:#F0FDF4}
+.pr-fx b{display:block;font-size:8.5px;margin-bottom:.8mm}
 #rpv-bar .rpv-hint{font-size:12px;color:rgba(255,255,255,.72);font-weight:600}
 </style>
 </head>
@@ -1050,6 +1116,8 @@ body[data-role="admin"] #logout-fab,body[data-role="inspector"] #logout-fab{disp
 </div></div>
 
 <div id="print-report"><div class="pr-page" id="pr-inner"></div></div>
+<div id="fix-ov" onclick="if(event.target===this)closeFix()"><div class="fx-panel" id="fix-body"></div></div>
+<input type="file" id="fix-file" accept="image/*" style="display:none" onchange="fixHandlePh(event)">
 <div id="rpv-bar"><span class="rpv-hint">👀 ดูภาพรวมก่อน แล้วค่อยพิมพ์</span><button class="primary" onclick="printFromPreview()">🖨️ พิมพ์ / บันทึก PDF</button><button onclick="closeReportPreview()">✕ ปิด</button></div>
 <div id="rpv-bg" onclick="if(event.target===this)closeReportPreview()"></div>
 <!-- MODAL งานตรวจค้าง: ทำต่อ / เริ่มใหม่ / ยกเลิก -->
@@ -2445,10 +2513,12 @@ function buildPrintReport(){
 }
 function fitPrintPage(){
   const inner=document.getElementById('pr-inner');
-  if(!(window.CSS&&CSS.supports&&CSS.supports('zoom','1.1'))){inner.style.zoom='';inner.style.width='';return;}
+  if(!(window.CSS&&CSS.supports&&CSS.supports('zoom','1.1'))){inner.style.zoom='';inner.style.width='';return false;}
   const pxPerMm=96/25.4;
   const pageW=210*pxPerMm;                 // ความกว้างกระดาษ A4
-  const availH=279*pxPerMm;                // A4 (297mm) − 9mm บน/ล่าง
+  // A4 (297mm) − 9mm บน/ล่าง = 279mm · เผื่ออีก 6mm เพราะตอนพิมพ์จริงฟอนต์/ระยะคลาดจากบนจอเล็กน้อย
+  // (เดิมพอดีเป๊ะ 279mm → พิมพ์จริงล้นไปหน้า 2 เป็นแผ่นเปล่า)
+  const availH=273*pxPerMm;
   const MIN=.62,MAX=1.15;                  // ย่อ/ขยายได้ไม่เกินนี้ (ให้ยังอ่านสบาย)
   // จัดหน้าใหม่ที่ความกว้าง pageW/s แล้ว zoom=s → เนื้อหากว้างเต็มหน้ากระดาษเสมอ
   // (ของเดิมใช้ zoom เฉยๆ เนื้อหาเลยหดทั้งกว้างและสูง เหลือที่ว่างด้านขวา/ด้านล่าง)
@@ -2458,11 +2528,12 @@ function fitPrintPage(){
   apply(1);const ov0=ovf();
   const tooHigh=()=>{const r=inner.getBoundingClientRect();return !!r.width&&r.height*pageW/r.width>availH;};
   const fits=s=>{apply(s);return !(s>1&&ovf()>ov0)&&!tooHigh();};
-  if(fits(MAX))return;                     // เนื้อหาน้อย → ขยายได้เต็มที่เท่าที่อนุญาต
-  if(!fits(MIN)){apply(1);return;}         // เนื้อหาเยอะมาก → ปล่อยไหลหลายหน้า ดีกว่าย่อจนอ่านไม่ออก
+  if(fits(MAX))return true;                // เนื้อหาน้อย → ขยายได้เต็มที่เท่าที่อนุญาต
+  if(!fits(MIN)){apply(1);return false;}   // เนื้อหาเยอะมาก → ปล่อยไหลหลายหน้า ดีกว่าย่อจนอ่านไม่ออก
   let lo=MIN,hi=MAX;                       // หา s ที่ใหญ่สุดที่ยังอยู่ในหน้าเดียว
   for(let i=0;i<8;i++){const mid=(lo+hi)/2;if(fits(mid))lo=mid;else hi=mid;}
   apply(lo);
+  return true;                             // true = อยู่ในหน้าเดียวได้
 }
 function isInAppBrowser(){
   return /Line\/|FBAN|FBAV|Instagram|MicroMessenger|GSA\/[^\s]* Nebula/i.test(navigator.userAgent);
@@ -2485,9 +2556,13 @@ function buildConsolidatedReport(){
   if(isInAppBrowser()){alert('เบราว์เซอร์ในแอปนี้ (เช่น LINE) ไม่รองรับการพิมพ์/บันทึก PDF\n\nวิธีแก้: กดปุ่ม ⋯ มุมขวาบน แล้วเลือก "เปิดในเบราว์เซอร์"');return;}
   if(!cmpLast||!cmpLast.raters||!cmpLast.raters.length){showToast('⚠️ ยังไม่มีผลตรวจให้ออกรายงาน (เลือกพื้นที่/หน่วยงานในแท็บเทียบผลก่อน)');return;}
   const{raters,rows,officialScore,offLv}=cmpLast;
-  const tot=officialScore==null?0:officialScore;const _or=rows.filter(r=>r.ptMean!=null),pr=_or.length?Math.round(_or.filter(r=>r.ptMean>=PT[2]).length/_or.length*100):0;const L=levelOf(tot,pr),pass=L.pass,[g1,g2]=L.grad;
-  const hS={},hM={};HMVD.forEach(h=>{hS[h]=0;hM[h]=0;});
-  rows.forEach(r=>{if(!(r.it.h in hM))return;r.nums.forEach(v=>{hM[r.it.h]+=PT_FULL;hS[r.it.h]+=ptOf(v);});});
+  // ฉบับหลังแก้ไข: ใช้เมื่อเลือก "หลังแก้ไข" และพื้นที่นี้มีผลตรวจซ้ำแล้วอย่างน้อย 1 ข้อ (คะแนนรอบแรกไม่ถูกแตะ)
+  const fx=fixOf(cmpRound||'—',cmpDept,cmpArea),AFT=SCORE_VIEW==='after'&&fixDoneCount(fx)>0;
+  const fxR=AFT?cmpAfterRows(rows,fx):null;
+  const tot=AFT?(fxR.score||0):(officialScore==null?0:officialScore);const _or=rows.filter(r=>r.ptMean!=null),pr=_or.length?Math.round(_or.filter(r=>r.ptMean>=PT[2]).length/_or.length*100):0;const L=levelOf(tot,pr),pass=L.pass,[g1,g2]=L.grad;
+  let hS={},hM={};HMVD.forEach(h=>{hS[h]=0;hM[h]=0;});
+  if(AFT){hS=fxR.hS;hM=fxR.hM;}
+  else rows.forEach(r=>{if(!(r.it.h in hM))return;r.nums.forEach(v=>{hM[r.it.h]+=PT_FULL;hS[r.it.h]+=ptOf(v);});});
   const bars=HMVD.map(h=>{const p=hM[h]>0?Math.round(hS[h]/hM[h]*100):0,c=HC[h];
     return `<div class="pr-bar-row"><div class="pr-bar-n" style="color:${c}">${h}</div><div class="pr-bar-track"><div class="pr-bar-fill" style="width:${p}%;background:${c}"></div></div><div class="pr-bar-v"><b style="color:${c}">${hM[h]>0?p+'%':'N/A'}</b></div></div>`;}).join('');
   const lvs=lvStrip(L);
@@ -2504,6 +2579,14 @@ function buildConsolidatedReport(){
     const chips=flagged.map(x=>`<span class="pr-gchip" style="background:${SBG[x.s]};color:${SFG[x.s]}">${cmpEsc(x.name)} · ${SL[x.s]}</span>`).join('');
     const notes=flagged.filter(x=>x.note).map(x=>`<div class="pr-gnote">• ${cmpEsc(x.note)} <span class="pr-gnm">(${cmpEsc(x.name)})</span></div>`).join('');
     const phs=flagged.filter(x=>x.ph).map(x=>`<img class="pr-gthumb" src="${x.ph}" alt="" title="${cmpEsc(x.name)}" onerror="this.style.display='none'">`).join('');
+    // ฉบับหลังแก้ไข: รูปก่อนแก้ | หลังแก้ เทียบกัน
+    const fi=AFT?fixItemOf(fx,r.it.no):null;
+    if(AFT){
+      const done=fixDone(fi),fs=done?Number(fi.score):null;
+      const aph=done?(fi.photos||[]).map(p=>`<img class="pr-gthumb" src="${cmpEsc(p)}" alt="" onerror="this.style.display='none'">`).join(''):'';
+      const aTxt=done?`<span class="pr-gchip" style="background:${SBG[fs]};color:${SFG[fs]}">${SL[fs]}</span>${fi.note?' '+cmpEsc(fi.note):''}`:'<span style="color:#B45309;font-weight:700">ยังไม่ได้ตรวจซ้ำ</span>';
+      return `<div class="pr-dcard pr-gcard" style="--pr-cat:${HC[r.it.h]}"><div class="pr-ghead"><div class="pr-dttl">ข้อ ${r.it.no} — ${cmpEsc(r.it.t)}</div><span class="pr-gcnt">⚠️ ${flagged.length}/${r.nums.length} คนแจ้ง</span></div><div class="pr-gchips">${chips}</div>${notes?`<div class="pr-gnotes">${notes}</div>`:''}<div class="pr-fx"><div class="pr-fx-b"><b style="color:#B91C1C">ก่อนแก้ไข</b>${phs?`<div class="pr-gphotos">${phs}</div>`:'ไม่มีรูป'}</div><div class="pr-fx-a"><b style="color:#15803D">หลังแก้ไข</b>${aTxt}${aph?`<div class="pr-gphotos">${aph}</div>`:''}</div></div></div>`;
+    }
     return `<div class="pr-dcard pr-gcard" style="--pr-cat:${HC[r.it.h]}"><div class="pr-ghead"><div class="pr-dttl">ข้อ ${r.it.no} — ${cmpEsc(r.it.t)}</div><span class="pr-gcnt">⚠️ ${flagged.length}/${r.nums.length} คนแจ้ง</span></div><div class="pr-gchips">${chips}</div>${notes?`<div class="pr-gnotes">${notes}</div>`:''}${phs?`<div class="pr-gphotos">${phs}</div>`:''}</div>`;
   }).join(''):`<div class="pr-ok">✅ ไม่มีข้อที่ผู้ตรวจให้ "ไม่ผ่านมาตรฐาน"</div>`;
   const aname=cmpArea==='Custom'?'พื้นที่อื่น':(ANAME[cmpArea]||cmpArea);
@@ -2514,7 +2597,7 @@ function buildConsolidatedReport(){
   inner.style.setProperty('--pr-accent',ACOL[cmpArea]||'#1E293B');
   inner.innerHTML=`
     <div class="pr-head">
-      <div class="pr-brand">${prLogoHtml()}<div><div class="pr-h1">รายงานผลการตรวจ 5ส (รวมทุกผู้ตรวจ)</div><div class="pr-h2">5S Check · ระบบตรวจ 5ส</div></div></div>
+      <div class="pr-brand">${prLogoHtml()}<div><div class="pr-h1">รายงานผลการตรวจ 5ส (รวมทุกผู้ตรวจ)${AFT?' · หลังแก้ไข':''}</div><div class="pr-h2">5S Check · ระบบตรวจ 5ส</div></div></div>
       <div class="pr-meta">
         <span>${AICO[cmpArea]||'📍'} <b>${cmpEsc(aname)}</b></span>
         <span>🏢 หน่วยงาน <b>${cmpEsc(dept)}</b></span>
@@ -2524,7 +2607,7 @@ function buildConsolidatedReport(){
       </div>
       <div class="pr-score" style="background-color:${g2};background-image:linear-gradient(135deg,${g1},${g2})">
         <div class="pr-score-n">${tot}<span class="pr-score-mx">/100</span></div>
-        <div class="pr-score-mx">เฉลี่ยจากผู้ตรวจ ${raters.length} คน</div>
+        <div class="pr-score-mx">${AFT?'ก่อนแก้ไข '+(officialScore==null?'–':officialScore)+' → หลังแก้ไข':'เฉลี่ยจากผู้ตรวจ '+raters.length+' คน'}</div>
         <div class="pr-score-lv">${L.lv}</div>
         <div class="pr-score-lv" style="background:${pass?'rgba(220,252,231,.95)':'rgba(254,226,226,.95)'};color:${pass?'#15803D':'#B91C1C'}">${pass?'✓ ผ่านเกณฑ์':'✗ ไม่ผ่านเกณฑ์'} · เกณฑ์ ${PASS_SCORE_MIN} คะแนน</div>
       </div>
@@ -2568,7 +2651,7 @@ function showReportPreview(){
 function closeReportPreview(){
   const bg=document.getElementById('rpv-bg'),bar=document.getElementById('rpv-bar'),pr=document.getElementById('print-report');
   pr.style.zoom='';document.body.appendChild(pr);
-  document.body.classList.remove('pvon');bg.classList.remove('show');bar.classList.remove('show');
+  document.body.classList.remove('pvon','pr-one');bg.classList.remove('show');bar.classList.remove('show');
 }
 function printFromPreview(){
   const pr=document.getElementById('print-report');
@@ -2897,6 +2980,7 @@ async function loadAdminData(){
     const snap=await db.collection('inspections').orderBy('date','desc').limit(300).get();
     adminData=snap.docs.map(d=>({id:d.id,...d.data()}));
     setCloudRecs(adminData);
+    await ensureFixes(true);
     renderAdminList();
   }catch(err){
     listEl.innerHTML='<div class="empty-state"><div class="empty-title">โหลดข้อมูลไม่สำเร็จ</div><div class="empty-desc">'+err.message+'</div></div>';
@@ -2927,7 +3011,7 @@ function renderAdminList(){
   const rounds=Object.values(tree).sort((a,b)=>
     (a.round===NO_ROUND?1:0)-(b.round===NO_ROUND?1:0)||String(b.last||'').localeCompare(String(a.last||'')));
 
-  listEl.innerHTML='<div style="grid-column:1/-1">'+rounds.map((R,ri)=>{
+  listEl.innerHTML='<div style="grid-column:1/-1">'+scoreViewToggle()+rounds.map((R,ri)=>{
     const depts=Object.values(R.depts).sort((x,y)=>
       String(deptName(x.dept)||'\uffff').localeCompare(String(deptName(y.dept)||'\uffff'),'th'));
     const cards=depts.map(D=>{
@@ -2939,11 +3023,19 @@ function renderAdminList(){
         const spread=sc.length>1?Math.max.apply(null,sc)-Math.min.apply(null,sc):0;
         const sCol=spread>=20?'#DC2626':spread>=10?'#D97706':'#2563EB';
         const rows=Ar.rows.slice().sort(byTime).map(r=>adminRowHtml(r,multi)).join('');
+        // คะแนนเฉลี่ยของพื้นที่ (สูตรเดียวกับหน้าสรุปผล) + ผลตรวจซ้ำหลังแก้ไข
+        const rd0=R.round===NO_ROUND?'—':R.round;
+        const G=groupRecs(Ar.rows.map(recFromCloud))[0];
+        const fx=fixOf(rd0,D.dept,Ar.area);
+        const gB=G?G.score:null,gA=(G&&fx)?scoreAfterOf([G]):null;
+        const gShow=(SCORE_VIEW==='after'&&gA!=null)?gA:gB,GL=levelOf(gShow||0);
+        const avgTx=gB==null?'':`<span class="ar-avg">เฉลี่ย <b style="color:${GL.c}">${gShow}</b>${SCORE_VIEW==='after'&&gA!=null&&gA!==gB?' <span class="fx-mut">(ก่อนแก้ '+gB+')</span>':(gA!=null&&gA!==gB?' <span class="fx-mut">(หลังแก้ '+gA+')</span>':'')}${fixBadge(fx)}</span>`;
         return `<div class="ar-sec">
           <div class="ar-h">
             <span class="ar-name" style="color:${ACOL[Ar.area]||'#334155'}">${rkIco(AREA_ICON_KEY[Ar.area]||'pin',12,ACOL[Ar.area]||'#64748B',2.1)}${cmpEsc(Ar.areaName)}</span>
             <span class="ar-r">${Ar.rows.length} คน${Ar.rows.length>1?' · <b style="color:'+sCol+'">ต่างกัน '+spread+' pts</b>':''}</span>
           </div>
+          <div class="ar-fx">${avgTx}<button class="exp-btn" style="padding:4px 9px" data-a="${cmpEsc(Ar.area)}" data-d="${cmpEsc(D.dept)}" data-r="${cmpEsc(rd0)}" onclick="openFix(this.dataset.a,this.dataset.d,this.dataset.r)">${rkIco('check',12,'currentColor',2)}ตรวจซ้ำหลังแก้ไข</button></div>
           <div class="grp-rows">${rows}</div>
         </div>`;
       }).join('');
@@ -3408,7 +3500,7 @@ function renderHome(){
 // หมายเหตุ: หน้า "ประวัติการตรวจ" ใช้ loadAdminData() (ดึงจาก Firestore) ไม่ได้ใช้ rHist() แล้ว —
 // rHist() เดิมเขียนลง #hist-list ซึ่งไม่มีใน markup อีกต่อไป (เป็นโค้ดตาย) จึงถอดออก
 
-function rRank(){renderRank();ensureCloudRecords().then(ch=>{if(ch)renderRank();});}
+function rRank(){renderRank();Promise.all([ensureCloudRecords(),ensureFixes()]).then(r=>{if(r[0]||r[1])renderRank();});}
 // ───── หน้าสรุปผล: จัดกลุ่ม รอบตรวจ → หน่วยงาน → พื้นที่ตรวจ ─────
 // คะแนนทุกระดับ = เฉลี่ยแต้มทุกช่อง (ข้อ × ผู้ตรวจ) ตามสูตรเดียวกับใบรายงาน
 // categoryScores ที่บันทึกไว้ตอนเซฟคือ "ผลรวมแต้ม" กับ "แต้มเต็ม" ของแต่ละหมวดอยู่แล้ว จึงรวมข้ามใบได้ทันที
@@ -3506,8 +3598,10 @@ function rankAreaRow(g,dp,rd){
     +areaIcoChip(g.area,true)
     +'<div style="flex:1;min-width:0">'
     +'<div style="font-size:12px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+escA(ANAME[g.area]||g.area)+'</div>'
-    +'<div style="font-size:10.5px;color:var(--muted)">ผู้ตรวจ '+g.n+' คน · '+dt+(g.legacyN?' · '+rkOldWarn('เกณฑ์เก่า'):'')+'</div></div>'
+    +'<div style="font-size:10.5px;color:var(--muted)">ผู้ตรวจ '+g.n+' คน · '+dt+(g.legacyN?' · '+rkOldWarn('เกณฑ์เก่า'):'')+fixBadge(g.fix)+beforeAfterTag(g.before,g.after)+'</div></div>'
     +'<div style="font-size:14px;font-weight:800;color:'+L.c+';min-width:30px;text-align:right">'+g.score+'</div>'
+    +'<button class="exp-btn" style="flex:none" title="ตรวจซ้ำหลังแก้ไข" data-a="'+escA(g.area)+'" data-d="'+escA(dp)+'" data-r="'+escA(rd)+'"'
+    +' onclick="openFix(this.dataset.a,this.dataset.d,this.dataset.r)">'+rkIco('check',13,'currentColor',2)+'ตรวจซ้ำ</button>'
     +'<button class="exp-btn" style="flex:none" data-a="'+escA(g.area)+'" data-d="'+escA(dp)+'" data-r="'+escA(rd)+'"'
     +' onclick="openAreaReport(this.dataset.a,this.dataset.d,this.dataset.r)">'+rkIco('file',13,'currentColor',2)+'Report</button></div>';
 }
@@ -3519,7 +3613,7 @@ function rankDeptCard(d,i,rd,mbc){
     +'<div class="rnum" style="background:'+(mbc[i]||mbc[3])+'">'+(i+1)+'</div>'
     +'<div style="flex:1;min-width:0">'
     +'<div class="rname">'+escA(deptName(d.dp)||'ไม่ระบุหน่วยงาน')+'</div>'
-    +'<div class="rmeta">'+d.areas.length+' พื้นที่ · ผู้ตรวจรวม '+d.n+' คน'+(d.legacyN?' · '+rkOldWarn('เกณฑ์เก่า '+d.legacyN+' ใบ'):'')+'</div>'
+    +'<div class="rmeta">'+d.areas.length+' พื้นที่ · ผู้ตรวจรวม '+d.n+' คน'+(d.legacyN?' · '+rkOldWarn('เกณฑ์เก่า '+d.legacyN+' ใบ'):'')+beforeAfterTag(d.before,d.after)+'</div>'
     +'<div class="rtrack"><div class="rfill" style="width:'+d.score+'%;background:'+L.c+'"></div></div></div>'
     +'<div style="text-align:right;min-width:50px">'
     +'<div class="rpct" style="color:'+L.c+'">'+d.score+'</div>'
@@ -3531,47 +3625,64 @@ function rankDeptCard(d,i,rd,mbc){
 function legacyNote(n){
   return n?('<div style="font-size:11px;color:#92400E;background:#FEF3C7;border:1px solid #FDE68A;border-radius:8px;padding:8px 10px;margin:0 0 10px;display:flex;align-items:flex-start;gap:7px">'+rkIco('alert',14,'#D97706',2.1,'margin-top:1px')+'<span>มี '+n+' ใบที่ยังเก็บคะแนนสรุปด้วยเกณฑ์เก่า — เลขในหน้านี้อ่านจากคะแนนสรุปที่เก็บไว้ ส่วนใบ <b>Report</b> คิดใหม่จากคะแนนรายข้อทุกครั้ง <b>สองที่จึงยังไม่ตรงกัน</b> จนกว่าจะกด <b>คำนวณคะแนนใหม่</b> ในหน้าประวัติการตรวจ</span></div>'):'';
 }
+// นับผู้ตรวจแบบไม่ซ้ำคน — คนเดียวตรวจหลายพื้นที่/หลายหน่วยงานนับเป็น 1 คน
+// (ใช้ชื่อผู้ตรวจ เหมือนที่ groupRecs ใช้แยก 1 คน = 1 ใบต่อกลุ่ม)
+function uniqInsp(recs){return new Set((recs||[]).map(r=>String(r.insp||'—').trim())).size;}
 function renderRank(){
   const el=document.getElementById('rank-list');
   const recs=allRecords();
   if(!recs.length){el.innerHTML='<div class="empty-state"><div class="empty-icon">'+rkIco('trophy',46,'#CBD5E1',1.6,'display:block;margin:0 auto')+'</div><div class="empty-title">ยังไม่มีข้อมูล</div><div class="empty-desc">ตรวจและบันทึกผลแล้วจะแสดงสรุปผลที่นี่</div></div>'+recSourceNote('grid-column:1/-1');return;}
   const groups=groupRecs(recs);
   const legacy=groups.reduce((a,g)=>a+g.legacyN,0);
+  // ก่อน/หลังแก้ไข: score = คะแนนที่กำลังแสดง (ใช้เรียงอันดับ) · before/after เก็บไว้โชว์ป้ายเทียบ
+  const AFT=SCORE_VIEW==='after';
+  const pick=(b,a)=>AFT&&a!=null?a:b;
+  groups.forEach(g=>{g.before=g.score;g.fix=fixOf(g.round,g.dept,g.area);
+    const a=g.fix?scoreAfterOf([g]):null;g.after=a==null?g.score:a;g.score=pick(g.before,g.after);});
+  const grpAfter=(gs,before)=>{if(!gs.some(g=>g.fix))return before;const a=scoreAfterOf(gs);return a==null?before:a;};
   const tree={};
   groups.forEach(g=>{tree[g.round]=tree[g.round]||{};(tree[g.round][g.dept]=tree[g.round][g.dept]||[]).push(g);});
-  const rounds=Object.keys(tree).sort((x,y)=>String(y).localeCompare(String(x),'th',{numeric:true}));
+  // เรียงรอบ: รอบที่ตรวจล่าสุดอยู่บนสุด (ดูวันที่ตรวจล่าสุดของรอบ → เวลาบันทึกล่าสุด → ชื่อรอบ)
+  const tms=v=>{const t=new Date(v||0).getTime();return isFinite(t)?t:0;};
+  const rLast=rd=>{let d=0,s=0;Object.values(tree[rd]).forEach(gs=>gs.forEach(g=>{d=Math.max(d,tms(g.date));s=Math.max(s,tms(g.saved));}));return{d:d,s:s};};
+  const rk={};Object.keys(tree).forEach(rd=>{rk[rd]=rLast(rd);});
+  const rounds=Object.keys(tree).sort((x,y)=>(rk[y].d-rk[x].d)||(rk[y].s-rk[x].s)||String(y).localeCompare(String(x),'th',{numeric:true}));
   // ไล่สีเหรียญ ทอง/เงิน/ทองแดง · อันดับ 4 ลงไปใช้สีเทาน้ำเงินของธีม
   const mbc=['linear-gradient(135deg,#F59E0B,#FBBF24)','linear-gradient(135deg,#64748B,#CBD5E1)','linear-gradient(135deg,#8A3B12,#C27C4A)','linear-gradient(135deg,#475569,#94A3B8)'];
   RANK_ROUNDS=rounds.map(rd=>{
     const depts=Object.keys(tree[rd]).map(dp=>{
       const areas=tree[rd][dp].slice().sort((x,y)=>y.score-x.score);
       const all=areas.reduce((acc,g)=>acc.concat(g.recs),[]);
-      return{dp:dp,areas:areas,n:all.length,score:grpScore(all),legacyN:areas.reduce((a,g)=>a+g.legacyN,0)};
+      const b=grpScore(all),a=grpAfter(areas,b);
+      return{dp:dp,areas:areas,n:uniqInsp(all),before:b,after:a,score:pick(b,a),legacyN:areas.reduce((x,g)=>x+g.legacyN,0)};
     }).sort((x,y)=>y.score-x.score);
     const allR=depts.reduce((acc,d)=>acc.concat(d.areas.reduce((x,g)=>x.concat(g.recs),[])),[]);
-    return{rd:rd,depts:depts,allR:allR,score:grpScore(allR)};
+    const allG=depts.reduce((acc,d)=>acc.concat(d.areas),[]);
+    const b=grpScore(allR),a=grpAfter(allG,b);
+    return{rd:rd,depts:depts,allR:allR,nInsp:uniqInsp(allR),before:b,after:a,score:pick(b,a),hasFix:allG.some(g=>g.fix),view:SCORE_VIEW};
   });
   const body=RANK_ROUNDS.map((R,ri)=>{
-    const rd=R.rd,depts=R.depts,allR=R.allR,rScore=R.score,RL=levelOf(rScore);
+    const rd=R.rd,depts=R.depts,rScore=R.score,RL=levelOf(rScore);
     const cards=depts.map((d,i)=>rankDeptCard(d,i,rd,mbc)).join('');
     return '<details '+(ri===0?'open':'')+' style="margin-bottom:12px;background:var(--bg);border:1px solid var(--border);border-radius:var(--r);padding:10px 12px">'
       +'<summary style="cursor:pointer">'
       +'<span style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;vertical-align:middle">'
       +'<b style="font-size:13px"><span class="rk-ico rk-ico-sm" style="background:#DBEAFE;vertical-align:-6px;margin-right:6px">'+rkIco('round',13,'#2563EB',2.2)+'</span>รอบ '+escA(rd)+'</b>'
-      +'<span style="font-size:11px;color:var(--muted)">'+depts.length+' หน่วยงาน · ผู้ตรวจรวม '+allR.length+' คน</span>'
-      +'<span style="font-size:11px;font-weight:800;padding:2px 8px;border-radius:8px;background:'+RL.bg+';color:'+RL.c+'">เฉลี่ยทั้งรอบ '+rScore+' · '+RL.lv+'</span>'
+      +'<span style="font-size:11px;color:var(--muted)">'+depts.length+' หน่วยงาน · ผู้ตรวจรวม '+R.nInsp+' คน</span>'
+      +'<span style="font-size:11px;font-weight:800;padding:2px 8px;border-radius:8px;background:'+RL.bg+';color:'+RL.c+'">เฉลี่ยทั้งรอบ '+rScore+' · '+RL.lv+'</span>'+beforeAfterTag(R.before,R.after)
       +'<button class="exp-btn" style="padding:4px 9px" onclick="event.preventDefault();event.stopPropagation();openRankReport('+ri+')">'+rkIco('trophy',13,'currentColor',2)+'Report อันดับ</button>'
       +'</span></summary><div style="padding-top:10px">'+cards+'</div></details>';
   }).join('');
   el.innerHTML='<div style="grid-column:1/-1">'
     +'<div class="sec-title">รอบตรวจ → หน่วยงาน → พื้นที่ตรวจ</div>'
-    +recSourceNote('')+legacyNote(legacy)+body+'</div>';
+    +scoreViewToggle()+recSourceNote('')+legacyNote(legacy)+body+'</div>';
 }
 // ───── ใบ Report อันดับคะแนน (A4 / PDF) ของทั้งรอบ ─────
 // ใช้ข้อมูลชุดเดียวกับที่หน้าสรุปผลแสดง (RANK_ROUNDS) → เลขในใบตรงกับบนจอเสมอ
 // แสดงผลผ่านกล่องพรีวิว/พิมพ์ชุดเดิม (#print-report) เหมือนใบ Report รายพื้นที่
 let RANK_ROUNDS=[];
-const RR_HERO='img/report-hero.png';
+const RR_HERO='img/report-hero-bg.png';   // แบนเนอร์ Hero แบบไม่มีตัวหนังสือ — หัวเรื่องวางเป็น HTML ทับด้านบน
+const RR_HERO_TITLE='กิจกรรมประกวดพื้นที่ 5S';
 function rrRing(score,c,size){
   const r=15.9,circ=2*Math.PI*r,len=circ*Math.max(0,Math.min(100,score))/100;
   return '<svg viewBox="0 0 36 36" width="'+size+'" height="'+size+'" style="display:block">'
@@ -3612,7 +3723,7 @@ function buildRankReport(R){
       return '<div class="rr-area"><span class="rr-dot" style="background:'+(ACOL[g.area]||'#0D6EFD')+'"></span>'
         +escA(ANAME[g.area]||g.area)+' <b style="color:'+AL.c+'">'+g.score+'</b> <span class="rr-mut">· ผู้ตรวจ '+g.n+' คน · '+thDate(g.date)+'</span></div>';}).join('');
     return '<tr'+(i%2?' class="rr-alt"':'')+'><td class="rr-c">'+no+'</td>'
-      +'<td><div class="rr-dn">'+dName(d)+'</div>'+areas+'</td>'
+      +'<td><div class="rr-dn">'+dName(d)+(R.view==='after'?beforeAfterTag(d.before,d.after):'')+'</div>'+areas+'</td>'
       +'<td class="rr-c">'+d.n+'</td>'
       +'<td><div class="rr-bar"><div class="rr-track"><div class="rr-fill" style="width:'+d.score+'%;background:linear-gradient(90deg,'+L.grad[0]+','+L.c+')"></div>'
       +'<i class="rr-pass" style="left:'+PASS_SCORE_MIN+'%"></i></div><b style="color:'+L.c+'">'+d.score+'</b></div></td>'
@@ -3621,7 +3732,7 @@ function buildRankReport(R){
   const kpi=[
     {ic:'building',c:'#0D6EFD',bg:'#E0EEFF',v:depts.length,l:'หน่วยงาน'},
     {ic:'pin',c:'#0EA5E9',bg:'#E0F6FF',v:nArea,l:'พื้นที่ตรวจ'},
-    {ic:'users',c:'#8B5CF6',bg:'#EFE9FF',v:R.allR.length,l:'ผู้ตรวจรวม (คน)'},
+    {ic:'users',c:'#8B5CF6',bg:'#EFE9FF',v:R.nInsp,l:'ผู้ตรวจ (คน ไม่นับซ้ำ)'},
     {ic:'check',c:'#16A34A',bg:'#DCFCE7',v:nPass+'<small>/'+depts.length+'</small>',l:'หน่วยงานผ่านมาตรฐาน'}
   ].map(k=>'<div class="rr-kpi"><span class="rr-kpi-ic" style="background:'+k.bg+'">'+rkIco(k.ic,17,k.c,2.1)+'</span>'
     +'<div><div class="rr-kpi-v" style="color:'+k.c+'">'+k.v+'</div><div class="rr-kpi-l">'+k.l+'</div></div></div>').join('');
@@ -3629,12 +3740,12 @@ function buildRankReport(R){
   const inner=document.getElementById('pr-inner');
   inner.innerHTML=
      '<div class="rr">'
-    +'<div class="rr-hero"><img src="'+RR_HERO+'" alt="ระบบตรวจ 5ส."></div>'
+    +'<div class="rr-hero"><img src="'+RR_HERO+'" alt=""><div class="rr-hero-tx"><div class="rr-hero-h">'+escA(RR_HERO_TITLE)+'</div><i class="rr-hero-sw"></i><div class="rr-hero-s">5S Check – 5S Audit System</div></div></div>'
     +'<div class="rr-title">'
     +  '<div class="rr-title-tx">'
     +    '<div class="rr-kicker">'+rkIco('trophy',13,'#0D6EFD',2.2)+'RANKING REPORT</div>'
-    +    '<div class="rr-h1">รายงานอันดับคะแนน 5ส</div>'
-    +    '<div class="rr-round">รอบ '+escA(R.rd)+'</div>'
+    +    '<div class="rr-h1">รายงานอันดับคะแนน 5S</div>'
+    +    '<div class="rr-round">รอบ '+escA(R.rd)+(R.hasFix?' <span class="rr-ver">'+(R.view==='after'?'ฉบับหลังแก้ไข':'ฉบับก่อนแก้ไข')+'</span>':'')+'</div>'
     +    '<div class="rr-meta">ตรวจล่าสุด '+thDate(last)+' · ออกรายงาน '+thDate(new Date().toISOString())+'</div>'
     +  '</div>'
     +  '<div class="rr-avg">'+rrRing(R.score,RL.c,74)
@@ -3659,7 +3770,212 @@ function openRankReport(i){
   if(!R||!R.depts.length){showToast('⚠️ ยังไม่มีข้อมูลให้ออกรายงาน');return;}
   const inner=buildRankReport(R);
   fitPrintPage();
-  waitReportImages(inner).then(()=>{fitPrintPage();showReportPreview();});
+  // ใบอันดับออกแบบมาให้จบหน้าเดียว — ถ้าย่อลงหน้าเดียวได้ ล็อกความสูงตอนพิมพ์ไว้ 1 หน้า กันแผ่นเปล่าหน้า 2
+  waitReportImages(inner).then(()=>{document.body.classList.toggle('pr-one',fitPrintPage());showReportPreview();});
+}
+// ═════════════ คะแนนหลังแก้ไข (ตรวจซ้ำข้อที่ไม่ผ่านมาตรฐาน) ═════════════
+// กติกา (ตกลงกับผู้ใช้ 2026-12-14):
+//  • คะแนนรอบแรก (inspections + items ของผู้ตรวจทุกคน) ไม่ถูกแตะเลย — ผลตรวจซ้ำเก็บแยกใน collection "fixes"
+//    1 เอกสารต่อ (รอบ + หน่วยงาน + พื้นที่) · items[ข้อ] = {score, note, photos(หลังแก้), failCells, by, at}
+//  • ตรวจซ้ำครั้งเดียวต่อข้อ ต่อพื้นที่ (แอดมินหรือผู้ตรวจคนไหนก็ได้) · บังคับแนบรูปหลังแก้ ≥ 1 รูป
+//  • คะแนนหลังแก้ = แทน "เฉพาะช่องที่ไม่ผ่าน" (ข้อ × ผู้ตรวจ ที่ได้ ≤1) ด้วยคะแนนตรวจซ้ำ ช่องอื่นคงเดิม
+//    แล้วเฉลี่ยทุกช่องด้วยสูตรเดิม → แต้มที่เพิ่ม = failCells × แต้มของคะแนนตรวจซ้ำ (เพราะช่องไม่ผ่าน = 0 แต้ม)
+let FIXES={},fixesAt=0,_fixLoading=null;
+let SCORE_VIEW=(function(){try{return localStorage.getItem('5s_view')==='after'?'after':'before';}catch(e){return 'before';}})();
+function fixKey(rd,dp,ar){return [rd||'—',dp||'',ar||'—'].join('§');}
+// id เอกสาร/โฟลเดอร์รูปต้องเป็น ASCII ([\w-]) ตามที่ Worker รับ — ชื่อรอบ/หน่วยงานเป็นภาษาไทยจึงแปลงเป็น hash
+function fixDocId(k){
+  let a=0x811c9dc5,b=7;
+  for(let i=0;i<k.length;i++){const c=k.charCodeAt(i);a=Math.imul(a^c,16777619)>>>0;b=(Math.imul(b,31)+c)>>>0;}
+  return 'fix-'+a.toString(36)+b.toString(36);
+}
+function fixItemKey(no){return 'n'+String(no).replace(/[^\w-]/g,'_');}
+function fixOf(rd,dp,ar){return FIXES[fixKey(rd,dp,ar)]||null;}
+function fixItemOf(f,no){return (f&&f.items&&f.items[fixItemKey(no)])||null;}
+function fixDone(fi){return !!(fi&&fi.score!=null&&fi.score!==''&&isFinite(Number(fi.score)));}
+function fixDoneCount(f){return f&&f.items?Object.values(f.items).filter(fixDone).length:0;}
+function isFailVal(v){return v!=='NA'&&v!==''&&v!=null&&isFinite(Number(v))&&Number(v)<=1;}
+function ensureFixes(force){
+  if(!db||!CURRENT_USER)return Promise.resolve(false);
+  if(!force&&fixesAt&&(Date.now()-fixesAt)<60000)return Promise.resolve(false);
+  if(_fixLoading)return _fixLoading;
+  _fixLoading=db.collection('fixes').get().then(snap=>{
+    const m={};snap.docs.forEach(d=>{const x=d.data();m[fixKey(x.round,x.dept,x.area)]=Object.assign({id:d.id},x);});
+    FIXES=m;fixesAt=Date.now();return true;
+  }).catch(e=>{console.warn('[fixes] โหลดผลตรวจซ้ำไม่สำเร็จ:',e);return false;}).then(r=>{_fixLoading=null;return r;});
+  return _fixLoading;
+}
+// ผลรวมแต้ม/แต้มเต็มของกลุ่มใบตรวจ (จาก categoryScores ที่บันทึกไว้) — ok=false = มีใบเก่าที่ไม่มี categoryScores
+function grpSM(recs){
+  let s=0,m=0,ok=recs.length>0;
+  recs.forEach(r=>{const cs=recCat(r);if(!cs){ok=false;return;}let any=false;
+    Object.keys(cs).forEach(k=>{const v=cs[k]||{},mx=Number(v.max)||0;if(mx>0){any=true;s+=Number(v.score)||0;m+=mx;}});if(!any)ok=false;});
+  return{s:s,m:m,ok:ok};
+}
+// แต้มที่ได้เพิ่มจากการตรวจซ้ำของพื้นที่หนึ่ง
+function fixGain(f){
+  if(!f||!f.items)return 0;
+  return Object.values(f.items).reduce((a,fi)=>a+(fixDone(fi)?(Number(fi.failCells)||0)*ptOf(fi.score):0),0);
+}
+// คะแนนหลังแก้ของกลุ่มพื้นที่ (จาก groupRecs) · ใบเก่าไม่มี categoryScores → คืน null (ใช้คะแนนเดิม)
+function scoreAfterOf(groups){
+  let s=0,m=0;
+  for(const g of groups){const sm=grpSM(g.recs);if(!sm.ok)return null;s+=sm.s+fixGain(fixOf(g.round,g.dept,g.area));m+=sm.m;}
+  return m?pct(s/m*100):null;
+}
+// คะแนนหลังแก้แบบละเอียดจากคะแนนรายข้อ (ใช้ในหน้าตรวจซ้ำ / ใบ Report รายพื้นที่) — สูตรเดียวกับ cmpBuild
+function cmpAfterRows(rows,f){
+  let s=0,n=0;const hS={},hM={};HMVD.forEach(h=>{hS[h]=0;hM[h]=0;});
+  rows.forEach(r=>{const fi=fixItemOf(f,r.it.no),done=fixDone(fi);
+    r.nums.forEach(v=>{const p=(done&&v<=1)?ptOf(fi.score):ptOf(v);s+=p;n++;if(r.it.h in hM){hM[r.it.h]+=PT_FULL;hS[r.it.h]+=p;}});});
+  return{score:n?pct(s/n):null,hS:hS,hM:hM};
+}
+function setScoreView(v){
+  SCORE_VIEW=v==='after'?'after':'before';
+  try{localStorage.setItem('5s_view',SCORE_VIEW);}catch(e){}
+  if(document.getElementById('rank-list'))renderRank();
+  if(typeof adminData!=='undefined'&&adminData&&adminData.length&&document.getElementById('admin-list'))renderAdminList();
+}
+// ป้ายความคืบหน้าการตรวจซ้ำของพื้นที่
+function fixBadge(f){
+  if(!f)return '';
+  const d=fixDoneCount(f),t=Number(f.nFail)||d;
+  if(!d)return '';
+  return ' <span class="fix-badge'+(d<t?' part':'')+'">'+rkIco('check',10,'currentColor',2.4)+'ตรวจซ้ำ '+d+'/'+t+'</span>';
+}
+function scoreViewToggle(){
+  const b=(v,t)=>'<button class="sv-b'+(SCORE_VIEW===v?' on':'')+'" onclick="setScoreView(\''+v+'\')">'+t+'</button>';
+  return '<div class="sv-wrap"><span class="sv-l">แสดงคะแนน</span><div class="sv-seg">'+b('before','ก่อนแก้ไข')+b('after','หลังแก้ไข')+'</div></div>';
+}
+// ป้าย "ก่อน → หลัง" เล็ก ๆ
+function beforeAfterTag(before,after){
+  if(after==null||after===before)return '';
+  const LA=levelOf(after);
+  return '<span class="ba-tag">ก่อน '+before+' → <b style="color:'+LA.c+'">หลัง '+after+'</b></span>';
+}
+
+// ───── หน้าตรวจซ้ำหลังแก้ไข (overlay) ─────
+let FIX_CUR=null,FIX_EDIT={},FIX_PH_NO=null;
+async function openFix(areaKey,deptCode,round){
+  if(!db||!CURRENT_USER){showToast('⚠️ ต้องเข้าสู่ระบบและเชื่อมต่อคลาวด์ก่อนจึงจะตรวจซ้ำได้');return;}
+  showSpinner(true,'กำลังโหลดข้อที่ไม่ผ่านมาตรฐาน...');
+  cmpArea=areaKey;cmpDept=deptCode||'';cmpRound=(round&&round!=='—')?round:'';
+  cmpData=null;cmpLast=null;
+  const ok=await cmpLoadGroup();
+  const key=fixKey(round||'—',deptCode||'',areaKey),id=fixDocId(key);
+  let doc=null;
+  try{const s=await db.collection('fixes').doc(id).get();if(s.exists){doc=Object.assign({id:id},s.data());FIXES[key]=doc;}}
+  catch(e){console.warn('[fixes] โหลดผลตรวจซ้ำไม่สำเร็จ:',e);}
+  showSpinner(false);
+  if(!ok){showToast('⚠️ ไม่พบคะแนนรายข้อของกลุ่มนี้ — อาจยังซิงก์ขึ้นคลาวด์ไม่สำเร็จ');return;}
+  const rows=cmpLast.rows.filter(r=>r.nums.some(v=>v<=1));
+  FIX_CUR={key:key,id:id,round:round||'—',dept:deptCode||'',area:areaKey,rows:rows,last:cmpLast,doc:doc};
+  FIX_EDIT={};
+  rows.forEach(r=>{const fi=fixItemOf(doc,r.it.no);FIX_EDIT[r.it.no]={score:fi&&fixDone(fi)?Number(fi.score):null,note:(fi&&fi.note)||'',photos:(fi&&Array.isArray(fi.photos))?fi.photos.slice():[],dirty:false};});
+  renderFix();
+  document.getElementById('fix-ov').classList.add('show');document.body.classList.add('pvon');
+}
+function closeFix(){
+  const dirty=Object.values(FIX_EDIT).some(e=>e.dirty);
+  if(dirty&&!confirm('มีข้อที่แก้แล้วแต่ยังไม่ได้กดบันทึก — ปิดหน้านี้เลยไหม?'))return;
+  document.getElementById('fix-ov').classList.remove('show');document.body.classList.remove('pvon');
+  FIX_CUR=null;FIX_EDIT={};
+  if(document.getElementById('rank-list'))renderRank();
+  if(typeof adminData!=='undefined'&&adminData&&adminData.length)renderAdminList();
+}
+function fixBeforeHtml(r){
+  const raters=FIX_CUR.last.raters;
+  return raters.map(rt=>{
+    const f=(rt.items||[]).find(x=>x.no===r.it.no);if(!f||!isFailVal(f.sc))return '';
+    const phs=(f.ph||[]).filter(p=>typeof p==='string'&&p).map(p=>'<img class="fx-th" src="'+escA(p)+'" alt="" onclick="fixOpenImg(this.src)" onerror="this.style.display=\'none\'">').join('');
+    return '<div class="fx-by"><div class="fx-by-n">'+escA(rt.insp||'—')+(f.nt?' · <span class="fx-mut">'+escA(f.nt)+'</span>':'')+'</div>'+(phs?'<div class="fx-ths">'+phs+'</div>':'')+'</div>';
+  }).join('')||'<div class="fx-mut">ไม่มีรูปก่อนแก้</div>';
+}
+function renderFix(){
+  const F=FIX_CUR;if(!F)return;
+  const before=F.last.officialScore,LB=levelOf(before||0);
+  const after=cmpAfterRows(F.last.rows,F.doc).score,LA=levelOf(after||0);   // นับเฉพาะข้อที่บันทึกแล้ว
+  const done=F.rows.filter(r=>fixDone(fixItemOf(F.doc,r.it.no))).length;
+  const aname=ANAME[F.area]||F.area;
+  const cards=F.rows.map(r=>{
+    const no=r.it.no,e=FIX_EDIT[no],fi=fixItemOf(F.doc,no),saved=fixDone(fi);
+    const fails=r.nums.filter(v=>v<=1).length;
+    const sb=(v,t,c)=>'<button class="fx-sc'+(e.score===v?' on':'')+'" style="--c:'+c+'" onclick="fixSetScore(\''+escA(no)+'\','+v+')">'+t+'</button>';
+    const aph=e.photos.map((p,i)=>'<span class="fx-thw"><img class="fx-th" src="'+escA(p)+'" alt="" onclick="fixOpenImg(this.src)"><button class="fx-thx" onclick="fixDelPh(\''+escA(no)+'\','+i+')">×</button></span>').join('');
+    const st=saved?'<span class="fx-st ok">✓ บันทึกแล้ว · '+escA(fi.by||'')+(fi.at?' · '+new Date(fi.at).toLocaleDateString('th-TH',{day:'numeric',month:'short'}):'')+'</span>':'<span class="fx-st">ยังไม่ได้ตรวจซ้ำ</span>';
+    return '<div class="fx-card'+(saved?' saved':'')+'">'
+      +'<div class="fx-ch"><div class="fx-ct"><b>ข้อ '+escA(no)+'</b> · '+escA(r.it.t||'')+'<div class="fx-mut">หมวด '+escA(r.it.h||'')+' · ผู้ตรวจให้ไม่ผ่าน '+fails+'/'+r.nums.length+' คน</div></div>'+st+'</div>'
+      +'<div class="fx-cols">'
+      +'<div class="fx-col"><div class="fx-lb fx-lb-b">ก่อนแก้ไข</div>'+fixBeforeHtml(r)+'</div>'
+      +'<div class="fx-col"><div class="fx-lb fx-lb-a">หลังแก้ไข</div>'
+      +'<div class="fx-scs">'+sb(1,'ไม่ผ่าน','#DC2626')+sb(2,'ผ่านมาตรฐาน','#2563EB')+sb(3,'ดีกว่ามาตรฐาน','#16A34A')+'</div>'
+      +'<div class="fx-ths">'+aph+'<button class="fx-add" onclick="fixPickPh(\''+escA(no)+'\')">'+rkIco('spark',14,'currentColor',2)+'แนบรูปหลังแก้</button></div>'
+      +'<textarea class="fx-note" rows="2" placeholder="หมายเหตุหลังแก้ไข (ถ้ามี)" oninput="fixSetNote(\''+escA(no)+'\',this.value)">'+escA(e.note)+'</textarea>'
+      +'<div class="fx-act">'+(saved&&CURRENT_USER&&CURRENT_USER.role==='admin'?'<button class="fx-clr" onclick="fixClear(\''+escA(no)+'\')">ล้างผลตรวจซ้ำ</button>':'')
+      +'<button class="fx-save" id="fxs-'+fixItemKey(no)+'" '+(e.dirty?'':'disabled')+' onclick="fixSave(\''+escA(no)+'\')">บันทึกข้อนี้</button></div>'
+      +'</div></div></div>';
+  }).join('')||'<div class="empty-state"><div class="empty-title">✅ ไม่มีข้อที่ไม่ผ่านมาตรฐาน</div><div class="empty-desc">พื้นที่นี้ไม่ต้องตรวจซ้ำ</div></div>';
+  document.getElementById('fix-body').innerHTML=
+     '<div class="fx-head"><div><div class="fx-h1">ตรวจซ้ำหลังแก้ไข</div>'
+    +'<div class="fx-mut">รอบ '+escA(F.round)+' · '+escA(deptName(F.dept)||'ไม่ระบุหน่วยงาน')+' · '+escA(aname)+'</div></div>'
+    +'<button class="fx-x" onclick="closeFix()">✕</button></div>'
+    +'<div class="fx-sum">'
+    +'<div class="fx-sb"><div class="fx-sl">ก่อนแก้ไข</div><div class="fx-sn" style="color:'+LB.c+'">'+(before==null?'–':before)+'</div><div class="fx-sv" style="color:'+LB.c+'">'+LB.lv+'</div></div>'
+    +'<div class="fx-arrow">→</div>'
+    +'<div class="fx-sb"><div class="fx-sl">หลังแก้ไข</div><div class="fx-sn" style="color:'+LA.c+'">'+(after==null?'–':after)+'</div><div class="fx-sv" style="color:'+LA.c+'">'+LA.lv+'</div></div>'
+    +'<div class="fx-prog"><div class="fx-sl">ตรวจซ้ำแล้ว</div><div class="fx-sn">'+done+'<small>/'+F.rows.length+' ข้อ</small></div>'
+    +'<div class="rtrack" style="margin-top:4px"><div class="rfill" style="width:'+(F.rows.length?Math.round(done/F.rows.length*100):0)+'%;background:#16A34A"></div></div></div>'
+    +'</div>'
+    +'<div class="fx-note-top">คะแนนรอบแรกเก็บไว้เหมือนเดิม ไม่ถูกแก้ · คะแนนหลังแก้ = แทนเฉพาะช่องที่ผู้ตรวจให้ "ไม่ผ่าน" ด้วยผลตรวจซ้ำ · ต้องแนบรูปหลังแก้อย่างน้อย 1 รูปต่อข้อ</div>'
+    +cards;
+}
+function fixSetScore(no,v){const e=FIX_EDIT[no];if(!e)return;e.score=v;e.dirty=true;renderFix();}
+// พิมพ์หมายเหตุ: ไม่ render ใหม่ (กันเคอร์เซอร์หลุด) แค่เปิดปุ่มบันทึก
+function fixSetNote(no,v){const e=FIX_EDIT[no];if(!e)return;e.note=v;e.dirty=true;const b=document.getElementById('fxs-'+fixItemKey(no));if(b)b.disabled=false;}
+function fixPickPh(no){FIX_PH_NO=no;const inp=document.getElementById('fix-file');inp.value='';inp.click();}
+function fixHandlePh(ev){
+  const f=ev.target.files&&ev.target.files[0];if(!f||FIX_PH_NO==null)return;
+  const no=FIX_PH_NO,r=new FileReader();
+  r.onload=async e2=>{const c=await compressImage(e2.target.result,900,0.6);const e=FIX_EDIT[no];if(!e)return;e.photos.push(c);e.dirty=true;renderFix();};
+  r.readAsDataURL(f);
+}
+function fixDelPh(no,i){const e=FIX_EDIT[no];if(!e)return;e.photos.splice(i,1);e.dirty=true;renderFix();}
+function fixOpenImg(src){if(!src||src.startsWith('data:'))return;window.open(src,'_blank','noopener');}
+async function fixSave(no){
+  const F=FIX_CUR,e=FIX_EDIT[no];if(!F||!e)return;
+  if(e.score==null){showToast('⚠️ เลือกคะแนนหลังแก้ไขก่อน');return;}
+  if(!e.photos.length){showToast('📷 ต้องแนบรูปหลังแก้ไขอย่างน้อย 1 รูปก่อนบันทึก');return;}
+  const r=F.rows.find(x=>x.it.no===no);if(!r)return;
+  showSpinner(true,'กำลังบันทึกผลตรวจซ้ำ...');
+  try{
+    const photos=[];
+    for(let i=0;i<e.photos.length;i++){
+      const p=e.photos[i];
+      if(typeof p==='string'&&p.startsWith('data:')){
+        if(!R2_WORKER)throw new Error('ยังไม่ได้ตั้งค่าที่เก็บรูป (R2)');
+        photos.push(await r2Upload('inspections/'+F.id+'/'+String(no).replace(/[^\w.-]/g,'_')+'/after_'+i+'_'+Date.now()+'.jpg',p));
+      }else photos.push(p);
+    }
+    const item={no:String(no),title:r.it.t||'',cat:r.it.h||'',score:e.score,note:(e.note||'').trim(),photos:photos,
+      failCells:r.nums.filter(v=>v<=1).length,by:CURRENT_USER.name||'',byUid:CURRENT_USER.uid,at:new Date().toISOString()};
+    const data={round:F.round,dept:F.dept,area:F.area,nFail:F.rows.length,items:{},updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+    data.items[fixItemKey(no)]=item;
+    await db.collection('fixes').doc(F.id).set(data,{merge:true});
+    const doc=F.doc||{id:F.id,round:F.round,dept:F.dept,area:F.area,items:{}};
+    doc.items=Object.assign({},doc.items,{[fixItemKey(no)]:item});doc.nFail=F.rows.length;
+    F.doc=doc;FIXES[F.key]=doc;
+    e.photos=photos.slice();e.dirty=false;
+    showSpinner(false);showToast('✅ บันทึกผลตรวจซ้ำข้อ '+no+' แล้ว');renderFix();
+  }catch(err){showSpinner(false);console.warn('[fixes] บันทึกไม่สำเร็จ:',err);showToast('⚠️ บันทึกไม่สำเร็จ: '+((err&&err.message)||err));}
+}
+async function fixClear(no){
+  const F=FIX_CUR;if(!F||!F.doc)return;
+  if(!confirm('ล้างผลตรวจซ้ำของข้อ '+no+'? (คะแนนรอบแรกไม่เปลี่ยน)'))return;
+  try{
+    await db.collection('fixes').doc(F.id).update(new firebase.firestore.FieldPath('items',fixItemKey(no)),firebase.firestore.FieldValue.delete());
+    const items=Object.assign({},F.doc.items);delete items[fixItemKey(no)];F.doc.items=items;FIXES[F.key]=F.doc;
+    FIX_EDIT[no]={score:null,note:'',photos:[],dirty:false};renderFix();showToast('ล้างผลตรวจซ้ำข้อ '+no+' แล้ว');
+  }catch(err){showToast('⚠️ ล้างไม่สำเร็จ: '+((err&&err.message)||err));}
 }
 // ปุ่ม Report ในหน้าสรุปผล → ใบรายงานรวมผู้ตรวจ (A4 / PDF) ของพื้นที่ + หน่วยงาน + รอบนั้น
 // ดึงคะแนนรายข้อของทุกคนผ่าน cmpLoad() แล้วคิดด้วย cmpBuild() ซึ่งเป็นสูตรเดียวกับแท็บเทียบคะแนน
@@ -3668,6 +3984,14 @@ async function openAreaReport(areaKey,deptCode,round){
   showSpinner(true,'กำลังรวมผลผู้ตรวจ...');
   cmpArea=areaKey; cmpDept=deptCode||''; cmpRound=(round&&round!=='—')?round:'';
   cmpData=null; cmpLast=null;
+  const ok=await cmpLoadGroup();
+  if(ok)await ensureFixes(true);
+  showSpinner(false);
+  if(!ok){showToast('⚠️ ไม่พบคะแนนรายข้อของกลุ่มนี้ — อาจยังซิงก์ขึ้นคลาวด์ไม่สำเร็จ');return;}
+  buildConsolidatedReport();
+}
+// โหลดคะแนนรายข้อของผู้ตรวจทุกคนในกลุ่ม (cmpArea + cmpDept + cmpRound ที่ตั้งไว้) → cmpLast · คืน false ถ้าไม่มีข้อมูล
+async function cmpLoadGroup(){
   try{ await cmpLoad(); }catch(err){ console.warn('[report] โหลดคะแนนรายข้อไม่สำเร็จ:',err); }
   // cmpRender จะตั้ง cmpLast ให้เมื่อมีผู้ตรวจ >=2 คน — น้อยกว่านั้นสร้างเองจากชุดเดียวกัน
   if(!cmpLast){
@@ -3675,11 +3999,10 @@ async function openAreaReport(areaKey,deptCode,round){
     const byInsp={};
     pool.forEach(h=>{const k=h.insp||'—';if(!byInsp[k]||new Date(h.saved||h.date)>new Date(byInsp[k].saved||byInsp[k].date))byInsp[k]=h;});
     const raters=Object.values(byInsp);
-    if(!raters.length){showSpinner(false);showToast('⚠️ ไม่พบคะแนนรายข้อของกลุ่มนี้ — อาจยังซิงก์ขึ้นคลาวด์ไม่สำเร็จ');return;}
+    if(!raters.length)return false;
     cmpLast=cmpBuild(raters);
   }
-  showSpinner(false);
-  buildConsolidatedReport();
+  return true;
 }
 function cmpEsc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function cmpScCell(v,ri,no){

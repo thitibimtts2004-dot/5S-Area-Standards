@@ -113,6 +113,27 @@ service cloud.firestore {
     }
 
     // Shared app config — read by any member, written by admin only.
+    // ผู้ใช้ที่แอดมินอนุมัติแล้ว (users/{uid}.active == true) หรือแอดมิน
+    function isActiveUser() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('active', false) == true
+            || get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin');
+    }
+
+    // ผลตรวจซ้ำหลังแก้ไข — 1 เอกสารต่อ (รอบ + หน่วยงาน + พื้นที่) · แยกจาก inspections โดยสิ้นเชิง
+    // คะแนนรอบแรกจึงไม่ถูกแตะเลย ไม่ว่าจะบันทึก/แก้ผลตรวจซ้ำกี่ครั้ง
+    match /fixes/{id} {
+      allow read: if signedIn();
+      allow create, update: if isActiveUser()
+        && request.resource.data.keys().hasAll(['round', 'dept', 'area', 'items'])
+        && request.resource.data.round is string
+        && request.resource.data.dept is string
+        && request.resource.data.area is string
+        && request.resource.data.items is map;
+      allow delete: if isAdmin();
+    }
+
     match /appConfig/{doc} {
       allow read: if signedIn();
       allow write: if isAdmin();
