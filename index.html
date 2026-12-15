@@ -494,6 +494,7 @@ select.inp{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.
   /* เว้นท้ายหน้าไม่ให้เนื้อหาถูกแถบเมนูบัง */
   .wrap{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
   .fab-delete{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+  .toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
   /* แถบปุ่มพิมพ์รายงาน: อย่าให้ทับแถบสถานะของเครื่อง */
   #rpv-bar.show{padding-top:calc(7px + env(safe-area-inset-top,0px))}
   #rpv-bg.show{padding-top:calc(64px + env(safe-area-inset-top,0px));padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
@@ -689,11 +690,14 @@ body.pvon{overflow:hidden}
 .fix-badge{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:700;border-radius:7px;padding:1px 6px;background:#DCFCE7;color:#15803D;white-space:nowrap}
 .fix-badge.part{background:#FEF3C7;color:#B45309}
 #fix-ov{display:none}
-#fix-ov.show{display:block;position:fixed;inset:0;z-index:9000;background:rgba(15,23,42,.6);overflow:auto;padding:24px 12px}
-.fx-panel{max-width:860px;margin:0 auto;background:#fff;border-radius:18px;padding:18px;box-shadow:0 14px 60px rgba(0,0,0,.35);color:var(--text)}
-.fx-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
+#fix-ov.show{display:block;position:fixed;inset:0;z-index:9000;background:rgba(15,23,42,.6);overflow:auto;-webkit-overflow-scrolling:touch;padding:0 12px calc(env(safe-area-inset-bottom,0px) + 24px)}
+/* สปินเนอร์/ข้อความแจ้งเตือนต้องอยู่เหนือหน้าตรวจซ้ำ (9000) และพรีวิว Report — เดิมซ่อนอยู่ข้างใต้ เลยดูเหมือนกดบันทึกไม่ได้ */
+#save-spinner{z-index:9600!important}
+.toast{z-index:9700}
+.fx-panel{max-width:860px;margin:24px auto 0;background:#fff;border-radius:18px;padding:18px;box-shadow:0 14px 60px rgba(0,0,0,.35);color:var(--text)}
+.fx-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin:-18px -18px 12px;padding:14px 18px 10px;position:sticky;top:0;z-index:5;background:#fff;border-radius:18px 18px 0 0;border-bottom:1px solid var(--border)}
 .fx-h1{font-size:18px;font-weight:800}
-.fx-x{border:none;background:#F1F5F9;border-radius:10px;width:34px;height:34px;font-size:16px;cursor:pointer;flex:none}
+.fx-x{border:none;background:#F1F5F9;border-radius:12px;width:42px;height:42px;font-size:18px;cursor:pointer;flex:none}
 .fx-mut{font-size:11.5px;color:var(--muted);font-weight:500}
 .fx-sum{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .fx-sb,.fx-prog{flex:1;min-width:120px;background:#F8FAFC;border:1px solid var(--border);border-radius:12px;padding:10px 12px}
@@ -702,7 +706,8 @@ body.pvon{overflow:hidden}
 .fx-sn small{font-size:12px;color:var(--muted)}
 .fx-sv{font-size:11px;font-weight:700}
 .fx-arrow{display:flex;align-items:center;font-size:20px;color:#94A3B8}
-@media(max-width:560px){.fx-arrow{display:none}.fx-panel{padding:14px}.fx-sb,.fx-prog{min-width:90px}}
+/* มือถือ: เต็มจอ + หัวหน้าเว้นแถบสถานะ/รอยบาก (safe-area) เพื่อให้ปุ่ม ✕ กดได้เสมอ */
+@media(max-width:560px){#fix-ov.show{padding:0;background:#fff}.fx-arrow{display:none}.fx-panel{padding:14px 14px calc(env(safe-area-inset-bottom,0px) + 14px);margin:0;border-radius:0;min-height:100%;box-shadow:none}.fx-head{margin:-14px -14px 12px;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px 10px;border-radius:0}.fx-sb,.fx-prog{min-width:90px}}
 .fx-note-top{font-size:11.5px;color:#1E40AF;background:#EFF6FF;border:1px solid #DBEAFE;border-radius:10px;padding:8px 10px;margin-bottom:12px;line-height:1.6}
 .fx-card{border:1px solid var(--border);border-left:4px solid #F59E0B;border-radius:12px;padding:12px;margin-bottom:10px}
 .fx-card.saved{border-left-color:#16A34A}
@@ -730,6 +735,9 @@ body.pvon{overflow:hidden}
 .fx-act{display:flex;justify-content:flex-end;gap:6px;margin-top:7px}
 .fx-save{border:none;background:#0D6EFD;color:#fff;border-radius:9px;padding:8px 16px;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
 .fx-save:disabled{background:#CBD5E1;cursor:default}
+.fx-foot{text-align:center;padding:14px 0 6px;border-top:1px dashed var(--border);margin-top:6px}
+.fx-confirm{border:none;background:linear-gradient(135deg,#16A34A,#15803D);color:#fff;border-radius:12px;padding:13px 28px;font-family:inherit;font-size:14.5px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px -6px rgba(22,163,74,.6);min-width:240px;max-width:100%}
+.fx-confirm:active{transform:scale(.98)}
 .fx-clr{border:1px solid #FCA5A5;background:#fff;color:#DC2626;border-radius:9px;padding:8px 12px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer}
 /* ใบ Report รายพื้นที่: รูปก่อน | หลังแก้ */
 .pr-fx{display:grid;grid-template-columns:1fr 1fr;gap:2mm;margin-top:1.6mm}
@@ -2712,7 +2720,7 @@ function loadScriptOnce(src){
 }
 async function saveReportPdf(){
   const sp=document.getElementById('save-spinner'),oldZ=sp.style.zIndex;
-  sp.style.zIndex='9600';showSpinner(true,'กำลังสร้างไฟล์ PDF...');
+  showSpinner(true,'กำลังสร้างไฟล์ PDF...');
   let host=null;
   try{
     if(!window.html2canvas)await loadScriptOnce(PDF_LIBS[0]);
@@ -4043,7 +4051,11 @@ function renderFix(){
     +'<div class="rtrack" style="margin-top:4px"><div class="rfill" style="width:'+(F.rows.length?Math.round(done/F.rows.length*100):0)+'%;background:#16A34A"></div></div></div>'
     +'</div>'
     +'<div class="fx-note-top">คะแนนรอบแรกเก็บไว้เหมือนเดิม ไม่ถูกแก้ · คะแนนหลังแก้ = แทนเฉพาะช่องที่ผู้ตรวจให้ "ไม่ผ่าน" ด้วยผลตรวจซ้ำ · ต้องแนบรูปหลังแก้อย่างน้อย 1 รูปต่อข้อ</div>'
-    +cards;
+    +cards
+    +(F.rows.length?'<div class="fx-foot">'
+      +(F.doc&&F.doc.confirmedAt?'<div class="fx-mut" style="margin-bottom:8px">ยืนยันล่าสุดโดย '+escA(F.doc.confirmedBy||'')+' · '+new Date(F.doc.confirmedAt).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'</div>':'')
+      +'<button class="fx-confirm" onclick="fixConfirm()">✅ ยืนยันผลตรวจซ้ำรอบนี้</button>'
+      +'<div class="fx-mut" style="margin-top:6px">ตรวจซ้ำแล้ว '+done+'/'+F.rows.length+' ข้อ · ข้อที่แก้แต่ยังไม่กดบันทึกจะถูกบันทึกให้อัตโนมัติ</div></div>':'');
 }
 function fixSetScore(no,v){const e=FIX_EDIT[no];if(!e)return;e.score=v;e.dirty=true;renderFix();}
 // พิมพ์หมายเหตุ: ไม่ render ใหม่ (กันเคอร์เซอร์หลุด) แค่เปิดปุ่มบันทึก
@@ -4056,33 +4068,76 @@ function fixHandlePh(ev){
 }
 function fixDelPh(no,i){const e=FIX_EDIT[no];if(!e)return;e.photos.splice(i,1);e.dirty=true;renderFix();}
 function fixOpenImg(src){if(!src||src.startsWith('data:'))return;window.open(src,'_blank','noopener');}
+// ตรวจว่าข้อนี้พร้อมบันทึกไหม · คืนข้อความเตือน หรือ '' ถ้าพร้อม
+function fixCheck(no){
+  const e=FIX_EDIT[no];if(!e)return 'ไม่พบข้อ '+no;
+  if(e.score==null)return '⚠️ ข้อ '+no+': เลือกคะแนนหลังแก้ไขก่อน';
+  if(!e.photos.length)return '📷 ข้อ '+no+': ต้องแนบรูปหลังแก้ไขอย่างน้อย 1 รูปก่อนบันทึก';
+  return '';
+}
+// อัปโหลดรูป + เขียนผลตรวจซ้ำของ 1 ข้อขึ้น Firestore (ไม่แตะสปินเนอร์/ข้อความ — ผู้เรียกจัดการเอง)
+async function fixSaveCore(no){
+  const F=FIX_CUR,e=FIX_EDIT[no];
+  const r=F.rows.find(x=>x.it.no===no);if(!r)throw new Error('ไม่พบข้อ '+no);
+  const photos=[];
+  for(let i=0;i<e.photos.length;i++){
+    const p=e.photos[i];
+    if(typeof p==='string'&&p.startsWith('data:')){
+      if(!R2_WORKER)throw new Error('ยังไม่ได้ตั้งค่าที่เก็บรูป (R2)');
+      photos.push(await r2Upload('inspections/'+F.id+'/'+String(no).replace(/[^\w.-]/g,'_')+'/after_'+i+'_'+Date.now()+'.jpg',p));
+    }else photos.push(p);
+  }
+  const item={no:String(no),title:r.it.t||'',cat:r.it.h||'',score:e.score,note:(e.note||'').trim(),photos:photos,
+    failCells:r.nums.filter(v=>v<=1).length,by:CURRENT_USER.name||'',byUid:CURRENT_USER.uid,at:new Date().toISOString()};
+  const data={round:F.round,dept:F.dept,area:F.area,nFail:F.rows.length,items:{},updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+  data.items[fixItemKey(no)]=item;
+  await db.collection('fixes').doc(F.id).set(data,{merge:true});
+  const doc=F.doc||{id:F.id,round:F.round,dept:F.dept,area:F.area,items:{}};
+  doc.items=Object.assign({},doc.items,{[fixItemKey(no)]:item});doc.nFail=F.rows.length;
+  F.doc=doc;FIXES[F.key]=doc;
+  e.photos=photos.slice();e.dirty=false;
+}
+function fixErrMsg(err){
+  const perm=err&&(err.code==='permission-denied'||/insufficient permissions/i.test(err.message||''));
+  return perm?'⚠️ บันทึกไม่สำเร็จ: ระบบยังไม่อนุญาตให้บันทึกผลตรวจซ้ำ — แจ้งแอดมินให้อัปเดตสิทธิ์ (Firestore rules) หรือบัญชียังไม่ได้รับอนุมัติ':'⚠️ บันทึกไม่สำเร็จ: '+((err&&err.message)||err);
+}
 async function fixSave(no){
-  const F=FIX_CUR,e=FIX_EDIT[no];if(!F||!e)return;
-  if(e.score==null){showToast('⚠️ เลือกคะแนนหลังแก้ไขก่อน');return;}
-  if(!e.photos.length){showToast('📷 ต้องแนบรูปหลังแก้ไขอย่างน้อย 1 รูปก่อนบันทึก');return;}
-  const r=F.rows.find(x=>x.it.no===no);if(!r)return;
+  if(!FIX_CUR||!FIX_EDIT[no])return;
+  const w=fixCheck(no);if(w){showToast(w);return;}
   showSpinner(true,'กำลังบันทึกผลตรวจซ้ำ...');
   try{
-    const photos=[];
-    for(let i=0;i<e.photos.length;i++){
-      const p=e.photos[i];
-      if(typeof p==='string'&&p.startsWith('data:')){
-        if(!R2_WORKER)throw new Error('ยังไม่ได้ตั้งค่าที่เก็บรูป (R2)');
-        photos.push(await r2Upload('inspections/'+F.id+'/'+String(no).replace(/[^\w.-]/g,'_')+'/after_'+i+'_'+Date.now()+'.jpg',p));
-      }else photos.push(p);
-    }
-    const item={no:String(no),title:r.it.t||'',cat:r.it.h||'',score:e.score,note:(e.note||'').trim(),photos:photos,
-      failCells:r.nums.filter(v=>v<=1).length,by:CURRENT_USER.name||'',byUid:CURRENT_USER.uid,at:new Date().toISOString()};
-    const data={round:F.round,dept:F.dept,area:F.area,nFail:F.rows.length,items:{},updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
-    data.items[fixItemKey(no)]=item;
-    await db.collection('fixes').doc(F.id).set(data,{merge:true});
-    const doc=F.doc||{id:F.id,round:F.round,dept:F.dept,area:F.area,items:{}};
-    doc.items=Object.assign({},doc.items,{[fixItemKey(no)]:item});doc.nFail=F.rows.length;
-    F.doc=doc;FIXES[F.key]=doc;
-    e.photos=photos.slice();e.dirty=false;
+    await fixSaveCore(no);
     showSpinner(false);showToast('✅ บันทึกผลตรวจซ้ำข้อ '+no+' แล้ว');renderFix();
-  }catch(err){showSpinner(false);console.warn('[fixes] บันทึกไม่สำเร็จ:',err);showToast('⚠️ บันทึกไม่สำเร็จ: '+((err&&err.message)||err));}
+  }catch(err){showSpinner(false);console.warn('[fixes] บันทึกไม่สำเร็จ:',err);showToast(fixErrMsg(err),6000);}
 }
+// ปุ่มกลางท้ายหน้า: บันทึกข้อที่ค้างอยู่ทั้งหมด + ยืนยันผลตรวจซ้ำของพื้นที่นี้ แล้วกลับหน้าหลัก
+async function fixConfirm(){
+  const F=FIX_CUR;if(!F)return;
+  const pend=F.rows.map(r=>r.it.no).filter(no=>FIX_EDIT[no]&&FIX_EDIT[no].dirty);
+  for(const no of pend){const w=fixCheck(no);if(w){showToast(w,4500);fixScrollTo(no);return;}}
+  const done=F.rows.filter(r=>fixDone(fixItemOf(F.doc,r.it.no))||pend.includes(r.it.no)).length;
+  if(!done){showToast('⚠️ ยังไม่มีข้อที่ตรวจซ้ำ — ให้คะแนนและแนบรูปหลังแก้อย่างน้อย 1 ข้อก่อนยืนยัน',4500);return;}
+  if(done<F.rows.length&&!confirm('ตรวจซ้ำแล้ว '+done+'/'+F.rows.length+' ข้อ — ข้อที่เหลือจะใช้คะแนนเดิม\nยืนยันผลตรวจซ้ำรอบนี้เลยไหม?'))return;
+  showSpinner(true,'กำลังยืนยันผลตรวจซ้ำ...');
+  try{
+    for(let k=0;k<pend.length;k++){
+      showSpinner(true,'กำลังบันทึกข้อ '+pend[k]+' ('+(k+1)+'/'+pend.length+')...');
+      await fixSaveCore(pend[k]);
+    }
+    showSpinner(true,'กำลังยืนยันผลตรวจซ้ำ...');
+    const at=new Date().toISOString();
+    await db.collection('fixes').doc(F.id).set({round:F.round,dept:F.dept,area:F.area,nFail:F.rows.length,
+      confirmedAt:at,confirmedBy:CURRENT_USER.name||'',confirmedByUid:CURRENT_USER.uid,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+    Object.assign(F.doc,{confirmedAt:at,confirmedBy:CURRENT_USER.name||''});FIXES[F.key]=F.doc;
+    const after=cmpAfterRows(F.last.rows,F.doc).score;
+    await new Promise(r=>setTimeout(r,400));
+    showSpinner(false);
+    closeFix();
+    goTab('home');window.scrollTo(0,0);
+    showToast('✅ ยืนยันผลตรวจซ้ำแล้ว ('+done+'/'+F.rows.length+' ข้อ)'+(after!=null?' · คะแนนหลังแก้ '+after:''),4500);
+  }catch(err){showSpinner(false);console.warn('[fixes] ยืนยันไม่สำเร็จ:',err);renderFix();showToast(fixErrMsg(err),6000);}
+}
+function fixScrollTo(no){const b=document.getElementById('fxs-'+fixItemKey(no));if(b)b.closest('.fx-card').scrollIntoView({behavior:'smooth',block:'center'});}
 async function fixClear(no){
   const F=FIX_CUR;if(!F||!F.doc)return;
   if(!confirm('ล้างผลตรวจซ้ำของข้อ '+no+'? (คะแนนรอบแรกไม่เปลี่ยน)'))return;
