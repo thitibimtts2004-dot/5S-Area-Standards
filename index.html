@@ -689,6 +689,8 @@ body.pvon{overflow:hidden}
 .ba-tag{display:inline-block;font-size:10.5px;font-weight:600;color:#64748B;background:#F1F5F9;border-radius:7px;padding:1px 7px;margin-left:4px;white-space:nowrap}
 .fix-badge{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:700;border-radius:7px;padding:1px 6px;background:#DCFCE7;color:#15803D;white-space:nowrap}
 .fix-badge.part{background:#FEF3C7;color:#B45309}
+.dash-sv .sv-wrap{margin:-4px 0 12px}
+.dash-sv .sv-note{font-size:11px;color:var(--muted);font-weight:600}
 #fix-ov{display:none}
 #fix-ov.show{display:block;position:fixed;inset:0;z-index:9000;background:rgba(15,23,42,.6);overflow:auto;-webkit-overflow-scrolling:touch;padding:0 12px calc(env(safe-area-inset-bottom,0px) + 24px)}
 /* สปินเนอร์/ข้อความแจ้งเตือนต้องอยู่เหนือหน้าตรวจซ้ำ (9000) และพรีวิว Report — เดิมซ่อนอยู่ข้างใต้ เลยดูเหมือนกดบันทึกไม่ได้ */
@@ -904,6 +906,7 @@ body[data-role="admin"] #logout-fab,body[data-role="inspector"] #logout-fab{disp
       </button>
     </div>
   </div>
+  <div id="dash-sv" class="dash-sv"></div>
   <div id="draft-card"></div>
   <div class="hero" id="dash-hero"></div>
   <div class="dstat-grid" id="dash-kpi"></div>
@@ -3425,7 +3428,7 @@ function recSourceNote(extraStyle){
   return'<div style="'+st+'">'+ic+'<span>'+tx+'</span></div>';
 }
 
-function rHome(){renderHome();ensureCloudRecords().then(ch=>{if(ch)renderHome();});}
+function rHome(){renderHome();Promise.all([ensureCloudRecords(),ensureFixes()]).then(r=>{if(r[0]||r[1])renderHome();});}
 // ───── หน้าหลัก (Dashboard) ─────
 // ชื่อ 5 หมวดดึงจาก HMVD ตัวเดียวกับแบบฟอร์มตรวจ จะได้ไม่มีทางเขียนไม่ตรงกัน
 const S5_META=[
@@ -3456,14 +3459,42 @@ function dashAreaKeys(rname){
   const out=ks.filter(k=>CRIT_AREAS.indexOf(k)>=0);
   return out.length?out:CRIT_AREAS.slice();
 }
-// คะแนนเฉลี่ยรายหมวด 5ส — รวมแต้มทุกช่องแล้วหารแต้มเต็ม สูตรเดียวกับ grpScore
+// คะแนนเฉลี่ยรายหมวด 5ส — คิด % รายหมวดของแต่ละกลุ่ม (รอบ|หน่วยงาน|พื้นที่) แล้วเฉลี่ยให้ทุกหน่วยงานน้ำหนักเท่ากัน (เหมือน dashAvg)
 function dashPillars(recs){
-  const sc=HMVD.map(()=>0),mx=HMVD.map(()=>0);
-  (recs||[]).forEach(r=>{
-    const c=recCat(r);if(!c)return;
-    HMVD.forEach((k,i)=>{const v=c[k]||{},m=Number(v.max)||0;if(m>0){sc[i]+=Number(v.score)||0;mx[i]+=m;}});
+  const sum=HMVD.map(()=>0),cnt=HMVD.map(()=>0),AFT=SCORE_VIEW==='after';
+  groupRecs(recs||[]).forEach(g=>{
+    const sc=HMVD.map(()=>0),mx=HMVD.map(()=>0);
+    g.recs.forEach(r=>{
+      const c=recCat(r);if(!c)return;
+      HMVD.forEach((k,i)=>{const v=c[k]||{},m=Number(v.max)||0;if(m>0){sc[i]+=Number(v.score)||0;mx[i]+=m;}});
+    });
+    HMVD.forEach((k,i)=>{if(mx[i]>0){sum[i]+=Math.min(100,(sc[i]+(AFT?dashGain(g.recs,k):0))/mx[i]*100);cnt[i]++;}});
   });
-  return HMVD.map((k,i)=>mx[i]>0?pct(sc[i]/mx[i]*100):null);
+  return HMVD.map((k,i)=>cnt[i]?pct(sum[i]/cnt[i]):null);
+}
+// แต้มที่ได้เพิ่มจากการตรวจซ้ำของชุดใบตรวจ (นับ 1 ครั้งต่อกลุ่ม รอบ|หน่วยงาน|พื้นที่) · cat = เฉพาะหมวดนั้น
+function dashGain(recs,cat){
+  const seen={};let g=0;
+  (recs||[]).forEach(r=>{
+    const k=fixKey(r.round,r.dept,r.area);if(seen[k])return;seen[k]=1;
+    const f=FIXES[k];if(!f||!f.items)return;
+    Object.values(f.items).forEach(fi=>{if(fixDone(fi)&&(cat==null||fi.cat===cat))g+=(Number(fi.failCells)||0)*ptOf(fi.score);});
+  });
+  return g;
+}
+// คะแนนรวมของหลายหน่วยงาน = ค่าเฉลี่ยคะแนนของแต่ละกลุ่ม (รอบ|หน่วยงาน|พื้นที่) ให้แต่ละหน่วยงานมีน้ำหนักเท่ากัน
+// — ตรงกับตัวเลขที่เห็นในรายการ "การตรวจล่าสุด" / หน้าสรุปผล (1 ผู้ตรวจ = ใบล่าสุดใบเดียว)
+function dashAvg(recs,before){
+  const gs=groupRecs(recs||[]);
+  if(!gs.length)return null;
+  return pct(gs.reduce((a,g)=>a+(before?grpScore(g.recs):dashScore(g.recs)),0)/gs.length);
+}
+// คะแนนของชุดใบตรวจตามโหมดที่เลือก — หลังแก้ = แต้มเดิม + แต้มจากการตรวจซ้ำ (ใบเก่าที่ไม่มีคะแนนรายหมวด → ใช้คะแนนเดิม)
+function dashScore(recs){
+  const b=grpScore(recs);
+  if(SCORE_VIEW!=='after'||!recs||!recs.length)return b;
+  const sm=grpSM(recs);if(!sm.ok||!sm.m)return b;
+  return pct((sm.s+dashGain(recs))/sm.m*100);
 }
 function dashDonut(p,color){
   const R=50,C=2*Math.PI*R,off=C*(1-Math.max(0,Math.min(100,p))/100);
@@ -3506,12 +3537,19 @@ function renderHome(){
     areaKeys=[dashArea];
   }
 
+  // ── ปุ่มสลับคะแนน ก่อน/หลังแก้ไข (ใช้ค่าเดียวกับหน้าสรุปผล) ──
+  const AFT=SCORE_VIEW==='after';
+  const nFixG=groups.filter(g=>fixDoneCount(fixOf(g.round,g.dept,g.area))>0).length;
+  const svEl=document.getElementById('dash-sv');
+  if(svEl)svEl.innerHTML=scoreViewToggle().replace('</div></div>','</div>'
+    +'<span class="sv-note">'+(nFixG?'มีผลตรวจซ้ำ '+nFixG+' กลุ่ม':'ยังไม่มีผลตรวจซ้ำ'+(dashRound?'ในรอบนี้':''))+'</span></div>');
+
   // ── แบนเนอร์ 5 หมวด ──
   const pil=dashPillars(scope);
   document.getElementById('dash-hero').innerHTML=
     '<div class="hero-t">ระบบตรวจประเมิน 5ส</div>'
    +'<div class="hero-s">'+(dashRound?'รอบ '+escA(dashRound):'ทุกรอบตรวจ')
-     +(dashArea?' · '+escA(ANAME[dashArea]||dashArea):'')+' · คะแนนเฉลี่ยรายหมวด</div>'
+     +(dashArea?' · '+escA(ANAME[dashArea]||dashArea):'')+' · คะแนนเฉลี่ยรายหมวด'+(AFT?' (หลังแก้ไข)':'')+'</div>'
    +'<div class="hero-5s">'+S5_META.map((m,i)=>
       '<div class="s5"><div class="s5-ic" style="background:'+m.bg+'">'+rkIco(m.ic,17,m.c,2.1)+'</div>'
       +'<div class="s5-n">'+escA(HMVD[i])+'</div><div class="s5-e">'+m.e+'</div>'
@@ -3521,7 +3559,7 @@ function renderHome(){
   // ── สถานะรายพื้นที่ (ใช้ซ้ำทั้ง KPI / กราฟแท่ง / ตารางแผน) ──
   const perArea=areaKeys.map(k=>{
     const rs=scope.filter(r=>r.area===k);
-    return {key:k,recs:rs,score:rs.length?grpScore(rs):null};
+    return {key:k,recs:rs,score:rs.length?dashAvg(rs):null};
   });
   const nWait=perArea.filter(a=>!a.recs.length).length;
   const nBad=perArea.filter(a=>a.recs.length&&a.score<PASS_SCORE_MIN).length;
@@ -3535,10 +3573,10 @@ function renderHome(){
     +'<div class="dstat-n">'+k.n+'</div><div class="dstat-l">'+k.l+'</div></div>').join('');
 
   // ── โดนัทภาพรวม + จำนวนกลุ่มผลตรวจแยกตามระดับ ──
-  const overall=scope.length?grpScore(scope):0;
+  const overall=scope.length?dashAvg(scope):0;
   const OL=levelOf(overall);
   const lvN=[0,0,0];
-  groups.forEach(g=>{lvN[levelOf(g.score).idx]++;});
+  groups.forEach(g=>{g.view=AFT?dashScore(g.recs):g.score;lvN[levelOf(g.view).idx]++;});
   document.getElementById('dash-donut').innerHTML=scope.length
     ?dashDonut(overall,OL.c)
       +'<div class="lgd">'+LV_META.map((m,idx)=>
@@ -3553,7 +3591,7 @@ function renderHome(){
   if(byDept){
     const dm={};
     scope.forEach(r=>{const d=r.dept||'';(dm[d]||(dm[d]=[])).push(r);});
-    bars=Object.keys(dm).map(d=>({label:deptName(d)||'ไม่ระบุหน่วยงาน',score:grpScore(dm[d])}));
+    bars=Object.keys(dm).map(d=>({label:deptName(d)||'ไม่ระบุหน่วยงาน',score:dashAvg(dm[d])}));
   }else{
     bars=perArea.map(a=>({label:ANAME[a.key]||a.key,score:a.score}));
   }
@@ -3573,16 +3611,17 @@ function renderHome(){
   // ── การตรวจล่าสุด (กลุ่ม รอบ|หน่วยงาน|พื้นที่ ตัวเดียวกับหน้าสรุปผล) ──
   const recent=groups.slice(0,4);
   document.getElementById('recent-list').innerHTML=recent.length?recent.map(g=>{
-    const L=levelOf(g.score);
+    const L=levelOf(g.view),fx=fixOf(g.round,g.dept,g.area);
     return '<div style="display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid var(--border)">'
       +areaIcoChip(g.area,true)
       +'<div style="flex:1;min-width:0">'
         +'<div style="font-size:12.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+escA(ANAME[g.area]||g.area)+'</div>'
         +'<div style="font-size:10.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'
           +escA(deptName(g.dept)||'ไม่ระบุหน่วยงาน')+(dashRound?'':' · รอบ '+escA(g.round))+' · ผู้ตรวจ '+g.n+' คน'+(g.legacyN?' · '+rkOldWarn('เกณฑ์เก่า'):'')+'</div>'
+        +(fixDoneCount(fx)?'<div style="margin-top:2px">'+fixBadge(fx).trim()+(AFT&&g.view!==g.score?'<span class="ba-tag">ก่อนแก้ '+g.score+'</span>':'')+'</div>':'')
       +'</div>'
       +'<div style="text-align:right;flex:none">'
-        +'<div style="font-size:15px;font-weight:800;color:'+L.c+'">'+g.score+'</div>'
+        +'<div style="font-size:15px;font-weight:800;color:'+L.c+'">'+g.view+'</div>'
         +'<div style="font-size:9.5px;font-weight:700;color:'+L.c+'">'+escA(L.lv)+'</div>'
       +'</div></div>';
   }).join(''):'<div class="pnl-empty">ยังไม่มีประวัติ</div>';
@@ -3612,7 +3651,8 @@ function renderHome(){
         +'<div class="pl-no">'+(i+1)+'</div>'
         +'<div class="pl-area">'+areaIcoChip(a.key)
           +'<div style="min-width:0"><div class="pl-name">'+escA(ANAME[a.key]||a.key)+'</div><div class="pl-sub">'+sub+'</div></div></div>'
-        +'<div class="pl-score" style="color:'+(L?L.c:'#CBD5E1')+'">'+(a.score==null?'—':a.score)+'</div>'
+        +'<div class="pl-score" style="color:'+(L?L.c:'#CBD5E1')+'">'+(a.score==null?'—':a.score)
+          +(AFT&&a.recs.length&&dashAvg(a.recs,true)!==a.score?'<div style="font-size:10px;font-weight:600;color:var(--muted)">ก่อนแก้ '+dashAvg(a.recs,true)+'</div>':'')+'</div>'
         +'<div class="pl-status"><span class="st-pill" style="background:'+st.bg+';color:'+st.c+'">'+rkIco(st.ic,12,st.c,2.2)+escA(st.t)+'</span></div>'
         +'<div class="pl-act">'+act+'</div>'
       +'</div>';
@@ -3958,6 +3998,7 @@ function setScoreView(v){
   SCORE_VIEW=v==='after'?'after':'before';
   try{localStorage.setItem('5s_view',SCORE_VIEW);}catch(e){}
   if(document.getElementById('rank-list'))renderRank();
+  if(document.getElementById('dash-hero'))renderHome();
   if(typeof adminData!=='undefined'&&adminData&&adminData.length&&document.getElementById('admin-list'))renderAdminList();
 }
 // ป้ายความคืบหน้าการตรวจซ้ำของพื้นที่
