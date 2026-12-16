@@ -685,7 +685,7 @@ body.pvon{overflow:hidden}
 .rr-foot{display:flex;align-items:center;gap:2.4mm;margin-top:4mm;padding-top:2.6mm;border-top:.5mm solid;border-image:linear-gradient(90deg,#0D6EFD,#38B6FF,#22C55E,#86EFAC) 1;font-size:10px;color:#0F2A4A}
 .rr-foot img{width:7mm;height:7mm;border-radius:1.6mm;object-fit:contain}
 .rr-foot-r{margin-left:auto;color:#16A34A;font-weight:700}
-/* ใบ Report ผู้บริหาร (ใช้โครง .rr ร่วมกับใบอันดับ) */
+/* ใบ Report สรุปผล (ใช้โครง .rr ร่วมกับใบอันดับ) */
 .ex-sum{margin:3mm 0 0;padding:3mm 4mm;border-radius:3mm;background:#F0F8FF;border:.3mm solid #CFE7FF}
 .ex-sum div{display:flex;gap:2mm;font-size:12px;line-height:1.6;color:#0F2A4A}
 .ex-sum div::before{content:'';width:1.8mm;height:1.8mm;border-radius:50%;background:#0D6EFD;flex:none;margin-top:2.1mm}
@@ -925,7 +925,7 @@ body[data-role="admin"] #logout-fab,body[data-role="inspector"] #logout-fab{disp
       <select id="dash-round" class="dash-sel" onchange="dashSetRound(this.value)"></select>
       <select id="dash-area" class="dash-sel" onchange="dashSetArea(this.value)"></select>
       <button class="dash-rpt" onclick="openExecReport()">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.8H7.2A2.2 2.2 0 0 0 5 5v14a2.2 2.2 0 0 0 2.2 2.2h9.6A2.2 2.2 0 0 0 19 19V7.8z"/><path d="M14 2.8v5h5"/><path d="M9 17v-3M12 17v-5M15 17v-2"/></svg>Report ผู้บริหาร
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.8H7.2A2.2 2.2 0 0 0 5 5v14a2.2 2.2 0 0 0 2.2 2.2h9.6A2.2 2.2 0 0 0 19 19V7.8z"/><path d="M14 2.8v5h5"/><path d="M9 17v-3M12 17v-5M15 17v-2"/></svg>Report สรุปผล
       </button>
       <button class="dash-cta" onclick="startInspectGuarded()">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>สร้างการตรวจ
@@ -3485,7 +3485,7 @@ function dashAreaKeys(rname){
   const out=ks.filter(k=>CRIT_AREAS.indexOf(k)>=0);
   return out.length?out:CRIT_AREAS.slice();
 }
-// ───── ตัวเลขทั้งหน้าหลัก + ใบ Report ผู้บริหาร มาจากชุดเดียวกัน (DASH) ─────
+// ───── ตัวเลขทั้งหน้าหลัก + ใบ Report สรุปผล มาจากชุดเดียวกัน (DASH) ─────
 // หน่วยนับเดียวทั้งหน้า = 1 กลุ่ม (รอบ|หน่วยงาน|พื้นที่) ตัวเดียวกับหน้าสรุปผล
 let DASH=null;
 // ค่าเฉลี่ยของคะแนนแต่ละหน่วยงาน/พื้นที่ (น้ำหนักเท่ากัน) — ใช้ร่วมกันทั้งหน้าหลัก หน้าสรุปผล และใบ Report
@@ -3956,7 +3956,7 @@ function openRankReport(i){
   // ใบอันดับออกแบบมาให้จบหน้าเดียว — ถ้าย่อลงหน้าเดียวได้ ล็อกความสูงตอนพิมพ์ไว้ 1 หน้า กันแผ่นเปล่าหน้า 2
   waitReportImages(inner).then(()=>{document.body.classList.toggle('pr-one',fitPrintPage());showReportPreview();});
 }
-// ───── ใบ Report ผู้บริหาร (A4 หน้าเดียว) — ใช้ตัวเลขชุดเดียวกับที่หน้าหลักกำลังแสดง (DASH) ─────
+// ───── ใบ Report สรุปผล (A4 หน้าเดียว) — ใช้ตัวเลขชุดเดียวกับที่หน้าหลักกำลังแสดง (DASH) ─────
 function buildExecReport(D){
   const AFT=D.view==='after'&&D.nFixG>0,L0=levelOf(D.score),gs=D.groups.slice().sort((a,b)=>b.view-a.view),n=gs.length;
   const thDate=s=>s?new Date(s).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'}):'—';
@@ -4016,7 +4016,7 @@ function buildExecReport(D){
   const logo=brandIconSrc(),inner=document.getElementById('pr-inner');
   inner.innerHTML='<div class="rr">'
     +'<div class="rr-title" style="margin-top:0"><div class="rr-title-tx">'
-    +  '<div class="rr-h1" style="margin-top:0">รายงานผู้บริหาร ผลตรวจ 5ส</div>'
+    +  '<div class="rr-h1" style="margin-top:0">รายงานสรุปผลตรวจ 5ส</div>'
     +  '<div class="rr-round">'+(D.round?'รอบ '+escA(D.round):'ทุกรอบตรวจ')+(D.area?' · '+escA(ANAME[D.area]||D.area):'')
     +    (D.nFixG?' <span class="rr-ver">'+(AFT?'คะแนนหลังปรับปรุง':'คะแนนก่อนปรับปรุง')+'</span>':'')+'</div>'
     +  '<div class="rr-meta">ตรวจล่าสุด '+thDate(last)+' · ผู้ตรวจ '+D.nInsp+' คน · ออกรายงาน '+thDate(new Date().toISOString())+'</div></div>'
